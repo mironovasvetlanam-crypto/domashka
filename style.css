@@ -343,3 +343,14 @@
 .math-op-btn.active {
     background: #4299e1; color: white; box-shadow: 0 4px 10px rgba(66,153,225,.4);
 }
+/* Стили для математического "Найди пару" */
+#mathMatchGrid .mcard {
+    font-size: 22px; /* Делаем примеры крупнее */
+    padding: 15px 5px;
+}
+#mathMatchGrid .mcard[data-lang="en"] {
+    border-left: 5px solid #9f7aea; /* Фиолетовый цвет для примеров */
+}
+#mathMatchGrid .mcard[data-lang="ru"] {
+    border-right: 5px solid #48bb78; /* Зеленый для ответов */
+}
