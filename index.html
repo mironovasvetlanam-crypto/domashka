@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Тренажёр: английский и математика</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -50,24 +50,21 @@
     </div>
     <div class="panel">
       
-      <!-- Экран 1: Вся таблица -->
       <div id="mathAllTableScreen">
         <div class="math-toggle-group">
-          <button class="math-toggle-btn active" data-op="mul">✖ Умножение</button>
-          <button class="math-toggle-btn" data-op="div">➗ Деление</button>
+          <button class="math-toggle-btn active" data-op="mul">Умножение</button>
+          <button class="math-toggle-btn" data-op="div">Деление</button>
         </div>
         <div class="math-all-table" id="mathAllTableGrid"></div>
         <button class="math-start-btn" id="mathAllStartBtn">Тренироваться</button>
       </div>
 
-      <!-- Экран 2: Выбор уровня и режима -->
       <div id="mathStartScreen" style="display:none">
         <div class="math-subtitle">Настройка тренировки</div>
         
-        <!-- Переключатель режимов (Тренировка / Найди пару) -->
         <div class="math-toggle-group">
-          <button class="math-toggle-btn active" data-mode="train">🏋️ Тренировка</button>
-          <button class="math-toggle-btn" data-mode="match">🎴 Найди пару</button>
+          <button class="math-toggle-btn active" data-mode="train">Тренировка</button>
+          <button class="math-toggle-btn" data-mode="match">Найди пару</button>
         </div>
 
         <div class="math-level-grid" id="mathLevelGrid"></div>
@@ -76,7 +73,6 @@
         <div><button class="math-back-btn" id="mathLevelsBackToTable">← Вся таблица</button></div>
       </div>
 
-      <!-- Экран 3: Игра -->
       <div id="mathGameScreen" style="display:none">
         <div class="math-header-info">
           <span>Пример <span id="mathProgressText">1</span> из 10</span>
@@ -88,7 +84,6 @@
         <button class="math-back-btn" id="mathGameAbort">← Прервать тренировку</button>
       </div>
 
-      <!-- Экран 4: Результат -->
       <div id="mathResultScreen" style="display:none">
         <div class="math-result-emoji" id="mathResultEmoji">🎉</div>
         <div class="math-result-title" id="mathResultTitle">Молодец!</div>
@@ -97,7 +92,6 @@
         <div><button class="math-back-btn" id="mathResultBackBtn">← К выбору уровня</button></div>
       </div>
 
-      <!-- Экран 5: Найди пару -->
       <div id="mathMatchScreen" style="display:none">
         <div class="math-subtitle">Соедини пример с правильным ответом!</div>
         <div class="match-grid" id="mathMatchGrid"></div>
@@ -108,6 +102,6 @@
     </div>
   </div>
 </div>
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
