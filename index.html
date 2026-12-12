@@ -226,10 +226,8 @@
   #mathScreen { font-family: 'Nunito', 'Segoe UI', sans-serif; color: #2d3748; }
   #mathScreen .panel { background: #ffffff; }
 
-  /* Подзаголовок — крупнее и темнее */
   .math-subtitle { font-size: 18px; color: #4a5568; margin-bottom: 18px; font-weight: 700; }
 
-  /* Экран «Вся таблица» */
   .math-all-table {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -331,7 +329,6 @@
   }
   .math-result-score { font-size: 20px; color: #4a5568; margin-bottom: 22px; font-weight: 700; }
 
-  /* Ссылки внизу — крупнее и темнее */
   .math-back-btn {
     background: transparent; color: #4a5568; border: none;
     font-size: 19px; font-weight: 700; margin-top: 22px; cursor: pointer;
@@ -344,7 +341,6 @@
 <body>
 <div class="wrap">
 
-  <!-- ================= СТАРТОВЫЙ ЭКРАН ================= -->
   <div id="startScreen" class="start-screen">
     <div class="start-title">🎓 Что тренируем?</div>
     <div class="start-sub">Выбери предмет</div>
@@ -352,7 +348,6 @@
     <button class="subject-btn" data-subject="math">🔢 Математика</button>
   </div>
 
-  <!-- ================= АНГЛИЙСКИЙ ================= -->
   <div id="appScreen" style="display:none">
     <div class="topbar">
       <button class="btn-home" id="backHome">← На главную</button>
@@ -387,7 +382,6 @@
     </div>
   </div>
 
-  <!-- ================= МАТЕМАТИКА ================= -->
   <div id="mathScreen" style="display:none">
     <div class="topbar">
       <button class="btn-home" id="mathBackHome">← На главную</button>
@@ -437,9 +431,6 @@
 </div>
 
 <script>
-/* ========================================================= */
-/* ===================== АНГЛИЙСКИЙ ======================== */
-/* ========================================================= */
 const THEMES = {
   animals: {
     title: '🐾 Животные',
@@ -533,7 +524,6 @@ function spellOut(str) {
   return str.split(' ').map(w => w.split('').join('-')).join('   ');
 }
 
-/* ===================== ОЗВУЧКА ===================== */
 const PREFERRED_VOICES = [
   'Google US English',
   'Google UK English Female',
@@ -647,7 +637,6 @@ document.getElementById('voiceSelect').addEventListener('change', () => {
   speak('bird', null);
 });
 
-/* ===================== НАВИГАЦИЯ ЭКРАНОВ ===================== */
 function showScreen(name) {
   document.getElementById('startScreen').style.display = name === 'start'   ? 'block' : 'none';
   document.getElementById('appScreen').style.display   = name === 'english' ? 'block' : 'none';
@@ -678,7 +667,6 @@ document.getElementById('resetProgress').addEventListener('click', (e) => {
   render();
 });
 
-/* ===================== ВКЛАДКИ ТЕМ ===================== */
 function renderThemeTabs() {
   const box = document.getElementById('themeTabs');
   box.innerHTML = '';
@@ -706,7 +694,6 @@ document.querySelectorAll('#modeTabs .tab').forEach(t => {
   });
 });
 
-/* ===================== РЕНДЕР АНГЛИЙСКОГО ===================== */
 function render() {
   if (mode === 0) renderCards();
   if (mode === 1) renderBuild(0);
@@ -951,9 +938,6 @@ function renderMatch() {
   }
 }
 
-/* ========================================================= */
-/* ===================== МАТЕМАТИКА ======================== */
-/* ========================================================= */
 let mathSelectedLevel = 2;
 let mathRoundMultipliers = [];
 let mathRoundIndex = 0;
@@ -1120,7 +1104,6 @@ document.getElementById('mathGameAbort').addEventListener('click', () => showMat
 document.getElementById('mathRestartBtn').addEventListener('click', startMathGame);
 document.getElementById('mathResultBackBtn').addEventListener('click', () => showMathScreen('levels'));
 
-/* ===================== ЗАПУСК ===================== */
 initVoices();
 renderThemeTabs();
 updProgress();
