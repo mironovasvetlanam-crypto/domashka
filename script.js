@@ -415,7 +415,6 @@ function generateMathTask() {
   document.getElementById('mathProgressText').textContent = mathRoundIndex + 1;
 
   const mult = mathRoundMultipliers[mathRoundIndex];
-  
   const isMissing = Math.random() < 0.3; 
   const isFindFirst = Math.random() < 0.5; 
 
@@ -510,8 +509,7 @@ function showMathResult() {
 function startMathMatch() {
   const mg = document.getElementById('mathMatchGrid');
   const msg = document.getElementById('mathMatchMsg');
-  mg.innerHTML = '';
-  msg.textContent = '';
+  mg.innerHTML = ''; msg.textContent = '';
   let selLeft = null, selRight = null, done = 0;
 
   const pairs = [];
@@ -541,10 +539,8 @@ function startMathMatch() {
 
   function makeCard(data) {
     const c = document.createElement('button');
-    c.className = 'mcard';
-    c.textContent = data.txt;
-    c.dataset.id = data.id;
-    c.dataset.lang = data.lang;
+    c.className = 'mcard'; c.textContent = data.txt;
+    c.dataset.id = data.id; c.dataset.lang = data.lang;
     
     c.addEventListener('click', () => {
       if (c.classList.contains('done')) return;
@@ -562,12 +558,8 @@ function startMathMatch() {
           selLeft.classList.add('done'); selRight.classList.add('done');
           selLeft.classList.remove('sel'); selRight.classList.remove('sel');
           selLeft = selRight = null;
-          done++;
-          ding();
-          if (done === 5) {
-            msg.className = 'msg good'; msg.textContent = '🏆 Все пары найдены! Ты супер!';
-            confetti();
-          }
+          done++; ding();
+          if (done === 5) { msg.className = 'msg good'; msg.textContent = '🏆 Все пары найдены! Ты супер!'; confetti(); }
         } else {
           msg.className = 'msg bad'; msg.textContent = 'Не эта пара, попробуй ещё!';
           setTimeout(() => {
@@ -604,7 +596,27 @@ document.getElementById('mathRestartBtn').addEventListener('click', startMathGam
 document.getElementById('mathResultBackBtn').addEventListener('click', () => showMathScreen('levels'));
 document.getElementById('mathMatchBackBtn').addEventListener('click', () => showMathScreen('levels'));
 
-// Кнопка "Начать" (запускает либо тренировку, либо игру)
+// Умножение / Деление (на экране всей таблицы)
+document.querySelectorAll('.math-toggle-btn[data-op]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    mathOperation = btn.dataset.op;
+    document.querySelectorAll('.math-toggle-btn[data-op]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.math-toggle-btn[data-op="' + mathOperation + '"]').forEach(b => b.classList.add('active'));
+    buildAllTable();
+  });
+});
+
+// Тренировка / Найди пару (на экране выбора уровня)
+document.querySelectorAll('.math-toggle-btn[data-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    mathGameMode = btn.dataset.mode;
+    document.querySelectorAll('.math-toggle-btn[data-mode]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.math-toggle-btn[data-mode="' + mathGameMode + '"]').forEach(b => b.classList.add('active'));
+    document.getElementById('mathStartBtn').textContent = mathGameMode === 'train' ? 'Начать тренировку' : 'Начать игру';
+  });
+});
+
+// Кнопка "Начать"
 document.getElementById('mathStartBtn').addEventListener('click', () => {
   if (mathGameMode === 'train') {
     startMathGame();
@@ -612,26 +624,6 @@ document.getElementById('mathStartBtn').addEventListener('click', () => {
     startMathMatch();
     showMathScreen('match');
   }
-});
-
-// Переключатель Умножение / Деление
-document.querySelectorAll('.math-op-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    mathOperation = btn.dataset.op;
-    document.querySelectorAll('.math-op-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.math-op-btn[data-op="' + mathOperation + '"]').forEach(b => b.classList.add('active'));
-    if (document.getElementById('mathAllTableScreen').style.display !== 'none') buildAllTable();
-  });
-});
-
-// Переключатель Тренировка / Найди пару
-document.querySelectorAll('.math-mode-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    mathGameMode = btn.dataset.mode;
-    document.querySelectorAll('.math-mode-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.math-mode-btn[data-mode="' + mathGameMode + '"]').forEach(b => b.classList.add('active'));
-    document.getElementById('mathStartBtn').textContent = mathGameMode === 'train' ? 'Начать тренировку' : 'Начать игру';
-  });
 });
 
 initVoices(); renderThemeTabs(); updProgress(); render(); showScreen('start'); buildAllTable(); showMathScreen('alltable');
