@@ -556,7 +556,11 @@ function buildAllTable() {
     col.className = 'math-all-col';
     let html = '<div class="math-all-col-title">на ' + level + '</div>';
     for (let i = 1; i <= 10; i++) {
-      html += '<div class="math-all-row">' + level + ' × ' + i + ' = <b>' + (level * i) + '</b></div>';
+      if (mathOperation === 'mul') {
+        html += '<div class="math-all-row">' + level + ' × ' + i + ' = <b>' + (level * i) + '</b></div>';
+      } else {
+        html += '<div class="math-all-row">' + (level * i) + ' ÷ ' + level + ' = <b>' + i + '</b></div>';
+      }
     }
     col.innerHTML = html;
     box.appendChild(col);
