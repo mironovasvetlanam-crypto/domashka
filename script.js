@@ -596,7 +596,7 @@ document.getElementById('mathRestartBtn').addEventListener('click', startMathGam
 document.getElementById('mathResultBackBtn').addEventListener('click', () => showMathScreen('levels'));
 document.getElementById('mathMatchBackBtn').addEventListener('click', () => showMathScreen('levels'));
 
-// Умножение / Деление (на экране всей таблицы)
+// Умножение / Деление
 document.querySelectorAll('.math-toggle-btn[data-op]').forEach(btn => {
   btn.addEventListener('click', () => {
     mathOperation = btn.dataset.op;
@@ -606,7 +606,7 @@ document.querySelectorAll('.math-toggle-btn[data-op]').forEach(btn => {
   });
 });
 
-// Тренировка / Найди пару (на экране выбора уровня)
+// Тренировка / Найди пару
 document.querySelectorAll('.math-toggle-btn[data-mode]').forEach(btn => {
   btn.addEventListener('click', () => {
     mathGameMode = btn.dataset.mode;
