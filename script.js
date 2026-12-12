@@ -382,6 +382,7 @@ function showMathScreen(name) {
   document.getElementById('mathStartScreen').style.display    = name === 'levels'   ? 'block' : 'none';
   document.getElementById('mathGameScreen').style.display     = name === 'game'     ? 'block' : 'none';
   document.getElementById('mathResultScreen').style.display   = name === 'result'   ? 'block' : 'none';
+  document.getElementById('mathMatchScreen').style.display    = name === 'match'    ? 'block' : 'none';
 }
 
 function buildAllTable() {
@@ -413,20 +414,45 @@ function generateMathTask() {
   document.getElementById('mathProgressText').textContent = mathRoundIndex + 1;
 
   const mult = mathRoundMultipliers[mathRoundIndex];
+  
+  // 30% шанс, что попадется пример с пропуском
+  const isMissing = Math.random() < 0.3; 
+  const isFindFirst = Math.random() < 0.5; // Для умножения: ? * 3 или 3 * ?
+
   let questionText = '';
+
   if (mathOperation === 'mul') {
-    mathCurrentAnswer = mathSelectedLevel * mult;
-    questionText = mathSelectedLevel + ' × ' + mult + ' = ?';
+    if (!isMissing) {
+      mathCurrentAnswer = mathSelectedLevel * mult;
+      questionText = mathSelectedLevel + ' × ' + mult + ' = ?';
+    } else {
+      if (isFindFirst) {
+        mathCurrentAnswer = mathSelectedLevel;
+        questionText = '? × ' + mult + ' = ' + (mathSelectedLevel * mult);
+      } else {
+        mathCurrentAnswer = mult;
+        questionText = mathSelectedLevel + ' × ? = ' + (mathSelectedLevel * mult);
+      }
+    }
   } else {
-    mathCurrentAnswer = mult;
-    questionText = (mathSelectedLevel * mult) + ' ÷ ' + mathSelectedLevel + ' = ?';
+    // Деление
+    if (!isMissing) {
+      mathCurrentAnswer = mult;
+      questionText = (mathSelectedLevel * mult) + ' ÷ ' + mathSelectedLevel + ' = ?';
+    } else {
+      // Пример вида 64 / ? = 8
+      mathCurrentAnswer = mathSelectedLevel;
+      questionText = (mathSelectedLevel * mult) + ' ÷ ? = ' + mult;
+    }
   }
+  
   document.getElementById('mathTaskDisplay').textContent = questionText;
 
   const options = [mathCurrentAnswer];
   while (options.length < 4) {
     let fake;
-    if (Math.random() > 0.5) fake = mathCurrentAnswer + Math.floor(Math.random() * 10) - 5;
+    // Генерируем неправильные ответы близко к правильному
+    if (Math.random() > 0.5) fake = mathCurrentAnswer + Math.floor(Math.random() * 6) - 3;
     else fake = Math.floor(Math.random() * 10) + 1;
     if (fake > 0 && fake !== mathCurrentAnswer && !options.includes(fake)) options.push(fake);
   }
@@ -483,6 +509,88 @@ function showMathResult() {
   showMathScreen('result'); if (c >= 7) confetti();
 }
 
+// ===================== МАТЕМАТИКА: НАЙДИ ПАРУ =====================
+function startMathMatch() {
+  const mg = document.getElementById('mathMatchGrid');
+  const msg = document.getElementById('mathMatchMsg');
+  mg.innerHTML = '';
+  msg.textContent = '';
+  let selLeft = null, selRight = null, done = 0;
+
+  // Генерируем 5 случайных пар
+  const pairs = [];
+  const usedAnswers = new Set();
+  
+  while (pairs.length < 5) {
+    const lvl = Math.floor(Math.random() * 8) + 2; // от 2 до 9
+    const mult = Math.floor(Math.random() * 10) + 1; // от 1 до 10
+    
+    let expr, ans;
+    if (mathOperation === 'mul') {
+      expr = lvl + ' × ' + mult;
+      ans = lvl * mult;
+    } else {
+      expr = (lvl * mult) + ' ÷ ' + lvl;
+      ans = mult;
+    }
+
+    if (!usedAnswers.has(ans)) {
+      usedAnswers.add(ans);
+      pairs.push({ expr, ans, id: pairs.length });
+    }
+  }
+
+  const leftCol = pairs.map(p => ({ txt: p.expr, id: p.id, lang: 'en' })).sort(() => Math.random() - 0.5);
+  const rightCol = pairs.map(p => ({ txt: p.ans.toString(), id: p.id, lang: 'ru' })).sort(() => Math.random() - 0.5);
+
+  function makeCard(data) {
+    const c = document.createElement('button');
+    c.className = 'mcard';
+    c.textContent = data.txt;
+    c.dataset.id = data.id;
+    c.dataset.lang = data.lang;
+    
+    c.addEventListener('click', () => {
+      if (c.classList.contains('done')) return;
+      
+      if (data.lang === 'en') {
+        mg.querySelectorAll('.mcard[data-lang="en"]').forEach(x => x.classList.remove('sel'));
+        c.classList.add('sel'); selLeft = c;
+      } else {
+        mg.querySelectorAll('.mcard[data-lang="ru"]').forEach(x => x.classList.remove('sel'));
+        c.classList.add('sel'); selRight = c;
+      }
+
+      if (selLeft && selRight) {
+        if (selLeft.dataset.id === selRight.dataset.id) {
+          selLeft.classList.add('done'); selRight.classList.add('done');
+          selLeft.classList.remove('sel'); selRight.classList.remove('sel');
+          selLeft = selRight = null;
+          done++;
+          ding();
+          if (done === 5) {
+            msg.className = 'msg good'; msg.textContent = '🏆 Все пары найдены! Ты супер!';
+            confetti();
+          }
+        } else {
+          msg.className = 'msg bad'; msg.textContent = 'Не эта пара, попробуй ещё!';
+          setTimeout(() => {
+            if (selLeft) selLeft.classList.remove('sel');
+            if (selRight) selRight.classList.remove('sel');
+            selLeft = selRight = null;
+          }, 500);
+        }
+      }
+    });
+    return c;
+  }
+
+  for (let i = 0; i < 5; i++) {
+    mg.appendChild(makeCard(leftCol[i]));
+    mg.appendChild(makeCard(rightCol[i]));
+  }
+}
+
 // ===================== ЗАПУСК И ОБРАБОТЧИКИ =====================
 document.getElementById('testVoice').addEventListener('click', testVoice);
 document.getElementById('voiceSelect').addEventListener('change', () => { localStorage.setItem('tts_voice_name', document.getElementById('voiceSelect').value); speak('bird', null); });
@@ -499,6 +607,10 @@ document.getElementById('mathStartBtn').addEventListener('click', startMathGame)
 document.getElementById('mathGameAbort').addEventListener('click', () => showMathScreen('levels'));
 document.getElementById('mathRestartBtn').addEventListener('click', startMathGame);
 document.getElementById('mathResultBackBtn').addEventListener('click', () => showMathScreen('levels'));
+
+// Кнопки для "Найди пару"
+document.getElementById('mathMatchBtn').addEventListener('click', () => { startMathMatch(); showMathScreen('match'); });
+document.getElementById('mathMatchBackBtn').addEventListener('click', () => showMathScreen('alltable'));
 
 // Переключатель Умножение / Деление
 document.querySelectorAll('.math-op-btn').forEach(btn => {
