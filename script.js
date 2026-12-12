@@ -585,9 +585,17 @@ function generateMathTask() {
   document.getElementById('mathProgressText').textContent = mathRoundIndex + 1;
 
   const mult = mathRoundMultipliers[mathRoundIndex];
-  mathCurrentAnswer = mathSelectedLevel * mult;
-  document.getElementById('mathTaskDisplay').textContent =
-    mathSelectedLevel + ' × ' + mult + ' = ?';
+  let questionText = '';
+
+  if (mathOperation === 'mul') {
+    mathCurrentAnswer = mathSelectedLevel * mult;
+    questionText = mathSelectedLevel + ' × ' + mult + ' = ?';
+  } else {
+    const dividend = mathSelectedLevel * mult;
+    mathCurrentAnswer = mult;
+    questionText = dividend + ' ÷ ' + mathSelectedLevel + ' = ?';
+  }
+  document.getElementById('mathTaskDisplay').textContent = questionText;
 
   const options = [mathCurrentAnswer];
   while (options.length < 4) {
@@ -595,7 +603,7 @@ function generateMathTask() {
     if (Math.random() > 0.5) {
       fake = mathCurrentAnswer + Math.floor(Math.random() * 10) - 5;
     } else {
-      fake = mathSelectedLevel * (Math.floor(Math.random() * 10) + 1);
+      fake = Math.floor(Math.random() * 10) + 1;
     }
     if (fake > 0 && fake !== mathCurrentAnswer && !options.includes(fake)) {
       options.push(fake);
