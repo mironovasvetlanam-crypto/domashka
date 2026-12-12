@@ -45,10 +45,12 @@
   <div id="mathScreen" style="display:none">
     <div class="topbar">
       <button class="btn-home" id="mathBackHome">← На главную</button>
-      <h1>🔢 Таблица умножения</h1>
+      <h1>🔢 Математика</h1>
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
+      
+      <!-- Экран 1: Вся таблица -->
       <div id="mathAllTableScreen">
         <div class="math-op-toggle">
           <button class="math-op-btn active" data-op="mul">✖ Умножение</button>
@@ -57,8 +59,10 @@
         <div class="math-subtitle">Вся таблица — повтори и выбери, что тренировать.</div>
         <div class="math-all-table" id="mathAllTableGrid"></div>
         <button class="math-start-btn" id="mathAllStartBtn">Тренироваться</button>
+        <button class="math-start-btn" id="mathMatchBtn" style="background:#9f7aea; margin-top:10px;">🎴 Найди пару</button>
       </div>
 
+      <!-- Экран 2: Выбор уровня -->
       <div id="mathStartScreen" style="display:none">
         <div class="math-op-toggle">
           <button class="math-op-btn active" data-op="mul">✖ Умножение</button>
@@ -70,6 +74,7 @@
         <div><button class="math-back-btn" id="mathLevelsBackToTable">← Вся таблица</button></div>
       </div>
 
+      <!-- Экран 3: Игра -->
       <div id="mathGameScreen" style="display:none">
         <div class="math-header-info">
           <span>Пример <span id="mathProgressText">1</span> из 10</span>
@@ -81,6 +86,7 @@
         <button class="math-back-btn" id="mathGameAbort">← Прервать тренировку</button>
       </div>
 
+      <!-- Экран 4: Результат -->
       <div id="mathResultScreen" style="display:none">
         <div class="math-result-emoji" id="mathResultEmoji">🎉</div>
         <div class="math-result-title" id="mathResultTitle">Молодец!</div>
@@ -88,6 +94,15 @@
         <button class="math-start-btn" id="mathRestartBtn">Ещё раз</button>
         <div><button class="math-back-btn" id="mathResultBackBtn">← К выбору уровня</button></div>
       </div>
+
+      <!-- Экран 5: Найди пару -->
+      <div id="mathMatchScreen" style="display:none">
+        <div class="math-subtitle">Соедини пример с правильным ответом!</div>
+        <div class="match-grid" id="mathMatchGrid"></div>
+        <div class="msg" id="mathMatchMsg"></div>
+        <div><button class="math-back-btn" id="mathMatchBackBtn">← Назад</button></div>
+      </div>
+
     </div>
   </div>
 </div>
