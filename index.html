@@ -4,15 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Тренажёр: английский и математика</title>
-<!-- Подключаем стили -->
 <link rel="stylesheet" href="style.css">
-<!-- Подключаем шрифт для математики -->
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
-
-  <!-- ================= СТАРТОВЫЙ ЭКРАН ================= -->
   <div id="startScreen" class="start-screen">
     <div class="start-title">🎓 Что тренируем?</div>
     <div class="start-sub">Выбери предмет</div>
@@ -20,51 +16,40 @@
     <button class="subject-btn" data-subject="math">🔢 Математика</button>
   </div>
 
-  <!-- ================= АНГЛИЙСКИЙ ================= -->
   <div id="appScreen" style="display:none">
     <div class="topbar">
       <button class="btn-home" id="backHome">← На главную</button>
       <h1>🇬🇧 Тренажёр английских слов</h1>
       <span class="topbar-spacer"></span>
     </div>
-
     <div class="voice-bar">
-      <label>🔊 Голос:
-        <select id="voiceSelect"><option>Загрузка…</option></select>
-      </label>
+      <label>🔊 Голос: <select id="voiceSelect"><option>Загрузка…</option></select></label>
       <button class="btn-small" id="testVoice">▶ Проверить</button>
     </div>
     <div class="voice-warn" id="voiceWarn"></div>
-
     <div class="tabs" id="themeTabs"></div>
-
     <div class="tabs" id="modeTabs">
       <button class="tab active" data-m="0">📖 Карточки</button>
       <button class="tab" data-m="1">🧩 Собери слово</button>
       <button class="tab" data-m="2">✍️ Напиши по памяти</button>
       <button class="tab" data-m="3">🎴 Найди пару</button>
     </div>
-
     <div class="panel" id="panel"></div>
-
     <div class="progress">
-      Прогресс по теме: <b id="pcount">0</b> из <span id="ptotal">0</span> слов отработано
-      · ошибок: <b id="perrors">0</b>
+      Прогресс по теме: <b id="pcount">0</b> из <span id="ptotal">0</span> слов отработано · ошибок: <b id="perrors">0</b>
       <a href="#" class="reset-link" id="resetProgress">сбросить</a>
       <div class="bar"><i id="barFill"></i></div>
     </div>
   </div>
 
-  <!-- ================= МАТЕМАТИКА ================= -->
   <div id="mathScreen" style="display:none">
     <div class="topbar">
       <button class="btn-home" id="mathBackHome">← На главную</button>
       <h1>🔢 Таблица умножения</h1>
       <span class="topbar-spacer"></span>
     </div>
-
     <div class="panel">
-           <div id="mathAllTableScreen">
+      <div id="mathAllTableScreen">
         <div class="math-op-toggle">
           <button class="math-op-btn active" data-op="mul">✖ Умножение</button>
           <button class="math-op-btn" data-op="div">➗ Деление</button>
@@ -90,13 +75,9 @@
           <span>Пример <span id="mathProgressText">1</span> из 10</span>
           <span class="math-score-badge">Правильно: <span id="mathScoreText">0</span></span>
         </div>
-
         <div class="math-task" id="mathTaskDisplay">2 × 3 = ?</div>
-
         <div class="math-options" id="mathOptionsContainer"></div>
-
         <div class="math-praise" id="mathPraise"></div>
-
         <button class="math-back-btn" id="mathGameAbort">← Прервать тренировку</button>
       </div>
 
@@ -109,10 +90,7 @@
       </div>
     </div>
   </div>
-
 </div>
-
-<!-- Подключаем скрипты -->
 <script src="script.js"></script>
 </body>
 </html>
