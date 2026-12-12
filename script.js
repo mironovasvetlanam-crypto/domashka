@@ -33,14 +33,72 @@ const THEMES = {
       { en: 'firefighter', ru: 'пожарный',  emoji: '🚒',   phrase: 'The firefighter is brave.',   tr: 'Пожарный смелый.' },
       { en: 'vet',         ru: 'ветеринар', emoji: '🧑‍⚕️🐈', phrase: 'I am a vet.',              tr: 'Я ветеринар.' }
     ]
+  },
+  colors: {
+    title: '🎨 Цвета',
+    words: [
+      { en: 'red',    ru: 'красный', emoji: '🔴', phrase: 'The apple is red.',      tr: 'Яблоко красное.' },
+      { en: 'blue',   ru: 'синий',   emoji: '🔵', phrase: 'The sky is blue.',       tr: 'Небо синее.' },
+      { en: 'green',  ru: 'зеленый', emoji: '🟢', phrase: 'The grass is green.',    tr: 'Трава зеленая.' },
+      { en: 'yellow', ru: 'желтый',  emoji: '🟡', phrase: 'The sun is yellow.',     tr: 'Солнце желтое.' },
+      { en: 'black',  ru: 'черный',  emoji: '⚫', phrase: 'The cat is black.',      tr: 'Кошка черная.' },
+      { en: 'white',  ru: 'белый',   emoji: '⚪', phrase: 'The snow is white.',     tr: 'Снег белый.' }
+    ]
+  },
+  numbers: {
+    title: '🔢 Числа',
+    words: [
+      { en: 'one',   ru: 'один',   emoji: '1️⃣', phrase: 'I have one cat.',   tr: 'У меня один кот.' },
+      { en: 'two',   ru: 'два',    emoji: '2️⃣', phrase: 'I have two dogs.',  tr: 'У меня две собаки.' },
+      { en: 'three', ru: 'три',    emoji: '3️⃣', phrase: 'I have three books.',tr: 'У меня три книги.' },
+      { en: 'four',  ru: 'четыре', emoji: '4️⃣', phrase: 'I have four pens.', tr: 'У меня четыре ручки.' },
+      { en: 'five',  ru: 'пять',   emoji: '5️⃣', phrase: 'I have five toys.', tr: 'У меня пять игрушек.' },
+      { en: 'six',   ru: 'шесть',  emoji: '6️⃣', phrase: 'I have six eggs.',  tr: 'У меня шесть яиц.' }
+    ]
+  },
+  family: {
+    title: '👨‍👩‍👧‍👦 Семья',
+    words: [
+      { en: 'mother',     ru: 'мама',     emoji: '👩', phrase: 'My mother is kind.',       tr: 'Моя мама добрая.' },
+      { en: 'father',     ru: 'папа',     emoji: '👨', phrase: 'My father is strong.',     tr: 'Мой папа сильный.' },
+      { en: 'sister',     ru: 'сестра',   emoji: '👧', phrase: 'My sister is small.',      tr: 'Моя сестра маленькая.' },
+      { en: 'brother',    ru: 'брат',     emoji: '👦', phrase: 'My brother is funny.',     tr: 'Мой брат смешной.' },
+      { en: 'grandmother',ru: 'бабушка',  emoji: '👵', phrase: 'My grandmother is nice.',  tr: 'Моя бабушка хорошая.' },
+      { en: 'grandfather',ru: 'дедушка',  emoji: '👴', phrase: 'My grandfather is wise.',  tr: 'Мой дедушка мудрый.' }
+    ]
   }
 };
 
 let currentTheme = 'animals';
 let mode = 0;
+
+// Загрузка прогресса из памяти браузера
+let savedProgress = {};
+try { savedProgress = JSON.parse(localStorage.getItem('domashka_progress')) || {}; } catch (e) {}
+
 const learnedByTheme = {};
 const wrongByTheme = {};
-Object.keys(THEMES).forEach(k => { learnedByTheme[k] = new Set(); wrongByTheme[k] = 0; });
+Object.keys(THEMES).forEach(k => {
+  if (savedProgress[k]) {
+    learnedByTheme[k] = new Set(savedProgress[k].learned || []);
+    wrongByTheme[k] = savedProgress[k].wrong || 0;
+  } else {
+    learnedByTheme[k] = new Set();
+    wrongByTheme[k] = 0;
+  }
+});
+
+// Функция сохранения прогресса
+function saveProgress() {
+  const toSave = {};
+  Object.keys(THEMES).forEach(k => {
+    toSave[k] = {
+      learned: [...learnedByTheme[k]],
+      wrong: wrongByTheme[k]
+    };
+  });
+  try { localStorage.setItem('domashka_progress', JSON.stringify(toSave)); } catch (e) {}
+}
 
 const panel = document.getElementById('panel');
 const words = () => THEMES[currentTheme].words;
@@ -53,6 +111,7 @@ function updProgress() {
   document.getElementById('ptotal').textContent = total;
   document.getElementById('perrors').textContent = wrongByTheme[currentTheme] || 0;
   document.getElementById('barFill').style.width = (total ? done / total * 100 : 0) + '%';
+  saveProgress(); // Сохраняем при каждом обновлении
 }
 
 function addWrong() {
@@ -134,8 +193,8 @@ function fillVoiceSelect() {
     return;
   }
   warn.style.display = 'none';
-  const saved = localStorage.getItem('tts_voice_name');
-  const savedVoice = saved ? en.find(v => v.name === saved) : null;
+  const savedVoiceName = localStorage.getItem('tts_voice_name');
+  const savedVoice = savedVoiceName ? en.find(v => v.name === savedVoiceName) : null;
   const target = savedVoice || pickBestVoice(en);
   sel.innerHTML = '';
   en.forEach(v => {
@@ -585,7 +644,16 @@ document.getElementById('voiceSelect').addEventListener('change', () => { localS
 document.querySelectorAll('.subject-btn').forEach(b => b.addEventListener('click', () => { if (b.dataset.subject === 'english') { showScreen('english'); updProgress(); render(); } else { showScreen('math'); buildAllTable(); showMathScreen('alltable'); } }));
 document.getElementById('backHome').addEventListener('click', () => showScreen('start'));
 document.getElementById('mathBackHome').addEventListener('click', () => showScreen('start'));
-document.getElementById('resetProgress').addEventListener('click', (e) => { e.preventDefault(); learnedByTheme[currentTheme].clear(); wrongByTheme[currentTheme] = 0; updProgress(); render(); });
+
+// Сброс прогресса (теперь еще и из памяти браузера)
+document.getElementById('resetProgress').addEventListener('click', (e) => { 
+  e.preventDefault(); 
+  learnedByTheme[currentTheme].clear(); 
+  wrongByTheme[currentTheme] = 0; 
+  updProgress(); 
+  render(); 
+});
+
 document.querySelectorAll('#modeTabs .tab').forEach(t => t.addEventListener('click', () => { document.querySelectorAll('#modeTabs .tab').forEach(x => x.classList.remove('active')); t.classList.add('active'); mode = +t.dataset.m; render(); }));
 
 // Кнопки навигации математики
