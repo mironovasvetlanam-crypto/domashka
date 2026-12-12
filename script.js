@@ -687,6 +687,7 @@ function showMathResult() {
   if (c >= 7) confetti();
 }
 
+// Кнопки навигации математики
 document.getElementById('mathAllStartBtn').addEventListener('click', () => showMathScreen('levels'));
 document.getElementById('mathLevelsBackToTable').addEventListener('click', () => showMathScreen('alltable'));
 document.getElementById('mathStartBtn').addEventListener('click', startMathGame);
@@ -694,17 +695,21 @@ document.getElementById('mathGameAbort').addEventListener('click', () => showMat
 document.getElementById('mathRestartBtn').addEventListener('click', startMathGame);
 document.getElementById('mathResultBackBtn').addEventListener('click', () => showMathScreen('levels'));
 
-/* ===================== ЗАПУСК ===================== */
+// Переключатель Умножение / Деление
 document.querySelectorAll('.math-op-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     mathOperation = btn.dataset.op;
     document.querySelectorAll('.math-op-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.math-op-btn[data-op="' + mathOperation + '"]').forEach(b => b.classList.add('active'));
+    
+    // Если мы на экране "Вся таблица", перерисовываем её
     if (document.getElementById('mathAllTableScreen').style.display !== 'none') {
       buildAllTable();
     }
   });
 });
+
+// Запуск приложения
 initVoices();
 renderThemeTabs();
 updProgress();
