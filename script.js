@@ -101,7 +101,10 @@ const THEMES = {
     ]
   }
 };
-
+const RU_WORDS = [
+  'МАМА', 'ПАПА', 'КОТ', 'ДОМ', 'ЛЕС', 'СЫР', 'РАК', 'ЛУК', 
+  'МЯЧ', 'СТОЛ', 'СТУЛ', 'ОКНО', 'РЫБА', 'РУКА', 'НОГА', 'ЗИМА', 'ВЕСНА'
+];
 let currentTheme = 'animals';
 let mode = 0;
 
@@ -253,10 +256,23 @@ function speak(text, el) {
   if (!('speechSynthesis' in window)) return;
   try {
     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
+    
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 0.85; u.pitch = 1;
-    const voice = getSelectedVoice() || pickBestVoice(getEnglishVoices());
-    if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
+    
+    // Проверяем: если есть русские буквы, ставим русский язык
+    const isRussian = /[а-яА-Я]/.test(text);
+    const voices = window.speechSynthesis.getVoices();
+    
+    if (isRussian) {
+      u.lang = 'ru-RU';
+      const ruVoice = voices.find(v => v.lang.startsWith('ru'));
+      if (ruVoice) u.voice = ruVoice;
+    } else {
+      const voice = getSelectedVoice() || pickBestVoice(getEnglishVoices());
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
+    }
+    
     if (el) {
       el.classList.add('speaking');
       const stop = () => el.classList.remove('speaking');
@@ -286,6 +302,11 @@ function showScreen(name) {
   document.getElementById('startScreen').style.display = name === 'start'   ? 'block' : 'none';
   document.getElementById('appScreen').style.display   = name === 'english' ? 'block' : 'none';
   document.getElementById('mathScreen').style.display  = name === 'math'    ? 'block' : 'none';
+  document.getElementById('readingScreen').style.display = name === 'reading' ? 'block' : 'none';
+  
+  if (name === 'reading') {
+    startReadingGame();
+  }
 }
 
 function renderThemeTabs() {
@@ -725,13 +746,99 @@ function startMathMatch() {
     mg.appendChild(makeCard(rightCol[i]));
   }
 }
+let currentReadingTarget = '';
 
+function startReadingGame() {
+  const optsContainer = document.getElementById('readingOptions');
+  const msg = document.getElementById('readingMsg');
+  const playBtn = document.getElementById('playRussianWord');
+  optsContainer.innerHTML = '';
+  msg.textContent = '';
+
+  // Выбираем 1 правильное слово и 2 неправильных
+  const shuffled = [...RU_WORDS].sort(() => Math.random() - 0.5);
+  const options = shuffled.slice(0, 3);
+  currentReadingTarget = options[0]; // Первое слово будет правильным
+  
+  // Озвучиваем его сразу при старте
+  setTimeout(() => speak(currentReadingTarget, playBtn), 300);
+
+  // Кнопка повтора
+  playBtn.onclick = () => speak(currentReadingTarget, playBtn);
+
+  // Перемешиваем варианты для показа
+  options.sort(() => Math.random() - 0.5);
+
+  let answered = false;
+
+  options.forEach(word => {
+    const btn = document.createElement('button');
+    btn.className = 'reading-btn';
+    btn.textContent = word;
+    
+    btn.onclick = () => {
+      if (answered) return;
+      
+      if (word === currentReadingTarget) {
+        answered = true;
+        btn.classList.add('correct');
+        msg.className = 'msg good';
+        msg.textContent = '🎉 Правильно! Молодец!';
+        ding();
+        confetti();
+        
+        // Через 1.5 сек даем новое слово
+        setTimeout(() => {
+          startReadingGame();
+        }, 1500);
+      } else {
+        btn.classList.add('wrong');
+        msg.className = 'msg bad';
+        msg.textContent = 'Ой, не это слово. Послушай еще раз!';
+        setTimeout(() => btn.classList.remove('wrong'), 500);
+      }
+    };
+    optsContainer.appendChild(btn);
+  });
+}
+
+// ... (В обработчиках кнопок стартового экрана добавляем переход на чтение)
+document.querySelectorAll('.subject-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    if (b.dataset.subject === 'english') {
+      showScreen('english');
+      updProgress();
+      render();
+    } else if (b.dataset.subject === 'math') {
+      showScreen('math');
+      buildAllTable();
+      showMathScreen('alltable');
+    } else if (b.dataset.subject === 'reading') {
+      showScreen('reading');
+    }
+  });
+});
+
+// Добавляем кнопку "На главную" для чтения
+document.getElementById('readingBackHome').addEventListener('click', () => showScreen('start'));
 // ===================== ЗАПУСК И ОБРАБОТЧИКИ =====================
 document.getElementById('testVoice').addEventListener('click', testVoice);
 document.getElementById('voiceSelect').addEventListener('change', () => { localStorage.setItem('tts_voice_name', document.getElementById('voiceSelect').value); speak('bird', null); });
-document.querySelectorAll('.subject-btn').forEach(b => b.addEventListener('click', () => { if (b.dataset.subject === 'english') { showScreen('english'); updProgress(); render(); } else { showScreen('math'); buildAllTable(); showMathScreen('alltable'); } }));
-document.getElementById('backHome').addEventListener('click', () => showScreen('start'));
-document.getElementById('mathBackHome').addEventListener('click', () => showScreen('start'));
+document.querySelectorAll('.subject-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    if (b.dataset.subject === 'english') {
+      showScreen('english');
+      updProgress();
+      render();
+    } else if (b.dataset.subject === 'math') {
+      showScreen('math');
+      buildAllTable();
+      showMathScreen('alltable');
+    } else if (b.dataset.subject === 'reading') {
+      showScreen('reading');
+    }
+  });
+});
 
 document.getElementById('resetProgress').addEventListener('click', (e) => { 
   e.preventDefault(); 
@@ -780,5 +887,5 @@ document.getElementById('mathStartBtn').addEventListener('click', () => {
     showMathScreen('match');
   }
 });
-
+document.getElementById('readingBackHome').addEventListener('click', () => showScreen('start'));
 initVoices(); renderThemeTabs(); updProgress(); render(); showScreen('start'); buildAllTable(); showMathScreen('alltable');
