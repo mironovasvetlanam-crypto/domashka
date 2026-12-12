@@ -516,6 +516,7 @@ function renderMatch() {
 /* ===================== МАТЕМАТИКА ======================== */
 /* ========================================================= */
 let mathSelectedLevel = 2;
+let mathOperation = 'mul'; // 'mul' — умножение, 'div' — деление
 let mathRoundMultipliers = [];
 let mathRoundIndex = 0;
 let mathRoundCorrect = 0;
