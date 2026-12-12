@@ -45,17 +45,6 @@ const THEMES = {
       { en: 'white',  ru: 'белый',   emoji: '⚪', phrase: 'The snow is white.',     tr: 'Снег белый.' }
     ]
   },
-  numbers: {
-    title: '🔢 Числа',
-    words: [
-      { en: 'one',   ru: 'один',   emoji: '1️⃣', phrase: 'I have one cat.',   tr: 'У меня один кот.' },
-      { en: 'two',   ru: 'два',    emoji: '2️⃣', phrase: 'I have two dogs.',  tr: 'У меня две собаки.' },
-      { en: 'three', ru: 'три',    emoji: '3️⃣', phrase: 'I have three books.',tr: 'У меня три книги.' },
-      { en: 'four',  ru: 'четыре', emoji: '4️⃣', phrase: 'I have four pens.', tr: 'У меня четыре ручки.' },
-      { en: 'five',  ru: 'пять',   emoji: '5️⃣', phrase: 'I have five toys.', tr: 'У меня пять игрушек.' },
-      { en: 'six',   ru: 'шесть',  emoji: '6️⃣', phrase: 'I have six eggs.',  tr: 'У меня шесть яиц.' }
-    ]
-  },
   family: {
     title: '👨‍👩‍👧‍👦 Семья',
     words: [
@@ -66,13 +55,56 @@ const THEMES = {
       { en: 'grandmother',ru: 'бабушка',  emoji: '👵', phrase: 'My grandmother is nice.',  tr: 'Моя бабушка хорошая.' },
       { en: 'grandfather',ru: 'дедушка',  emoji: '👴', phrase: 'My grandfather is wise.',  tr: 'Мой дедушка мудрый.' }
     ]
+  },
+  num1: {
+    title: '🔢 Числа 1-10',
+    words: [
+      { en: 'one',   ru: 'один',   emoji: '1️⃣', phrase: 'I have one cat.',   tr: 'У меня один кот.' },
+      { en: 'two',   ru: 'два',    emoji: '2️⃣', phrase: 'I have two dogs.',  tr: 'У меня две собаки.' },
+      { en: 'three', ru: 'три',    emoji: '3️⃣', phrase: 'I have three books.',tr: 'У меня три книги.' },
+      { en: 'four',  ru: 'четыре', emoji: '4️⃣', phrase: 'I have four pens.', tr: 'У меня четыре ручки.' },
+      { en: 'five',  ru: 'пять',   emoji: '5️⃣', phrase: 'I have five toys.', tr: 'У меня пять игрушек.' },
+      { en: 'six',   ru: 'шесть',  emoji: '6️⃣', phrase: 'I have six eggs.',  tr: 'У меня шесть яиц.' },
+      { en: 'seven', ru: 'семь',   emoji: '7️⃣', phrase: 'I have seven hats.', tr: 'У меня семь шляп.' },
+      { en: 'eight', ru: 'восемь', emoji: '8️⃣', phrase: 'I have eight balls.',tr: 'У меня восемь мячей.' },
+      { en: 'nine',  ru: 'девять', emoji: '9️⃣', phrase: 'I have nine cars.',  tr: 'У меня девять машин.' },
+      { en: 'ten',   ru: 'десять', emoji: '🔟', phrase: 'I have ten fingers.',tr: 'У меня десять пальцев.' }
+    ]
+  },
+  num2: {
+    title: '🔢 Числа 11-20',
+    words: [
+      { en: 'eleven',    ru: 'одиннадцать', emoji: '1️⃣1️⃣', phrase: 'I see eleven birds.',    tr: 'Я вижу одиннадцать птиц.' },
+      { en: 'twelve',    ru: 'двенадцать',  emoji: '1️⃣2️⃣', phrase: 'I see twelve stars.',    tr: 'Я вижу двенадцать звезд.' },
+      { en: 'thirteen',  ru: 'тринадцать',  emoji: '1️⃣3️⃣', phrase: 'I see thirteen cats.',   tr: 'Я вижу тринадцать кошек.' },
+      { en: 'fourteen',  ru: 'четырнадцать',emoji: '1️⃣4️⃣', phrase: 'I see fourteen dogs.',   tr: 'Я вижу четырнадцать собак.' },
+      { en: 'fifteen',   ru: 'пятнадцать',  emoji: '1️⃣5️⃣', phrase: 'I see fifteen fish.',    tr: 'Я вижу пятнадцать рыб.' },
+      { en: 'sixteen',   ru: 'шестнадцать', emoji: '1️⃣6️⃣', phrase: 'I see sixteen eggs.',    tr: 'Я вижу шестнадцать яиц.' },
+      { en: 'seventeen', ru: 'семнадцать',  emoji: '1️⃣7️⃣', phrase: 'I see seventeen toys.',  tr: 'Я вижу семнадцать игрушек.' },
+      { en: 'eighteen',  ru: 'восемнадцать',emoji: '1️⃣8️⃣', phrase: 'I see eighteen pens.',   tr: 'Я вижу восемнадцать ручек.' },
+      { en: 'nineteen',  ru: 'девятнадцать',emoji: '1️⃣9️⃣', phrase: 'I see nineteen hats.',   tr: 'Я вижу девятнадцать шляп.' },
+      { en: 'twenty',    ru: 'двадцать',    emoji: '2️⃣0️⃣', phrase: 'I see twenty cars.',     tr: 'Я вижу двадцать машин.' }
+    ]
+  },
+  num3: {
+    title: '🔢 Десятки',
+    words: [
+      { en: 'ten',   ru: 'десять',   emoji: '🔟', phrase: 'Ten is a good number.', tr: 'Десять — хорошее число.' },
+      { en: 'twenty',ru: 'двадцать', emoji: '2️⃣0️⃣', phrase: 'I have twenty toys.', tr: 'У меня двадцать игрушек.' },
+      { en: 'thirty',ru: 'тридцать', emoji: '3️⃣0️⃣', phrase: 'I have thirty books.', tr: 'У меня тридцать книг.' },
+      { en: 'forty', ru: 'сорок',    emoji: '4️⃣0️⃣', phrase: 'I have forty pens.',  tr: 'У меня сорок ручек.' },
+      { en: 'fifty', ru: 'пятьдесят',emoji: '5️⃣0️⃣', phrase: 'I have fifty hats.',  tr: 'У меня пятьдесят шляп.' },
+      { en: 'sixty', ru: 'шестьдесят',emoji: '6️⃣0️⃣', phrase: 'I have sixty eggs.', tr: 'У меня шестьдесят яиц.' },
+      { en: 'seventy',ru:'семьдесят',emoji: '7️⃣0️⃣', phrase: 'I have seventy cars.',tr: 'У меня семьдесят машин.' },
+      { en: 'eighty',ru: 'восемьдесят',emoji:'8️⃣0️⃣', phrase: 'I have eighty balls.',tr: 'У меня восемьдесят мячей.' },
+      { en: 'ninety',ru: 'девяносто',emoji: '9️⃣0️⃣', phrase: 'I have ninety fish.', tr: 'У меня девяносто рыб.' }
+    ]
   }
 };
 
 let currentTheme = 'animals';
 let mode = 0;
 
-// Загрузка прогресса из памяти браузера
 let savedProgress = {};
 try { savedProgress = JSON.parse(localStorage.getItem('domashka_progress')) || {}; } catch (e) {}
 
@@ -88,14 +120,10 @@ Object.keys(THEMES).forEach(k => {
   }
 });
 
-// Функция сохранения прогресса
 function saveProgress() {
   const toSave = {};
   Object.keys(THEMES).forEach(k => {
-    toSave[k] = {
-      learned: [...learnedByTheme[k]],
-      wrong: wrongByTheme[k]
-    };
+    toSave[k] = { learned: [...learnedByTheme[k]], wrong: wrongByTheme[k] };
   });
   try { localStorage.setItem('domashka_progress', JSON.stringify(toSave)); } catch (e) {}
 }
@@ -104,6 +132,15 @@ const panel = document.getElementById('panel');
 const words = () => THEMES[currentTheme].words;
 const learned = () => learnedByTheme[currentTheme];
 
+function checkThemeComplete() {
+  if (learned().size === words().length) {
+    confetti();
+    setTimeout(() => confetti(), 500);
+    setTimeout(() => confetti(), 1000);
+    // Можно добавить звук фанфар, если нужно
+  }
+}
+
 function updProgress() {
   const total = words().length;
   const done = learned().size;
@@ -111,7 +148,7 @@ function updProgress() {
   document.getElementById('ptotal').textContent = total;
   document.getElementById('perrors').textContent = wrongByTheme[currentTheme] || 0;
   document.getElementById('barFill').style.width = (total ? done / total * 100 : 0) + '%';
-  saveProgress(); // Сохраняем при каждом обновлении
+  saveProgress(); 
 }
 
 function addWrong() {
@@ -274,6 +311,7 @@ function render() {
   if (mode === 1) renderBuild(0);
   if (mode === 2) renderWrite(0);
   if (mode === 3) renderMatch();
+  if (mode === 4) renderAudio();
 }
 
 function showExample(phraseBox, phrase, tr) {
@@ -338,7 +376,7 @@ function renderBuild(idx) {
         if (pos >= target.length) {
           msg.className = 'msg good'; msg.textContent = '🎉 Правильно! ' + w.en + ' — ' + w.ru;
           if (w.phrase) showExample(phraseBox, w.phrase, w.tr);
-          ding(); confetti(); speak(w.en, null); learned().add(w.en); updProgress();
+          ding(); confetti(); speak(w.en, null); learned().add(w.en); updProgress(); checkThemeComplete();
         }
       } else {
         c.classList.add('wrong'); msg.className = 'msg bad'; msg.textContent = 'Ой, не та буква! Попробуй ещё.';
@@ -363,7 +401,7 @@ function renderWrite(idx) {
     if (val === w.en) {
       inp.classList.add('ok'); msg.className = 'msg good'; msg.textContent = '🎉 Отлично написано! ' + w.en + ' — ' + w.ru;
       if (w.phrase) showExample(phraseBox, w.phrase, w.tr);
-      ding(); confetti(); speak(w.en, null); learned().add(w.en); updProgress();
+      ding(); confetti(); speak(w.en, null); learned().add(w.en); updProgress(); checkThemeComplete();
     } else {
       inp.classList.add('wrong'); msg.className = 'msg bad'; msg.textContent = 'Почти! «' + w.ru + '» пишется так: ' + spellOut(w.en);
       addWrong(); setTimeout(() => inp.classList.remove('wrong'), 400);
@@ -396,7 +434,7 @@ function renderMatch() {
       if (selEng && selRus) {
         if (selEng.dataset.id === selRus.dataset.id) {
           selEng.classList.add('done'); selRus.classList.add('done'); selEng.classList.remove('sel'); selRus.classList.remove('sel');
-          selEng = selRus = null; done++; ding(); learned().add(list[data.id].en); updProgress();
+          selEng = selRus = null; done++; ding(); learned().add(list[data.id].en); updProgress(); checkThemeComplete();
           if (done === list.length) { msg.className = 'msg good'; msg.textContent = '🏆 Все пары найдены! Ты супер!'; confetti(); }
         } else {
           msg.className = 'msg bad'; msg.textContent = 'Не эта пара, попробуй ещё!'; addWrong();
@@ -407,6 +445,56 @@ function renderMatch() {
     return c;
   }
   for (let i = 0; i < list.length; i++) { mg.appendChild(makeCard(enColumn[i])); mg.appendChild(makeCard(ruColumn[i])); }
+}
+
+// ===================== РЕЖИМ 4: ЧИТАЕМ (АУДИРОВАНИЕ) =====================
+function renderAudio() {
+  const list = words();
+  // Берем случайное слово
+  const targetWord = list[Math.floor(Math.random() * list.length)];
+  
+  // Формируем 3 варианта (1 правильный и 2 случайных из этой же темы)
+  let options = [targetWord];
+  while (options.length < 3) {
+    const fake = list[Math.floor(Math.random() * list.length)];
+    if (!options.find(o => o.en === fake.en)) options.push(fake);
+  }
+  options.sort(() => Math.random() - 0.5); // Перемешиваем
+
+  panel.innerHTML = 
+    '<div class="hint-line">Прочитай слово и найди кнопку, где оно произносится!</div>' +
+    '<div class="audio-word">' + targetWord.en + '</div>' +
+    '<div class="audio-options" id="audioOpts"></div>';
+
+  const container = panel.querySelector('#audioOpts');
+  let answered = false;
+
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'audio-btn';
+    btn.innerHTML = '🔊'; // Только иконка
+    btn.onclick = () => {
+      if (answered) return;
+      speak(opt.en, btn); // Озвучиваем слово
+      
+      // Даем время прослушать перед проверкой (если это не правильный ответ, 
+      // то мы просто озвучиваем, но если правильный - засчитываем)
+      if (opt.en === targetWord.en) {
+        answered = true;
+        btn.classList.add('correct');
+        ding();
+        learned().add(targetWord.en); 
+        updProgress();
+        checkThemeComplete();
+        
+        setTimeout(() => {
+          // Через 1.5 секунды показываем новое слово
+          if (mode === 4) renderAudio();
+        }, 1500);
+      }
+    };
+    container.appendChild(btn);
+  });
 }
 
 // ===================== МАТЕМАТИКА =====================
@@ -645,7 +733,6 @@ document.querySelectorAll('.subject-btn').forEach(b => b.addEventListener('click
 document.getElementById('backHome').addEventListener('click', () => showScreen('start'));
 document.getElementById('mathBackHome').addEventListener('click', () => showScreen('start'));
 
-// Сброс прогресса (теперь еще и из памяти браузера)
 document.getElementById('resetProgress').addEventListener('click', (e) => { 
   e.preventDefault(); 
   learnedByTheme[currentTheme].clear(); 
