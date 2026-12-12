@@ -332,3 +332,14 @@
     padding: 8px 12px;
   }
   .math-back-btn:active { color: #1a202c; }
+.math-op-toggle {
+    display: flex; gap: 8px; justify-content: center; margin-bottom: 18px;
+}
+.math-op-btn {
+    background: #e2e8f0; border: none; border-radius: 20px;
+    padding: 10px 20px; font-size: 16px; font-weight: bold;
+    color: #4a5568; cursor: pointer; transition: .15s; font-family: inherit;
+}
+.math-op-btn.active {
+    background: #4299e1; color: white; box-shadow: 0 4px 10px rgba(66,153,225,.4);
+}
