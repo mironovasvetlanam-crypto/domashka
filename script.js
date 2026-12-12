@@ -695,6 +695,16 @@ document.getElementById('mathRestartBtn').addEventListener('click', startMathGam
 document.getElementById('mathResultBackBtn').addEventListener('click', () => showMathScreen('levels'));
 
 /* ===================== ЗАПУСК ===================== */
+document.querySelectorAll('.math-op-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    mathOperation = btn.dataset.op;
+    document.querySelectorAll('.math-op-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.math-op-btn[data-op="' + mathOperation + '"]').forEach(b => b.classList.add('active'));
+    if (document.getElementById('mathAllTableScreen').style.display !== 'none') {
+      buildAllTable();
+    }
+  });
+});
 initVoices();
 renderThemeTabs();
 updProgress();
