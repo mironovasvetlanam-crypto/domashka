@@ -212,6 +212,22 @@ h1 { text-align: center; font-size: 26px; color: #2e7d32; margin-bottom: 14px; }
 }
 .speak-badge { font-size: 12px; color: #7a8a6a; margin-top: -2px; }
 
+/* ===== НОВЫЙ РЕЖИМ: ЧИТАЕМ ===== */
+.audio-word {
+  font-size: 48px; font-weight: 900; color: #2d3748; margin: 20px 0 30px; letter-spacing: 2px;
+}
+.audio-options {
+  display: flex; flex-direction: column; gap: 12px; max-width: 300px; margin: 0 auto;
+}
+.audio-btn {
+  background: #e2e8f0; border: 3px solid #cbd5e0; border-radius: 15px;
+  padding: 15px; font-size: 24px; cursor: pointer; transition: .15s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.audio-btn:active { background: #cbd5e0; }
+.audio-btn.correct { background: #c6f6d5; border-color: #48bb78; }
+.audio-btn.wrong { background: #fed7d7; border-color: #f56565; animation: shake .3s; }
+
 /* ===================================================== */
 /* ===================== МАТЕМАТИКА ===================== */
 /* ===================================================== */
@@ -220,7 +236,6 @@ h1 { text-align: center; font-size: 26px; color: #2e7d32; margin-bottom: 14px; }
 
 .math-subtitle { font-size: 18px; color: #4a5568; margin-bottom: 18px; font-weight: 700; }
 
-/* Красивые переключатели (как на iPhone) */
 .math-toggle-group {
   display: flex; background: #e2e8f0; border-radius: 12px;
   padding: 4px; margin: 0 auto 20px; max-width: 340px;
@@ -235,32 +250,18 @@ h1 { text-align: center; font-size: 26px; color: #2e7d32; margin-bottom: 14px; }
 }
 
 .math-all-table {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 14px;
-  margin: 16px 0;
-  text-align: left;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px; margin: 16px 0; text-align: left;
 }
 .math-all-col {
-  background: #f7fafc;
-  border-radius: 14px;
-  padding: 14px 16px;
-  border: 1px solid #e2e8f0;
+  background: #f7fafc; border-radius: 14px; padding: 14px 16px; border: 1px solid #e2e8f0;
 }
 .math-all-col-title {
-  font-weight: 900;
-  color: #2b6cb0;
-  margin-bottom: 10px;
-  font-size: 22px;
-  text-align: center;
-  letter-spacing: 0.5px;
+  font-weight: 900; color: #2b6cb0; margin-bottom: 10px;
+  font-size: 22px; text-align: center; letter-spacing: 0.5px;
 }
 .math-all-row {
-  font-size: 19px;
-  color: #2d3748;
-  padding: 4px 0;
-  white-space: nowrap;
-  font-weight: 700;
+  font-size: 19px; color: #2d3748; padding: 4px 0; white-space: nowrap; font-weight: 700;
 }
 .math-all-row b { color: #2f855a; font-weight: 900; }
 
@@ -271,13 +272,11 @@ h1 { text-align: center; font-size: 26px; color: #2e7d32; margin-bottom: 14px; }
 .math-level-btn {
   background: #e2e8f0; border: none; border-radius: 12px;
   padding: 16px 0; font-size: 20px; font-weight: 900;
-  color: #4a5568; cursor: pointer; transition: .15s;
-  font-family: inherit;
+  color: #4a5568; cursor: pointer; transition: .15s; font-family: inherit;
 }
 .math-level-btn:active { transform: scale(0.95); }
 .math-level-btn.selected {
-  background: #4299e1; color: white;
-  box-shadow: 0 4px 10px rgba(66,153,225,.4);
+  background: #4299e1; color: white; box-shadow: 0 4px 10px rgba(66,153,225,.4);
 }
 
 .math-start-btn {
@@ -295,12 +294,10 @@ h1 { text-align: center; font-size: 26px; color: #2e7d32; margin-bottom: 14px; }
 .math-score-badge {
   background: #e2e8f0; padding: 5px 15px; border-radius: 20px; color: #4a5568;
 }
-
 .math-task {
   font-size: 48px; font-weight: 900; color: #2d3748;
   margin: 16px 0 32px; letter-spacing: 1px;
 }
-
 .math-options {
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
   max-width: 360px; margin: 0 auto;
@@ -312,34 +309,24 @@ h1 { text-align: center; font-size: 26px; color: #2e7d32; margin-bottom: 14px; }
 }
 .math-option-btn:active { background: #edf2f7; }
 .math-option-btn.correct {
-  background: #c6f6d5 !important; border-color: #48bb78 !important;
-  color: #22543d !important;
+  background: #c6f6d5 !important; border-color: #48bb78 !important; color: #22543d !important;
 }
 .math-option-btn.wrong {
-  background: #fed7d7 !important; border-color: #f56565 !important;
-  color: #742a2a !important; animation: shake .3s;
+  background: #fed7d7 !important; border-color: #f56565 !important; color: #742a2a !important; animation: shake .3s;
 }
-
 .math-praise {
-  min-height: 40px; margin-top: 14px;
-  font-size: 26px; font-weight: 900; color: #2f855a;
-  opacity: 0; transform: scale(.8);
-  transition: opacity .25s, transform .25s;
+  min-height: 40px; margin-top: 14px; font-size: 26px; font-weight: 900; color: #2f855a;
+  opacity: 0; transform: scale(.8); transition: opacity .25s, transform .25s;
 }
 .math-praise.show { opacity: 1; transform: scale(1); }
 
 .math-result-emoji { font-size: 80px; line-height: 1.1; }
-.math-result-title {
-  font-size: 28px; font-weight: 900; color: #2f855a;
-  margin: 10px 0 6px;
-}
+.math-result-title { font-size: 28px; font-weight: 900; color: #2f855a; margin: 10px 0 6px; }
 .math-result-score { font-size: 20px; color: #4a5568; margin-bottom: 22px; font-weight: 700; }
 
 .math-back-btn {
-  background: transparent; color: #4a5568; border: none;
-  font-size: 19px; font-weight: 700; margin-top: 22px; cursor: pointer;
-  text-decoration: underline; font-family: inherit;
-  padding: 8px 12px;
+  background: transparent; color: #4a5568; border: none; font-size: 19px; font-weight: 700;
+  margin-top: 22px; cursor: pointer; text-decoration: underline; font-family: inherit; padding: 8px 12px;
 }
 .math-back-btn:active { color: #1a202c; }
 
