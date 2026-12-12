@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Тренажёр: английский и математика</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -19,7 +19,7 @@
   <div id="appScreen" style="display:none">
     <div class="topbar">
       <button class="btn-home" id="backHome">← На главную</button>
-      <h1>🇬🇧 Тренажёр английских слов</h1>
+      <h1>🇬🇧 Английский язык</h1>
       <span class="topbar-spacer"></span>
     </div>
     <div class="voice-bar">
@@ -33,6 +33,7 @@
       <button class="tab" data-m="1">🧩 Собери слово</button>
       <button class="tab" data-m="2">✍️ Напиши по памяти</button>
       <button class="tab" data-m="3">🎴 Найди пару</button>
+      <button class="tab" data-m="4">🎧 Читаем</button>
     </div>
     <div class="panel" id="panel"></div>
     <div class="progress">
@@ -49,7 +50,6 @@
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
-      
       <div id="mathAllTableScreen">
         <div class="math-toggle-group">
           <button class="math-toggle-btn active" data-op="mul">Умножение</button>
@@ -61,14 +61,11 @@
 
       <div id="mathStartScreen" style="display:none">
         <div class="math-subtitle">Настройка тренировки</div>
-        
         <div class="math-toggle-group">
           <button class="math-toggle-btn active" data-mode="train">Тренировка</button>
           <button class="math-toggle-btn" data-mode="match">Найди пару</button>
         </div>
-
         <div class="math-level-grid" id="mathLevelGrid"></div>
-        
         <button class="math-start-btn" id="mathStartBtn">Начать</button>
         <div><button class="math-back-btn" id="mathLevelsBackToTable">← Вся таблица</button></div>
       </div>
@@ -98,10 +95,9 @@
         <div class="msg" id="mathMatchMsg"></div>
         <div><button class="math-back-btn" id="mathMatchBackBtn">← Назад</button></div>
       </div>
-
     </div>
   </div>
 </div>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
