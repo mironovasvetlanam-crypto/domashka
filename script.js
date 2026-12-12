@@ -101,10 +101,12 @@ const THEMES = {
     ]
   }
 };
+
 const RU_WORDS = [
   'МАМА', 'ПАПА', 'КОТ', 'ДОМ', 'ЛЕС', 'СЫР', 'РАК', 'ЛУК', 
   'МЯЧ', 'СТОЛ', 'СТУЛ', 'ОКНО', 'РЫБА', 'РУКА', 'НОГА', 'ЗИМА', 'ВЕСНА'
 ];
+
 let currentTheme = 'animals';
 let mode = 0;
 
@@ -140,7 +142,6 @@ function checkThemeComplete() {
     confetti();
     setTimeout(() => confetti(), 500);
     setTimeout(() => confetti(), 1000);
-    // Можно добавить звук фанфар, если нужно
   }
 }
 
@@ -260,7 +261,6 @@ function speak(text, el) {
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 0.85; u.pitch = 1;
     
-    // Проверяем: если есть русские буквы, ставим русский язык
     const isRussian = /[а-яА-Я]/.test(text);
     const voices = window.speechSynthesis.getVoices();
     
@@ -468,48 +468,43 @@ function renderMatch() {
   for (let i = 0; i < list.length; i++) { mg.appendChild(makeCard(enColumn[i])); mg.appendChild(makeCard(ruColumn[i])); }
 }
 
-// ===================== РЕЖИМ 4: ЧИТАЕМ (АУДИРОВАНИЕ) =====================
 function renderAudio() {
   const list = words();
-  // Берем случайное слово
   const targetWord = list[Math.floor(Math.random() * list.length)];
   
-  // Формируем 3 варианта (1 правильный и 2 случайных из этой же темы)
   let options = [targetWord];
   while (options.length < 3) {
     const fake = list[Math.floor(Math.random() * list.length)];
     if (!options.find(o => o.en === fake.en)) options.push(fake);
   }
-  options.sort(() => Math.random() - 0.5); // Перемешиваем
+  options.sort(() => Math.random() - 0.5);
 
   panel.innerHTML = 
     '<div class="hint-line">Прочитай слово и найди кнопку, где оно произносится!</div>' +
-    '<div class="audio-word">' + targetWord.en + '</div>' +
-    '<div class="audio-options" id="audioOpts"></div>';
+    '<div class="audio-word" style="font-size: 48px; font-weight: 900; color: #2d3748; margin: 20px 0 30px; letter-spacing: 2px;">' + targetWord.en + '</div>' +
+    '<div class="audio-options" id="audioOpts" style="display: flex; flex-direction: column; gap: 12px; max-width: 300px; margin: 0 auto;"></div>';
 
   const container = panel.querySelector('#audioOpts');
   let answered = false;
 
   options.forEach(opt => {
     const btn = document.createElement('button');
-    btn.className = 'audio-btn';
-    btn.innerHTML = '🔊'; // Только иконка
+    btn.style.cssText = 'background: #e2e8f0; border: 3px solid #cbd5e0; border-radius: 15px; padding: 15px; font-size: 24px; cursor: pointer; transition: .15s;';
+    btn.innerHTML = '🔊';
     btn.onclick = () => {
       if (answered) return;
-      speak(opt.en, btn); // Озвучиваем слово
+      speak(opt.en, btn);
       
-      // Даем время прослушать перед проверкой (если это не правильный ответ, 
-      // то мы просто озвучиваем, но если правильный - засчитываем)
       if (opt.en === targetWord.en) {
         answered = true;
-        btn.classList.add('correct');
+        btn.style.background = '#c6f6d5';
+        btn.style.borderColor = '#48bb78';
         ding();
         learned().add(targetWord.en); 
         updProgress();
         checkThemeComplete();
         
         setTimeout(() => {
-          // Через 1.5 секунды показываем новое слово
           if (mode === 4) renderAudio();
         }, 1500);
       }
@@ -518,7 +513,57 @@ function renderAudio() {
   });
 }
 
-// ===================== МАТЕМАТИКА =====================
+let currentReadingTarget = '';
+
+function startReadingGame() {
+  const optsContainer = document.getElementById('readingOptions');
+  const msg = document.getElementById('readingMsg');
+  const playBtn = document.getElementById('playRussianWord');
+  optsContainer.innerHTML = '';
+  msg.textContent = '';
+
+  const shuffled = [...RU_WORDS].sort(() => Math.random() - 0.5);
+  const options = shuffled.slice(0, 3);
+  currentReadingTarget = options[0];
+  
+  setTimeout(() => speak(currentReadingTarget, playBtn), 300);
+
+  playBtn.onclick = () => speak(currentReadingTarget, playBtn);
+
+  options.sort(() => Math.random() - 0.5);
+
+  let answered = false;
+
+  options.forEach(word => {
+    const btn = document.createElement('button');
+    btn.className = 'reading-btn';
+    btn.textContent = word;
+    
+    btn.onclick = () => {
+      if (answered) return;
+      
+      if (word === currentReadingTarget) {
+        answered = true;
+        btn.classList.add('correct');
+        msg.className = 'msg good';
+        msg.textContent = '🎉 Правильно! Молодец!';
+        ding();
+        confetti();
+        
+        setTimeout(() => {
+          startReadingGame();
+        }, 1500);
+      } else {
+        btn.classList.add('wrong');
+        msg.className = 'msg bad';
+        msg.textContent = 'Ой, не это слово. Послушай еще раз!';
+        setTimeout(() => btn.classList.remove('wrong'), 500);
+      }
+    };
+    optsContainer.appendChild(btn);
+  });
+}
+
 let mathSelectedLevel = 2;
 let mathOperation = 'mul';
 let mathGameMode = 'train';
@@ -673,7 +718,6 @@ function showMathResult() {
   showMathScreen('result'); if (c >= 7) confetti();
 }
 
-// ===================== МАТЕМАТИКА: НАЙДИ ПАРУ =====================
 function startMathMatch() {
   const mg = document.getElementById('mathMatchGrid');
   const msg = document.getElementById('mathMatchMsg');
@@ -746,84 +790,10 @@ function startMathMatch() {
     mg.appendChild(makeCard(rightCol[i]));
   }
 }
-let currentReadingTarget = '';
 
-function startReadingGame() {
-  const optsContainer = document.getElementById('readingOptions');
-  const msg = document.getElementById('readingMsg');
-  const playBtn = document.getElementById('playRussianWord');
-  optsContainer.innerHTML = '';
-  msg.textContent = '';
-
-  // Выбираем 1 правильное слово и 2 неправильных
-  const shuffled = [...RU_WORDS].sort(() => Math.random() - 0.5);
-  const options = shuffled.slice(0, 3);
-  currentReadingTarget = options[0]; // Первое слово будет правильным
-  
-  // Озвучиваем его сразу при старте
-  setTimeout(() => speak(currentReadingTarget, playBtn), 300);
-
-  // Кнопка повтора
-  playBtn.onclick = () => speak(currentReadingTarget, playBtn);
-
-  // Перемешиваем варианты для показа
-  options.sort(() => Math.random() - 0.5);
-
-  let answered = false;
-
-  options.forEach(word => {
-    const btn = document.createElement('button');
-    btn.className = 'reading-btn';
-    btn.textContent = word;
-    
-    btn.onclick = () => {
-      if (answered) return;
-      
-      if (word === currentReadingTarget) {
-        answered = true;
-        btn.classList.add('correct');
-        msg.className = 'msg good';
-        msg.textContent = '🎉 Правильно! Молодец!';
-        ding();
-        confetti();
-        
-        // Через 1.5 сек даем новое слово
-        setTimeout(() => {
-          startReadingGame();
-        }, 1500);
-      } else {
-        btn.classList.add('wrong');
-        msg.className = 'msg bad';
-        msg.textContent = 'Ой, не это слово. Послушай еще раз!';
-        setTimeout(() => btn.classList.remove('wrong'), 500);
-      }
-    };
-    optsContainer.appendChild(btn);
-  });
-}
-
-// ... (В обработчиках кнопок стартового экрана добавляем переход на чтение)
-document.querySelectorAll('.subject-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    if (b.dataset.subject === 'english') {
-      showScreen('english');
-      updProgress();
-      render();
-    } else if (b.dataset.subject === 'math') {
-      showScreen('math');
-      buildAllTable();
-      showMathScreen('alltable');
-    } else if (b.dataset.subject === 'reading') {
-      showScreen('reading');
-    }
-  });
-});
-
-// Добавляем кнопку "На главную" для чтения
-document.getElementById('readingBackHome').addEventListener('click', () => showScreen('start'));
-// ===================== ЗАПУСК И ОБРАБОТЧИКИ =====================
 document.getElementById('testVoice').addEventListener('click', testVoice);
 document.getElementById('voiceSelect').addEventListener('change', () => { localStorage.setItem('tts_voice_name', document.getElementById('voiceSelect').value); speak('bird', null); });
+
 document.querySelectorAll('.subject-btn').forEach(b => {
   b.addEventListener('click', () => {
     if (b.dataset.subject === 'english') {
@@ -839,6 +809,10 @@ document.querySelectorAll('.subject-btn').forEach(b => {
     }
   });
 });
+
+document.getElementById('backHome').addEventListener('click', () => showScreen('start'));
+document.getElementById('mathBackHome').addEventListener('click', () => showScreen('start'));
+document.getElementById('readingBackHome').addEventListener('click', () => showScreen('start'));
 
 document.getElementById('resetProgress').addEventListener('click', (e) => { 
   e.preventDefault(); 
@@ -850,7 +824,6 @@ document.getElementById('resetProgress').addEventListener('click', (e) => {
 
 document.querySelectorAll('#modeTabs .tab').forEach(t => t.addEventListener('click', () => { document.querySelectorAll('#modeTabs .tab').forEach(x => x.classList.remove('active')); t.classList.add('active'); mode = +t.dataset.m; render(); }));
 
-// Кнопки навигации математики
 document.getElementById('mathAllStartBtn').addEventListener('click', () => showMathScreen('levels'));
 document.getElementById('mathLevelsBackToTable').addEventListener('click', () => showMathScreen('alltable'));
 document.getElementById('mathGameAbort').addEventListener('click', () => showMathScreen('levels'));
@@ -858,7 +831,6 @@ document.getElementById('mathRestartBtn').addEventListener('click', startMathGam
 document.getElementById('mathResultBackBtn').addEventListener('click', () => showMathScreen('levels'));
 document.getElementById('mathMatchBackBtn').addEventListener('click', () => showMathScreen('levels'));
 
-// Умножение / Деление
 document.querySelectorAll('.math-toggle-btn[data-op]').forEach(btn => {
   btn.addEventListener('click', () => {
     mathOperation = btn.dataset.op;
@@ -868,7 +840,6 @@ document.querySelectorAll('.math-toggle-btn[data-op]').forEach(btn => {
   });
 });
 
-// Тренировка / Найди пару
 document.querySelectorAll('.math-toggle-btn[data-mode]').forEach(btn => {
   btn.addEventListener('click', () => {
     mathGameMode = btn.dataset.mode;
@@ -878,7 +849,6 @@ document.querySelectorAll('.math-toggle-btn[data-mode]').forEach(btn => {
   });
 });
 
-// Кнопка "Начать"
 document.getElementById('mathStartBtn').addEventListener('click', () => {
   if (mathGameMode === 'train') {
     startMathGame();
@@ -887,5 +857,5 @@ document.getElementById('mathStartBtn').addEventListener('click', () => {
     showMathScreen('match');
   }
 });
-document.getElementById('readingBackHome').addEventListener('click', () => showScreen('start'));
+
 initVoices(); renderThemeTabs(); updProgress(); render(); showScreen('start'); buildAllTable(); showMathScreen('alltable');
