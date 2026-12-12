@@ -1,6 +1,3 @@
-/* ========================================================= */
-/* ===================== АНГЛИЙСКИЙ ======================== */
-/* ========================================================= */
 const THEMES = {
   animals: {
     title: '🐾 Животные',
@@ -94,15 +91,10 @@ function spellOut(str) {
   return str.split(' ').map(w => w.split('').join('-')).join('   ');
 }
 
-/* ===================== ОЗВУЧКА ===================== */
 const PREFERRED_VOICES = [
-  'Google US English',
-  'Google UK English Female',
-  'Microsoft Aria Online (Natural) - English (United States)',
-  'Microsoft Jenny Online (Natural) - English (United States)',
-  'Microsoft Zira - English (United States)',
-  'Microsoft David - English (United States)',
-  'Samantha', 'Karen', 'Daniel', 'Alex'
+  'Google US English', 'Google UK English Female', 'Microsoft Aria Online (Natural) - English (United States)',
+  'Microsoft Jenny Online (Natural) - English (United States)', 'Microsoft Zira - English (United States)',
+  'Microsoft David - English (United States)', 'Samantha', 'Karen', 'Daniel', 'Alex'
 ];
 
 function getEnglishVoices() {
@@ -138,11 +130,7 @@ function fillVoiceSelect() {
   if (en.length === 0) {
     sel.innerHTML = '<option>Нет английских голосов</option>';
     warn.style.display = 'block';
-    warn.innerHTML =
-      '<b>⚠️ На устройстве нет английского голоса.</b> Слова читаются по-русски.<br>' +
-      '<b>iPhone/iPad:</b> Настройки → Основные → Язык и регион → Добавить язык → English (US).<br>' +
-      '<b>Android:</b> Настройки → Система → Языки → Синтез речи → Google → English.<br>' +
-      '<b>Windows:</b> Параметры → Время и язык → Речь → Добавить голоса → English (US).';
+    warn.innerHTML = '<b>⚠️ На устройстве нет английского голоса.</b> Слова читаются по-русски.<br><b>iPhone:</b> Настройки → Основные → Язык и регион → English (US).<br><b>Android:</b> Настройки → Система → Языки → Синтез речи → Google → English.<br><b>Windows:</b> Параметры → Время и язык → Речь → Добавить голоса → English (US).';
     return;
   }
   warn.style.display = 'none';
@@ -168,9 +156,7 @@ function getSelectedVoice() {
 function speak(text, el) {
   if (!('speechSynthesis' in window)) return;
   try {
-    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-      window.speechSynthesis.cancel();
-    }
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 0.85; u.pitch = 1;
     const voice = getSelectedVoice() || pickBestVoice(getEnglishVoices());
@@ -178,8 +164,7 @@ function speak(text, el) {
     if (el) {
       el.classList.add('speaking');
       const stop = () => el.classList.remove('speaking');
-      u.onend = stop; u.onerror = stop;
-      setTimeout(stop, 4000);
+      u.onend = stop; u.onerror = stop; setTimeout(stop, 4000);
     }
     window.speechSynthesis.speak(u);
   } catch (e) { console.warn('Ошибка озвучки:', e); }
@@ -201,45 +186,12 @@ function initVoices() {
   }, 300);
 }
 
-document.getElementById('testVoice').addEventListener('click', testVoice);
-document.getElementById('voiceSelect').addEventListener('change', () => {
-  const sel = document.getElementById('voiceSelect');
-  localStorage.setItem('tts_voice_name', sel.value);
-  speak('bird', null);
-});
-
-/* ===================== НАВИГАЦИЯ ЭКРАНОВ ===================== */
 function showScreen(name) {
   document.getElementById('startScreen').style.display = name === 'start'   ? 'block' : 'none';
   document.getElementById('appScreen').style.display   = name === 'english' ? 'block' : 'none';
   document.getElementById('mathScreen').style.display  = name === 'math'    ? 'block' : 'none';
 }
 
-document.querySelectorAll('.subject-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    if (b.dataset.subject === 'english') {
-      showScreen('english');
-      updProgress();
-      render();
-    } else {
-      showScreen('math');
-      buildAllTable();
-      showMathScreen('alltable');
-    }
-  });
-});
-document.getElementById('backHome').addEventListener('click', () => showScreen('start'));
-document.getElementById('mathBackHome').addEventListener('click', () => showScreen('start'));
-
-document.getElementById('resetProgress').addEventListener('click', (e) => {
-  e.preventDefault();
-  learnedByTheme[currentTheme].clear();
-  wrongByTheme[currentTheme] = 0;
-  updProgress();
-  render();
-});
-
-/* ===================== ВКЛАДКИ ТЕМ ===================== */
 function renderThemeTabs() {
   const box = document.getElementById('themeTabs');
   box.innerHTML = '';
@@ -258,16 +210,6 @@ function renderThemeTabs() {
   });
 }
 
-document.querySelectorAll('#modeTabs .tab').forEach(t => {
-  t.addEventListener('click', () => {
-    document.querySelectorAll('#modeTabs .tab').forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    mode = +t.dataset.m;
-    render();
-  });
-});
-
-/* ===================== РЕНДЕР АНГЛИЙСКОГО ===================== */
 function render() {
   if (mode === 0) renderCards();
   if (mode === 1) renderBuild(0);
@@ -280,50 +222,26 @@ function showExample(phraseBox, phrase, tr) {
   phraseBox.style.display = 'block';
   phraseBox.querySelector('.example-text').textContent = phrase;
   phraseBox.querySelector('.example-tr').textContent = tr || '';
-  const btn = phraseBox.querySelector('.example-btn');
-  btn.onclick = () => speak(phrase, btn);
+  phraseBox.querySelector('.example-btn').onclick = (e) => speak(phrase, e.currentTarget);
 }
 
 function exampleBlockHtml() {
-  return (
-    '<div class="example-card" id="phraseBox">' +
-      '<div class="example-title">📝 Пример</div>' +
-      '<div class="example-text"></div>' +
-      '<div class="example-tr"></div>' +
-      '<button class="example-btn">🔊 Прослушать фразу</button>' +
-    '</div>'
-  );
+  return '<div class="example-card" id="phraseBox"><div class="example-title">📝 Пример</div><div class="example-text"></div><div class="example-tr"></div><button class="example-btn">🔊 Прослушать фразу</button></div>';
 }
 
 function renderCards() {
   const list = words();
-  panel.innerHTML = '';
-  const tip = document.createElement('div');
-  tip.className = 'hint-line';
-  tip.innerHTML = '🔊 Нажми на <b>картинку</b> — услышишь слово. Нажми на <b>карточку</b> — увидишь перевод.';
-  panel.appendChild(tip);
+  panel.innerHTML = '<div class="hint-line">🔊 Нажми на <b>картинку</b> — услышишь слово. Нажми на <b>карточку</b> — увидишь перевод.</div>';
 
   list.forEach(w => {
     const card = document.createElement('div');
     card.className = 'card-item';
-    const phraseHtml = w.phrase
-      ? '<div class="card-phrase">' +
-          '<div class="phrase-text">' + w.phrase + '</div>' +
-          '<button class="phrase-btn" title="Прослушать фразу">🔊</button>' +
-        '</div>' : '';
-    card.innerHTML =
-      '<div class="emoji-img" title="Нажми, чтобы услышать">' + w.emoji + '</div>' +
-      '<div class="speak-badge">🔊</div>' +
-      '<div class="word">' + w.en + '</div>' +
-      '<div class="details" style="display:none">' +
-        '<div class="translate">' + w.ru + (w.tr ? ' — ' + w.tr : '') + '</div>' +
-        phraseHtml +
-      '</div>' +
-      '<div class="tap">нажми на карточку, чтобы увидеть перевод 👆</div>';
-    const emojiDiv = card.querySelector('.emoji-img');
-    emojiDiv.addEventListener('click', (e) => { e.stopPropagation(); speak(w.en, emojiDiv); });
+    const phraseHtml = w.phrase ? '<div class="card-phrase"><div class="phrase-text">' + w.phrase + '</div><button class="phrase-btn">🔊</button></div>' : '';
+    card.innerHTML = '<div class="emoji-img">' + w.emoji + '</div><div class="speak-badge">🔊</div><div class="word">' + w.en + '</div><div class="details" style="display:none"><div class="translate">' + w.ru + (w.tr ? ' — ' + w.tr : '') + '</div>' + phraseHtml + '</div><div class="tap">нажми на карточку, чтобы увидеть перевод 👆</div>';
+    
+    card.querySelector('.emoji-img').addEventListener('click', (e) => { e.stopPropagation(); speak(w.en, e.target); });
     const phraseBtn = card.querySelector('.phrase-btn');
-    if (phraseBtn) phraseBtn.addEventListener('click', (e) => { e.stopPropagation(); speak(w.phrase, phraseBtn); });
+    if (phraseBtn) phraseBtn.addEventListener('click', (e) => { e.stopPropagation(); speak(w.phrase, e.target); });
     card.addEventListener('click', () => {
       const d = card.querySelector('.details');
       const willShow = d.style.display === 'none';
@@ -338,111 +256,63 @@ function renderBuild(idx) {
   const list = words();
   const w = list[idx];
   const target = w.en;
-  panel.innerHTML =
-    '<div class="hint-line">Собери слово по буквам: «' + w.ru + '»</div>' +
-    '<div class="big-emoji">' + w.emoji + '</div>' +
-    (w.tr ? '<div class="translate">' + w.tr + '</div>' : '') +
-    '<div class="slots" id="slots"></div>' +
-    '<div class="letters" id="letters"></div>' +
-    '<div class="msg" id="msg"></div>' +
-    exampleBlockHtml() +
-    '<div><button class="btn blue" id="back">← Назад</button>' +
-    '<button class="btn orange" id="next">Дальше →</button></div>';
+  panel.innerHTML = '<div class="hint-line">Собери слово по буквам: «' + w.ru + '»</div><div class="big-emoji">' + w.emoji + '</div>' + (w.tr ? '<div class="translate">' + w.tr + '</div>' : '') + '<div class="slots" id="slots"></div><div class="letters" id="letters"></div><div class="msg" id="msg"></div>' + exampleBlockHtml() + '<div><button class="btn blue" id="back">← Назад</button><button class="btn orange" id="next">Дальше →</button></div>';
 
-  const slotsBox = panel.querySelector('#slots');
-  const lbox = panel.querySelector('#letters');
-  const msg = panel.querySelector('#msg');
-  const phraseBox = panel.querySelector('#phraseBox');
-
+  const slotsBox = panel.querySelector('#slots'), lbox = panel.querySelector('#letters'), msg = panel.querySelector('#msg'), phraseBox = panel.querySelector('#phraseBox');
   const slots = [];
   for (let i = 0; i < target.length; i++) {
-    const s = document.createElement('div');
-    s.className = 'slot';
+    const s = document.createElement('div'); s.className = 'slot';
     if (target[i] === ' ') { s.classList.add('space'); s.textContent = ' '; }
-    slotsBox.appendChild(s);
-    slots.push(s);
+    slotsBox.appendChild(s); slots.push(s);
   }
   let pos = 0;
-  function advance() { while (pos < target.length && target[pos] === ' ') pos++; }
+  const advance = () => { while (pos < target.length && target[pos] === ' ') pos++; };
   advance();
-  const chars = target.split('').filter(c => c !== ' ');
-  const pool = chars.slice().sort(() => Math.random() - 0.5);
+  const pool = target.split('').filter(c => c !== ' ').sort(() => Math.random() - 0.5);
+
   pool.forEach(ch => {
-    const c = document.createElement('button');
-    c.className = 'chip';
-    c.textContent = ch;
+    const c = document.createElement('button'); c.className = 'chip'; c.textContent = ch;
     c.addEventListener('click', () => {
       if (pos >= target.length) return;
       if (ch === target[pos]) {
-        c.classList.add('used');
-        slots[pos].textContent = ch;
-        pos++; advance();
+        c.classList.add('used'); slots[pos].textContent = ch; pos++; advance();
         if (pos >= target.length) {
-          msg.className = 'msg good';
-          msg.textContent = '🎉 Правильно! ' + w.en + ' — ' + w.ru;
+          msg.className = 'msg good'; msg.textContent = '🎉 Правильно! ' + w.en + ' — ' + w.ru;
           if (w.phrase) showExample(phraseBox, w.phrase, w.tr);
-          ding(); confetti();
-          speak(w.en, null);
-          learned().add(w.en); updProgress();
+          ding(); confetti(); speak(w.en, null); learned().add(w.en); updProgress();
         }
       } else {
-        c.classList.add('wrong');
-        msg.className = 'msg bad';
-        msg.textContent = 'Ой, не та буква! Попробуй ещё.';
-        addWrong();
-        setTimeout(() => c.classList.remove('wrong'), 350);
+        c.classList.add('wrong'); msg.className = 'msg bad'; msg.textContent = 'Ой, не та буква! Попробуй ещё.';
+        addWrong(); setTimeout(() => c.classList.remove('wrong'), 350);
       }
     });
     lbox.appendChild(c);
   });
-
   panel.querySelector('#back').onclick = () => renderBuild((idx + list.length - 1) % list.length);
   panel.querySelector('#next').onclick = () => renderBuild((idx + 1) % list.length);
 }
 
 function renderWrite(idx) {
-  const list = words();
-  const w = list[idx];
-  panel.innerHTML =
-    '<div class="hint-line">Посмотри на картинку, вспомни слово и напиши его по-английски!</div>' +
-    '<div class="big-emoji">' + w.emoji + '</div>' +
-    (w.tr ? '<div class="translate">' + w.tr + '</div>' : '') +
-    '<div class="translate">Подсказка по-русски: «' + w.ru + '»</div>' +
-    '<input class="type" id="inp" autocomplete="off" spellcheck="false">' +
-    '<div class="msg" id="msg"></div>' +
-    exampleBlockHtml() +
-    '<div><button class="btn" id="check">Проверить ✔</button>' +
-    '<button class="btn blue" id="peek">👀 Подсмотреть</button>' +
-    '<button class="btn orange" id="next">Дальше →</button></div>';
+  const list = words(); const w = list[idx];
+  panel.innerHTML = '<div class="hint-line">Посмотри на картинку, вспомни слово и напиши его по-английски!</div><div class="big-emoji">' + w.emoji + '</div>' + (w.tr ? '<div class="translate">' + w.tr + '</div>' : '') + '<div class="translate">Подсказка по-русски: «' + w.ru + '»</div><input class="type" id="inp" autocomplete="off" spellcheck="false"><div class="msg" id="msg"></div>' + exampleBlockHtml() + '<div><button class="btn" id="check">Проверить ✔</button><button class="btn blue" id="peek">👀 Подсмотреть</button><button class="btn orange" id="next">Дальше →</button></div>';
 
-  const inp = panel.querySelector('#inp');
-  const msg = panel.querySelector('#msg');
-  const phraseBox = panel.querySelector('#phraseBox');
-  inp.focus();
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  const inp = panel.querySelector('#inp'), msg = panel.querySelector('#msg'), phraseBox = panel.querySelector('#phraseBox');
+  inp.focus(); inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
 
   function check() {
     const val = inp.value.trim().toLowerCase().replace(/\s+/g, ' ');
     if (val === w.en) {
-      inp.classList.add('ok');
-      msg.className = 'msg good';
-      msg.textContent = '🎉 Отлично написано! ' + w.en + ' — ' + w.ru;
+      inp.classList.add('ok'); msg.className = 'msg good'; msg.textContent = '🎉 Отлично написано! ' + w.en + ' — ' + w.ru;
       if (w.phrase) showExample(phraseBox, w.phrase, w.tr);
-      ding(); confetti();
-      speak(w.en, null);
-      learned().add(w.en); updProgress();
+      ding(); confetti(); speak(w.en, null); learned().add(w.en); updProgress();
     } else {
-      inp.classList.add('wrong');
-      msg.className = 'msg bad';
-      msg.textContent = 'Почти! «' + w.ru + '» пишется так: ' + spellOut(w.en);
-      addWrong();
-      setTimeout(() => inp.classList.remove('wrong'), 400);
+      inp.classList.add('wrong'); msg.className = 'msg bad'; msg.textContent = 'Почти! «' + w.ru + '» пишется так: ' + spellOut(w.en);
+      addWrong(); setTimeout(() => inp.classList.remove('wrong'), 400);
     }
   }
   panel.querySelector('#check').onclick = check;
   panel.querySelector('#peek').onclick = () => {
-    msg.className = 'msg';
-    msg.textContent = 'Смотри внимательно: ' + spellOut(w.en) + ' — теперь напиши по памяти!';
+    msg.className = 'msg'; msg.textContent = 'Смотри внимательно: ' + spellOut(w.en) + ' — теперь напиши по памяти!';
     inp.value = ''; inp.focus();
   };
   panel.querySelector('#next').onclick = () => renderWrite((idx + 1) % list.length);
@@ -450,73 +320,39 @@ function renderWrite(idx) {
 
 function renderMatch() {
   const list = words();
-  panel.innerHTML =
-    '<div class="hint-line">Соедини английское слово (слева) с переводом (справа): нажми сначала слово, потом перевод!</div>' +
-    '<div class="match-grid" id="mg"></div>' +
-    '<div class="msg" id="msg"></div>';
-  const mg = panel.querySelector('#mg');
-  const msg = panel.querySelector('#msg');
+  panel.innerHTML = '<div class="hint-line">Соедини английское слово (слева) с переводом (справа): нажми сначала слово, потом перевод!</div><div class="match-grid" id="mg"></div><div class="msg" id="msg"></div>';
+  const mg = panel.querySelector('#mg'), msg = panel.querySelector('#msg');
   let selEng = null, selRus = null, done = 0;
 
-  const enColumn = list.map((w, i) => ({ txt: w.en, id: i, lang: 'en' }));
-  const ruColumn = list.map((w, i) => ({ txt: w.ru, id: i, lang: 'ru' }));
-  enColumn.sort(() => Math.random() - 0.5);
-  ruColumn.sort(() => Math.random() - 0.5);
+  const enColumn = list.map((w, i) => ({ txt: w.en, id: i, lang: 'en' })).sort(() => Math.random() - 0.5);
+  const ruColumn = list.map((w, i) => ({ txt: w.ru, id: i, lang: 'ru' })).sort(() => Math.random() - 0.5);
 
   function makeCard(data) {
-    const c = document.createElement('button');
-    c.className = 'mcard';
-    c.textContent = data.txt;
-    c.dataset.id = data.id;
-    c.dataset.lang = data.lang;
+    const c = document.createElement('button'); c.className = 'mcard'; c.textContent = data.txt; c.dataset.id = data.id; c.dataset.lang = data.lang;
     c.addEventListener('click', () => {
       if (c.classList.contains('done')) return;
-      if (data.lang === 'en') {
-        mg.querySelectorAll('.mcard[data-lang="en"]').forEach(x => x.classList.remove('sel'));
-        c.classList.add('sel'); selEng = c;
-        speak(data.txt, null);
-      } else {
-        mg.querySelectorAll('.mcard[data-lang="ru"]').forEach(x => x.classList.remove('sel'));
-        c.classList.add('sel'); selRus = c;
-      }
+      if (data.lang === 'en') { mg.querySelectorAll('.mcard[data-lang="en"]').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); selEng = c; speak(data.txt, null); }
+      else { mg.querySelectorAll('.mcard[data-lang="ru"]').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); selRus = c; }
+      
       if (selEng && selRus) {
         if (selEng.dataset.id === selRus.dataset.id) {
-          selEng.classList.add('done'); selRus.classList.add('done');
-          selEng.classList.remove('sel'); selRus.classList.remove('sel');
-          selEng = selRus = null;
-          done++;
-          ding();
-          learned().add(list[data.id].en); updProgress();
-          if (done === list.length) {
-            msg.className = 'msg good';
-            msg.textContent = '🏆 Все пары найдены! Ты супер!';
-            confetti();
-          }
+          selEng.classList.add('done'); selRus.classList.add('done'); selEng.classList.remove('sel'); selRus.classList.remove('sel');
+          selEng = selRus = null; done++; ding(); learned().add(list[data.id].en); updProgress();
+          if (done === list.length) { msg.className = 'msg good'; msg.textContent = '🏆 Все пары найдены! Ты супер!'; confetti(); }
         } else {
-          msg.className = 'msg bad';
-          msg.textContent = 'Не эта пара, попробуй ещё!';
-          addWrong();
-          setTimeout(() => {
-            if (selEng) selEng.classList.remove('sel');
-            if (selRus) selRus.classList.remove('sel');
-            selEng = selRus = null;
-          }, 500);
+          msg.className = 'msg bad'; msg.textContent = 'Не эта пара, попробуй ещё!'; addWrong();
+          setTimeout(() => { if (selEng) selEng.classList.remove('sel'); if (selRus) selRus.classList.remove('sel'); selEng = selRus = null; }, 500);
         }
       }
     });
     return c;
   }
-  for (let i = 0; i < list.length; i++) {
-    mg.appendChild(makeCard(enColumn[i]));
-    mg.appendChild(makeCard(ruColumn[i]));
-  }
+  for (let i = 0; i < list.length; i++) { mg.appendChild(makeCard(enColumn[i])); mg.appendChild(makeCard(ruColumn[i])); }
 }
 
-/* ========================================================= */
-/* ===================== МАТЕМАТИКА ======================== */
-/* ========================================================= */
+// ===================== МАТЕМАТИКА =====================
 let mathSelectedLevel = 2;
-let mathOperation = 'mul'; // 'mul' — умножение, 'div' — деление
+let mathOperation = 'mul';
 let mathRoundMultipliers = [];
 let mathRoundIndex = 0;
 let mathRoundCorrect = 0;
@@ -556,27 +392,19 @@ function buildAllTable() {
     col.className = 'math-all-col';
     let html = '<div class="math-all-col-title">на ' + level + '</div>';
     for (let i = 1; i <= 10; i++) {
-      if (mathOperation === 'mul') {
-        html += '<div class="math-all-row">' + level + ' × ' + i + ' = <b>' + (level * i) + '</b></div>';
-      } else {
-        html += '<div class="math-all-row">' + (level * i) + ' ÷ ' + level + ' = <b>' + i + '</b></div>';
-      }
+      if (mathOperation === 'mul') html += '<div class="math-all-row">' + level + ' × ' + i + ' = <b>' + (level * i) + '</b></div>';
+      else html += '<div class="math-all-row">' + (level * i) + ' ÷ ' + level + ' = <b>' + i + '</b></div>';
     }
-    col.innerHTML = html;
-    box.appendChild(col);
+    col.innerHTML = html; box.appendChild(col);
   }
 }
 
 function startMathGame() {
-  mathRoundCorrect = 0;
-  mathRoundIndex = 0;
-  mathRoundMultipliers = [];
+  mathRoundCorrect = 0; mathRoundIndex = 0; mathRoundMultipliers = [];
   for (let i = 1; i <= MATH_ROUND_SIZE; i++) mathRoundMultipliers.push(i);
   mathRoundMultipliers.sort(() => Math.random() - 0.5);
-
   document.getElementById('mathScoreText').textContent = '0';
-  showMathScreen('game');
-  generateMathTask();
+  showMathScreen('game'); generateMathTask();
 }
 
 function generateMathTask() {
@@ -586,39 +414,29 @@ function generateMathTask() {
 
   const mult = mathRoundMultipliers[mathRoundIndex];
   let questionText = '';
-
   if (mathOperation === 'mul') {
     mathCurrentAnswer = mathSelectedLevel * mult;
     questionText = mathSelectedLevel + ' × ' + mult + ' = ?';
   } else {
-    const dividend = mathSelectedLevel * mult;
     mathCurrentAnswer = mult;
-    questionText = dividend + ' ÷ ' + mathSelectedLevel + ' = ?';
+    questionText = (mathSelectedLevel * mult) + ' ÷ ' + mathSelectedLevel + ' = ?';
   }
   document.getElementById('mathTaskDisplay').textContent = questionText;
 
   const options = [mathCurrentAnswer];
   while (options.length < 4) {
     let fake;
-    if (Math.random() > 0.5) {
-      fake = mathCurrentAnswer + Math.floor(Math.random() * 10) - 5;
-    } else {
-      fake = Math.floor(Math.random() * 10) + 1;
-    }
-    if (fake > 0 && fake !== mathCurrentAnswer && !options.includes(fake)) {
-      options.push(fake);
-    }
+    if (Math.random() > 0.5) fake = mathCurrentAnswer + Math.floor(Math.random() * 10) - 5;
+    else fake = Math.floor(Math.random() * 10) + 1;
+    if (fake > 0 && fake !== mathCurrentAnswer && !options.includes(fake)) options.push(fake);
   }
   options.sort(() => Math.random() - 0.5);
 
   const container = document.getElementById('mathOptionsContainer');
   container.innerHTML = '';
   options.forEach(opt => {
-    const btn = document.createElement('button');
-    btn.className = 'math-option-btn';
-    btn.textContent = opt;
-    btn.addEventListener('click', () => checkMathAnswer(opt, btn));
-    container.appendChild(btn);
+    const btn = document.createElement('button'); btn.className = 'math-option-btn'; btn.textContent = opt;
+    btn.addEventListener('click', () => checkMathAnswer(opt, btn)); container.appendChild(btn);
   });
 }
 
@@ -628,64 +446,51 @@ function showMathPraise(count) {
   else if (count === 7) msg = '🌟 Умница!';
   else if (count === 10) msg = '🏆 Просто молодчина!';
   if (!msg) return;
-  const el = document.getElementById('mathPraise');
-  el.textContent = msg;
-  el.classList.add('show');
+  const el = document.getElementById('mathPraise'); el.textContent = msg; el.classList.add('show');
   if (count === 10) confetti();
 }
 
 function checkMathAnswer(userAnswer, btnElement) {
-  if (mathIsAnswering) return;
-  mathIsAnswering = true;
-
+  if (mathIsAnswering) return; mathIsAnswering = true;
   if (userAnswer === mathCurrentAnswer) {
-    btnElement.classList.add('correct');
-    mathRoundCorrect++;
+    btnElement.classList.add('correct'); mathRoundCorrect++;
     document.getElementById('mathScoreText').textContent = mathRoundCorrect;
-    ding();
-    showMathPraise(mathRoundCorrect);
-    const delay = [5, 7, 10].includes(mathRoundCorrect) ? 1500 : 1000;
-    setTimeout(nextMathQuestion, delay);
+    ding(); showMathPraise(mathRoundCorrect);
+    setTimeout(nextMathQuestion, [5, 7, 10].includes(mathRoundCorrect) ? 1500 : 1000);
   } else {
     btnElement.classList.add('wrong');
-    document.querySelectorAll('.math-option-btn').forEach(b => {
-      if (parseInt(b.textContent) === mathCurrentAnswer) b.classList.add('correct');
-    });
+    document.querySelectorAll('.math-option-btn').forEach(b => { if (parseInt(b.textContent) === mathCurrentAnswer) b.classList.add('correct'); });
     setTimeout(nextMathQuestion, 1600);
   }
 }
 
 function nextMathQuestion() {
   mathRoundIndex++;
-  if (mathRoundIndex >= MATH_ROUND_SIZE) {
-    showMathResult();
-    return;
-  }
+  if (mathRoundIndex >= MATH_ROUND_SIZE) { showMathResult(); return; }
   generateMathTask();
 }
 
 function showMathResult() {
   const c = mathRoundCorrect;
   let emoji, title, sub;
-  if (c === 10) {
-    emoji = '🏆'; title = 'Просто молодчина!';
-    sub = 'Все 10 примеров решены верно!';
-  } else if (c >= 7) {
-    emoji = '🌟'; title = 'Умница!';
-    sub = 'Правильно ' + c + ' из 10. Очень хорошо!';
-  } else if (c >= 5) {
-    emoji = '👍'; title = 'Молодец!';
-    sub = 'Правильно ' + c + ' из 10. Продолжай тренироваться!';
-  } else {
-    emoji = '💪'; title = 'Хорошая попытка!';
-    sub = 'Правильно ' + c + ' из 10. Попробуй ещё раз!';
-  }
+  if (c === 10) { emoji = '🏆'; title = 'Просто молодчина!'; sub = 'Все 10 примеров решены верно!'; }
+  else if (c >= 7) { emoji = '🌟'; title = 'Умница!'; sub = 'Правильно ' + c + ' из 10. Очень хорошо!'; }
+  else if (c >= 5) { emoji = '👍'; title = 'Молодец!'; sub = 'Правильно ' + c + ' из 10. Продолжай тренироваться!'; }
+  else { emoji = '💪'; title = 'Хорошая попытка!'; sub = 'Правильно ' + c + ' из 10. Попробуй ещё раз!'; }
   document.getElementById('mathResultEmoji').textContent = emoji;
   document.getElementById('mathResultTitle').textContent = title;
   document.getElementById('mathResultScore').textContent = sub;
-  showMathScreen('result');
-  if (c >= 7) confetti();
+  showMathScreen('result'); if (c >= 7) confetti();
 }
+
+// ===================== ЗАПУСК И ОБРАБОТЧИКИ =====================
+document.getElementById('testVoice').addEventListener('click', testVoice);
+document.getElementById('voiceSelect').addEventListener('change', () => { localStorage.setItem('tts_voice_name', document.getElementById('voiceSelect').value); speak('bird', null); });
+document.querySelectorAll('.subject-btn').forEach(b => b.addEventListener('click', () => { if (b.dataset.subject === 'english') { showScreen('english'); updProgress(); render(); } else { showScreen('math'); buildAllTable(); showMathScreen('alltable'); } }));
+document.getElementById('backHome').addEventListener('click', () => showScreen('start'));
+document.getElementById('mathBackHome').addEventListener('click', () => showScreen('start'));
+document.getElementById('resetProgress').addEventListener('click', (e) => { e.preventDefault(); learnedByTheme[currentTheme].clear(); wrongByTheme[currentTheme] = 0; updProgress(); render(); });
+document.querySelectorAll('#modeTabs .tab').forEach(t => t.addEventListener('click', () => { document.querySelectorAll('#modeTabs .tab').forEach(x => x.classList.remove('active')); t.classList.add('active'); mode = +t.dataset.m; render(); }));
 
 // Кнопки навигации математики
 document.getElementById('mathAllStartBtn').addEventListener('click', () => showMathScreen('levels'));
@@ -701,19 +506,8 @@ document.querySelectorAll('.math-op-btn').forEach(btn => {
     mathOperation = btn.dataset.op;
     document.querySelectorAll('.math-op-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.math-op-btn[data-op="' + mathOperation + '"]').forEach(b => b.classList.add('active'));
-    
-    // Если мы на экране "Вся таблица", перерисовываем её
-    if (document.getElementById('mathAllTableScreen').style.display !== 'none') {
-      buildAllTable();
-    }
+    if (document.getElementById('mathAllTableScreen').style.display !== 'none') buildAllTable();
   });
 });
 
-// Запуск приложения
-initVoices();
-renderThemeTabs();
-updProgress();
-render();
-showScreen('start');
-buildAllTable();
-showMathScreen('alltable');
+initVoices(); renderThemeTabs(); updProgress(); render(); showScreen('start'); buildAllTable(); showMathScreen('alltable');
