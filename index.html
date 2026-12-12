@@ -52,28 +52,27 @@
       
       <!-- Экран 1: Вся таблица -->
       <div id="mathAllTableScreen">
-        <div class="math-op-toggle">
-          <button class="math-op-btn active" data-op="mul">✖ Умножение</button>
-          <button class="math-op-btn" data-op="div">➗ Деление</button>
+        <div class="math-toggle-group">
+          <button class="math-toggle-btn active" data-op="mul">✖ Умножение</button>
+          <button class="math-toggle-btn" data-op="div">➗ Деление</button>
         </div>
-        <div class="math-subtitle">Вся таблица — повтори и выбери, что тренировать.</div>
         <div class="math-all-table" id="mathAllTableGrid"></div>
         <button class="math-start-btn" id="mathAllStartBtn">Тренироваться</button>
       </div>
 
       <!-- Экран 2: Выбор уровня и режима -->
       <div id="mathStartScreen" style="display:none">
-        <div class="math-op-toggle">
-          <button class="math-op-btn active" data-op="mul">✖ Умножение</button>
-          <button class="math-op-btn" data-op="div">➗ Деление</button>
+        <div class="math-subtitle">Настройка тренировки</div>
+        
+        <!-- Переключатель режимов (Тренировка / Найди пару) -->
+        <div class="math-toggle-group">
+          <button class="math-toggle-btn active" data-mode="train">🏋️ Тренировка</button>
+          <button class="math-toggle-btn" data-mode="match">🎴 Найди пару</button>
         </div>
-        <div class="math-mode-toggle">
-          <button class="math-mode-btn active" data-mode="train">🏋️ Тренировка</button>
-          <button class="math-mode-btn" data-mode="match">🎴 Найди пару</button>
-        </div>
-        <div class="math-subtitle">Какую таблицу будем тренировать?</div>
+
         <div class="math-level-grid" id="mathLevelGrid"></div>
-        <button class="math-start-btn" id="mathStartBtn">Начать тренировку</button>
+        
+        <button class="math-start-btn" id="mathStartBtn">Начать</button>
         <div><button class="math-back-btn" id="mathLevelsBackToTable">← Вся таблица</button></div>
       </div>
 
