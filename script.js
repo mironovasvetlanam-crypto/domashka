@@ -201,9 +201,9 @@ function showSubjectScreen(grade) {
   container.innerHTML = '';
   
   if (grade === 1) {
+    // В 1 классе пока только чтение. Математику убрали.
     container.innerHTML = `
       <button class="menu-btn" onclick="showRussianReading()">📖 Чтение</button>
-      <button class="menu-btn" onclick="showMath()">🔢 Математика</button>
     `;
   } else {
     container.innerHTML = `
@@ -354,6 +354,7 @@ function renderMatch() {
   for(let i=0; i<list.length; i++) { mg.appendChild(mk(en[i])); mg.appendChild(mk(ru[i])); }
 }
 
+// ===================== РЕЖИМ ЧИТАЕМ (АНГЛИЙСКИЙ) =====================
 function renderAudio() {
   const list = words();
   const target = list[Math.floor(Math.random() * list.length)];
@@ -361,25 +362,45 @@ function renderAudio() {
   while (opts.length < 3) { const f = list[Math.floor(Math.random() * list.length)]; if (!opts.find(o => o.en === f.en)) opts.push(f); }
   opts.sort(() => Math.random() - 0.5);
 
-  panel.innerHTML = '<div class="hint-line">Прочитай слово и найди, где оно звучит:</div><div class="word" style="font-size:48px; margin:20px 0;">' + target.en + '</div><div class="reading-options" id="audioOpts"></div><div class="msg" id="msg"></div>';
+  panel.innerHTML = '<div class="hint-line">Прочитай слово и выбери правильную карточку:</div><div class="word" style="font-size:48px; margin:20px 0;">' + target.en + '</div><div class="audio-grid" id="audioOpts"></div><div class="msg" id="msg"></div>';
   const container = panel.querySelector('#audioOpts'), msg = panel.querySelector('#msg');
   let answered = false;
 
   opts.forEach(o => {
-    const b = document.createElement('button'); b.className = 'reading-btn'; b.innerHTML = '🔊 Прослушать';
-    b.onclick = () => {
+    // Создаем карточку
+    const card = document.createElement('div');
+    card.className = 'audio-card';
+    
+    // Внутри карточки кнопка звука и текст
+    card.innerHTML = `
+      <button class="audio-sound-btn" type="button">🔊</button>
+      <div class="audio-card-text">Выбрать</div>
+    `;
+
+    // Кнопка звука только проигрывает звук (e.stopPropagation не дает выбрать карточку)
+    const soundBtn = card.querySelector('.audio-sound-btn');
+    soundBtn.onclick = (e) => {
+      e.stopPropagation(); 
+      speak(o.en, soundBtn);
+    };
+
+    // Клик по самой карточке (вне кнопки звука) означает выбор ответа
+    card.onclick = () => {
       if (answered) return;
-      speak(o.en);
       if (o.en === target.en) {
-        answered = true; b.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Верно!';
+        answered = true;
+        card.classList.add('correct');
+        msg.className = 'msg good'; msg.textContent = '🎉 Верно!';
         ding(); learned().add(target.en); updProgress(); checkThemeComplete();
         setTimeout(() => { if (mode === 'audio') renderAudio(); }, 1500);
       } else {
-        b.classList.add('wrong'); msg.className = 'msg bad'; msg.textContent = 'Нет, послушай еще раз.';
-        addWrong(); setTimeout(() => b.classList.remove('wrong'), 500);
+        card.classList.add('wrong');
+        msg.className = 'msg bad'; msg.textContent = 'Нет, послушай еще раз.';
+        addWrong(); setTimeout(() => card.classList.remove('wrong'), 500);
       }
     };
-    container.appendChild(b);
+
+    container.appendChild(card);
   });
 }
 
