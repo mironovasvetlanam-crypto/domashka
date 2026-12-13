@@ -3,27 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тренажёр: английский, математика и чтение</title>
-<link rel="stylesheet" href="style.css?v=9">
+<title>Моя Домашка</title>
+<link rel="stylesheet" href="style.css?v=10">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
   
-  <!-- СТАРТОВЫЙ ЭКРАН -->
-  <div id="startScreen" class="start-screen">
-    <div class="start-title">🎓 Что тренируем?</div>
-    <div class="start-sub">Выбери предмет</div>
-    <button class="subject-btn" data-subject="english" style="background: linear-gradient(135deg,#e3f2fd,#fff);">🇬🇧 Английский язык</button>
-    <button class="subject-btn" data-subject="math" style="background: linear-gradient(135deg,#fff3e0,#fff);">🔢 Математика</button>
-    <button class="subject-btn" data-subject="reading" style="background: linear-gradient(135deg,#f3e5f5,#fff);">📖 Чтение (Русский)</button>
+  <!-- 1. ЭКРАН ВЫБОРА КЛАССА -->
+  <div id="gradeScreen" class="screen active">
+    <div class="start-title">🎓 Моя Домашка</div>
+    <div class="start-sub">Кто сегодня занимается?</div>
+    <button class="subject-btn" onclick="selectGrade(1)">🧒 1 класс</button>
+    <button class="subject-btn" onclick="selectGrade(4)">👦 4 класс</button>
   </div>
 
-  <!-- АНГЛИЙСКИЙ -->
-  <div id="appScreen" style="display:none">
+  <!-- 2. ЭКРАН ВЫБОРА ПРЕДМЕТА -->
+  <div id="subjectScreen" class="screen" style="display:none;">
     <div class="topbar">
-      <button class="btn-home" id="backHome">← На главную</button>
-      <h1>🇬🇧 Английский язык</h1>
+      <button class="btn-home" onclick="goHome()">← На главную</button>
+      <h1>Выбери предмет</h1>
+      <span class="topbar-spacer"></span>
+    </div>
+    <div id="subjectsContainer" class="menu-grid"></div>
+  </div>
+
+  <!-- 3. ЭКРАН ВЫБОРА ТЕМЫ (АНГЛИЙСКИЙ) -->
+  <div id="englishThemesScreen" class="screen" style="display:none;">
+    <div class="topbar">
+      <button class="btn-home" onclick="showSubjectScreen(currentGrade)">← Назад</button>
+      <h1>🇬🇧 Выбери тему</h1>
+      <span class="topbar-spacer"></span>
+    </div>
+    <div id="themesContainer" class="menu-grid"></div>
+  </div>
+
+  <!-- 4. ЭКРАН ВЫБОРА ТРЕНАЖЕРА -->
+  <div id="englishModesScreen" class="screen" style="display:none;">
+    <div class="topbar">
+      <button class="btn-home" onclick="showThemes()">← Назад</button>
+      <h1>Выбери тренажер</h1>
+      <span class="topbar-spacer"></span>
+    </div>
+    <div id="modesContainer" class="menu-grid"></div>
+  </div>
+
+  <!-- 5. ЭКРАН АНГЛИЙСКОГО (Сама игра) -->
+  <div id="appScreen" class="screen" style="display:none;">
+    <div class="topbar">
+      <button class="btn-home" onclick="showModes()">← Назад</button>
+      <h1 id="englishHeaderTitle">Английский</h1>
       <span class="topbar-spacer"></span>
     </div>
     <div class="voice-bar">
@@ -31,42 +60,32 @@
       <button class="btn-small" id="testVoice">▶ Проверить</button>
     </div>
     <div class="voice-warn" id="voiceWarn"></div>
-    <div class="tabs" id="themeTabs"></div>
-    <div class="tabs" id="modeTabs">
-      <button class="tab active" data-m="0">📖 Карточки</button>
-      <button class="tab" data-m="1">🧩 Собери слово</button>
-      <button class="tab" data-m="2">✍️ Напиши по памяти</button>
-      <button class="tab" data-m="3">🎴 Найди пару</button>
-      <button class="tab" data-m="4">🎧 Читаем (Англ)</button>
-    </div>
     <div class="panel" id="panel"></div>
     <div class="progress">
-      Прогресс по теме: <b id="pcount">0</b> из <span id="ptotal">0</span> слов отработано · ошибок: <b id="perrors">0</b>
-      <a href="#" class="reset-link" id="resetProgress">сбросить</a>
+      Прогресс: <b id="pcount">0</b> из <span id="ptotal">0</span> · ошибок: <b id="perrors">0</b>
       <div class="bar"><i id="barFill"></i></div>
     </div>
   </div>
 
-  <!-- ЧТЕНИЕ НА РУССКОМ -->
-  <div id="readingScreen" style="display:none">
+  <!-- 6. ЭКРАН ЧТЕНИЯ НА РУССКОМ -->
+  <div id="readingScreen" class="screen" style="display:none;">
     <div class="topbar">
-      <button class="btn-home" id="readingBackHome">← На главную</button>
+      <button class="btn-home" onclick="showSubjectScreen(1)">← Назад</button>
       <h1>📖 Чтение (Русский)</h1>
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
-      <div class="hint-line">Нажми на кнопку, послушай слово и найди его!</div>
+      <div class="hint-line">Послушай слово и найди его!</div>
       <button class="big-speaker-btn" id="playRussianWord">🔊</button>
-      
       <div class="reading-options" id="readingOptions"></div>
       <div class="msg" id="readingMsg" style="font-size: 24px; margin-top: 20px;"></div>
     </div>
   </div>
 
-  <!-- МАТЕМАТИКА -->
-  <div id="mathScreen" style="display:none">
+  <!-- 7. ЭКРАН МАТЕМАТИКИ -->
+  <div id="mathScreen" class="screen" style="display:none;">
     <div class="topbar">
-      <button class="btn-home" id="mathBackHome">← На главную</button>
+      <button class="btn-home" onclick="showSubjectScreen(currentGrade)">← Назад</button>
       <h1>🔢 Математика</h1>
       <span class="topbar-spacer"></span>
     </div>
@@ -120,6 +139,6 @@
   </div>
 
 </div>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=10"></script>
 </body>
 </html>
