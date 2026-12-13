@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Моя Домашка</title>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=13">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
   
   <!-- 1. ЭКРАН ВЫБОРА КЛАССА -->
-  <div id="gradeScreen" class="screen active">
+  <div id="gradeScreen" class="screen">
     <div class="start-title">🎓 Моя Домашка</div>
     <div class="start-sub">Кто сегодня занимается?</div>
     <button class="subject-btn" onclick="selectGrade(1)">🧒 1 класс</button>
@@ -28,17 +28,140 @@
     <div id="subjectsContainer" class="menu-grid"></div>
   </div>
 
-  <!-- 3. ЭКРАН ВЫБОРА ТЕМЫ (АНГЛИЙСКИЙ) -->
-  <div id="englishThemesScreen" class="screen" style="display:none;">
+  <!-- 3. ЭКРАН МАТЕМАТИКИ (Для 1 и 4 класса) -->
+  <div id="mathScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(currentGrade)">← Назад</button>
+      <h1>🔢 Математика</h1>
+      <span class="topbar-spacer"></span>
+    </div>
+    <div class="panel">
+      
+      <!-- МЕНЮ МАТЕМАТИКИ 1 КЛАССА -->
+      <div id="math1Menu" style="display:none;">
+        <div class="menu-grid">
+          <button class="menu-btn" onclick="startSostav()">🧩 Состав числа</button>
+          <button class="menu-btn" onclick="startSravni()">⚖️ Сравни</button>
+        </div>
+      </div>
+
+      <!-- ЭКРАН: СОСТАВ ЧИСЛА -->
+      <div id="sostavScreen" style="display:none;">
+        <div class="math-subtitle">Выбери все примеры для числа <span id="sostavTarget" style="font-size:32px; color:#2b6cb0; font-weight:900;">5</span></div>
+        <div id="sostavOptions" class="sostav-grid"></div>
+        <button class="math-start-btn" id="sostavCheckBtn">Проверить</button>
+        <div class="msg" id="sostavMsg"></div>
+        <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
+      </div>
+
+      <!-- ЭКРАН: СРАВНИ -->
+      <div id="sravniScreen" style="display:none;">
+        <div class="math-subtitle">Поставь правильный знак</div>
+        <div class="sravni-task" id="sravniTask">5 ? 3 + 4</div>
+        <div class="sravni-buttons">
+          <button class="sravni-btn" onclick="checkSravni('<')">&lt;</button>
+          <button class="sravni-btn" onclick="checkSravni('>')">&gt;</button>
+          <button class="sravni-btn" onclick="checkSravni('=')">=</button>
+        </div>
+        <div class="msg" id="sravniMsg"></div>
+        <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
+      </div>
+
+      <!-- МЕНЮ МАТЕМАТИКИ 4 КЛАССА (Таблица умножения) -->
+      <div id="math4Block" style="display:none;">
+        <div id="mathAllTableScreen">
+          <div class="math-toggle-group">
+            <button class="math-toggle-btn active" data-op="mul">Умножение</button>
+            <button class="math-toggle-btn" data-op="div">Деление</button>
+          </div>
+          <div class="math-all-table" id="mathAllTableGrid"></div>
+          <button class="math-start-btn" id="mathAllStartBtn">Тренироваться</button>
+        </div>
+
+        <div id="mathStartScreen" style="display:none">
+          <div class="math-subtitle">Настройка тренировки</div>
+          <div class="math-toggle-group">
+            <button class="math-toggle-btn active" data-mode="train">Тренировка</button>
+            <button class="math-toggle-btn" data-mode="match">Найди пару</button>
+          </div>
+          <div class="math-level-grid" id="mathLevelGrid"></div>
+          <button class="math-start-btn" id="mathStartBtn">Начать</button>
+          <div><button class="math-back-btn" id="mathLevelsBackToTable">← Вся таблица</button></div>
+        </div>
+
+        <div id="mathGameScreen" style="display:none">
+          <div class="math-header-info">
+            <span>Пример <span id="mathProgressText">1</span> из 10</span>
+            <span class="math-score-badge">Правильно: <span id="mathScoreText">0</span></span>
+          </div>
+          <div class="math-task" id="mathTaskDisplay">2 × 3 = ?</div>
+          <div class="math-options" id="mathOptionsContainer"></div>
+          <div class="math-praise" id="mathPraise"></div>
+          <button class="math-back-btn" id="mathGameAbort">← Прервать тренировку</button>
+        </div>
+
+        <div id="mathResultScreen" style="display:none">
+          <div class="math-result-emoji" id="mathResultEmoji">🎉</div>
+          <div class="math-result-title" id="mathResultTitle">Молодец!</div>
+          <div class="math-result-score" id="mathResultScore">Правильно 8 из 10</div>
+          <button class="math-start-btn" id="mathRestartBtn">Ещё раз</button>
+          <div><button class="math-back-btn" id="mathResultBackBtn">← К выбору уровня</button></div>
+        </div>
+
+        <div id="mathMatchScreen" style="display:none">
+          <div class="math-subtitle">Соедини пример с правильным ответом!</div>
+          <div class="match-grid" id="mathMatchGrid"></div>
+          <div class="msg" id="mathMatchMsg"></div>
+          <div><button class="math-back-btn" id="mathMatchBackBtn">← Назад</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. ЭКРАН ЧТЕНИЯ НА РУССКОМ -->
+  <div id="readingScreen" class="screen" style="display:none;">
+    <div class="topbar">
+      <button class="btn-home" onclick="showSubjectScreen(1)">← Назад</button>
+      <h1>📖 Чтение</h1>
+      <span class="topbar-spacer"></span>
+    </div>
+    <div class="panel">
+      <div class="hint-line">Послушай слово и найди его!</div>
+      <button class="big-speaker-btn" id="playRussianWord">🔊</button>
+      <div class="reading-options" id="readingOptions"></div>
+      <div class="msg" id="readingMsg" style="font-size: 24px; margin-top: 20px;"></div>
+    </div>
+  </div>
+
+  <!-- 5. ЭКРАН ПРОПИСИ -->
+  <div id="propisiScreen" class="screen" style="display:none;">
+    <div class="topbar">
+      <button class="btn-home" onclick="showSubjectScreen(1)">← Назад</button>
+      <h1>✍️ Прописи</h1>
+      <span class="topbar-spacer"></span>
+    </div>
+    <div class="panel">
+      <div class="propisi-tabs">
+        <button class="propisi-tab active" onclick="renderPropisi('digits')">Цифры</button>
+        <button class="propisi-tab" onclick="renderPropisi('caps')">Заглавные</button>
+        <button class="propisi-tab" onclick="renderPropisi('lower')">Прописные</button>
+      </div>
+      <div class="propisi-grid" id="propisiGrid"></div>
+    </div>
+  </div>
+
+  <!-- 6. ЭКРАН ТЕМ (АНГЛИЙСКИЙ, ТОЛЬКО 4 КЛАСС) -->
+  <div id="englishThemesScreen" class="screen" style="display:none;">
+    <div class="topbar">
+      <button class="btn-home" onclick="showSubjectScreen(4)">← Назад</button>
       <h1>🇬🇧 Выбери тему</h1>
       <span class="topbar-spacer"></span>
     </div>
     <div id="themesContainer" class="menu-grid"></div>
   </div>
 
-  <!-- 4. ЭКРАН ВЫБОРА ТРЕНАЖЕРА -->
+  <!-- 7. ЭКРАН ТРЕНАЖЕРОВ (АНГЛИЙСКИЙ) -->
   <div id="englishModesScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showThemes()">← Назад</button>
@@ -48,7 +171,7 @@
     <div id="modesContainer" class="menu-grid"></div>
   </div>
 
-  <!-- 5. ЭКРАН АНГЛИЙСКОГО (Сама игра) -->
+  <!-- 8. ЭКРАН АНГЛИЙСКОГО (ИГРА) -->
   <div id="appScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showModes()">← Назад</button>
@@ -67,78 +190,7 @@
     </div>
   </div>
 
-  <!-- 6. ЭКРАН ЧТЕНИЯ НА РУССКОМ -->
-  <div id="readingScreen" class="screen" style="display:none;">
-    <div class="topbar">
-      <button class="btn-home" onclick="showSubjectScreen(1)">← Назад</button>
-      <h1>📖 Чтение (Русский)</h1>
-      <span class="topbar-spacer"></span>
-    </div>
-    <div class="panel">
-      <div class="hint-line">Послушай слово и найди его!</div>
-      <button class="big-speaker-btn" id="playRussianWord">🔊</button>
-      <div class="reading-options" id="readingOptions"></div>
-      <div class="msg" id="readingMsg" style="font-size: 24px; margin-top: 20px;"></div>
-    </div>
-  </div>
-
-  <!-- 7. ЭКРАН МАТЕМАТИКИ (Для 4 класса) -->
-  <div id="mathScreen" class="screen" style="display:none;">
-    <div class="topbar">
-      <button class="btn-home" onclick="showSubjectScreen(currentGrade)">← Назад</button>
-      <h1>🔢 Математика</h1>
-      <span class="topbar-spacer"></span>
-    </div>
-    <div class="panel">
-      <div id="mathAllTableScreen">
-        <div class="math-toggle-group">
-          <button class="math-toggle-btn active" data-op="mul">Умножение</button>
-          <button class="math-toggle-btn" data-op="div">Деление</button>
-        </div>
-        <div class="math-all-table" id="mathAllTableGrid"></div>
-        <button class="math-start-btn" id="mathAllStartBtn">Тренироваться</button>
-      </div>
-
-      <div id="mathStartScreen" style="display:none">
-        <div class="math-subtitle">Настройка тренировки</div>
-        <div class="math-toggle-group">
-          <button class="math-toggle-btn active" data-mode="train">Тренировка</button>
-          <button class="math-toggle-btn" data-mode="match">Найди пару</button>
-        </div>
-        <div class="math-level-grid" id="mathLevelGrid"></div>
-        <button class="math-start-btn" id="mathStartBtn">Начать</button>
-        <div><button class="math-back-btn" id="mathLevelsBackToTable">← Вся таблица</button></div>
-      </div>
-
-      <div id="mathGameScreen" style="display:none">
-        <div class="math-header-info">
-          <span>Пример <span id="mathProgressText">1</span> из 10</span>
-          <span class="math-score-badge">Правильно: <span id="mathScoreText">0</span></span>
-        </div>
-        <div class="math-task" id="mathTaskDisplay">2 × 3 = ?</div>
-        <div class="math-options" id="mathOptionsContainer"></div>
-        <div class="math-praise" id="mathPraise"></div>
-        <button class="math-back-btn" id="mathGameAbort">← Прервать тренировку</button>
-      </div>
-
-      <div id="mathResultScreen" style="display:none">
-        <div class="math-result-emoji" id="mathResultEmoji">🎉</div>
-        <div class="math-result-title" id="mathResultTitle">Молодец!</div>
-        <div class="math-result-score" id="mathResultScore">Правильно 8 из 10</div>
-        <button class="math-start-btn" id="mathRestartBtn">Ещё раз</button>
-        <div><button class="math-back-btn" id="mathResultBackBtn">← К выбору уровня</button></div>
-      </div>
-
-      <div id="mathMatchScreen" style="display:none">
-        <div class="math-subtitle">Соедини пример с правильным ответом!</div>
-        <div class="match-grid" id="mathMatchGrid"></div>
-        <div class="msg" id="mathMatchMsg"></div>
-        <div><button class="math-back-btn" id="mathMatchBackBtn">← Назад</button></div>
-      </div>
-    </div>
-  </div>
-
 </div>
-<script src="script.js?v=11"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>
