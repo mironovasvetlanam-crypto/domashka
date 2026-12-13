@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Caveat:wght@700&display=swap');
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
@@ -16,7 +16,6 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .start-title { font-size: 32px; color: #2e7d32; margin-bottom: 8px; text-align: center; }
 .start-sub { font-size: 16px; color: #5a7a4a; margin-bottom: 28px; text-align: center; }
 
-/* Кнопки выбора */
 .subject-btn {
   display: block; width: 100%; max-width: 340px; margin: 14px auto;
   padding: 22px; font-size: 22px; font-family: inherit; font-weight: bold;
@@ -47,7 +46,6 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 }
 .menu-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #c5e1a5; }
 
-/* Общие панели */
 .panel { background: #fffdf5; border-radius: 22px; padding: 22px; box-shadow: 0 8px 24px rgba(60,100,40,.18); text-align: center; }
 .big-emoji { font-size: 74px; line-height: 1.1; }
 .word { font-size: 30px; font-weight: bold; color: #e65100; letter-spacing: 1px; margin: 8px 0; }
@@ -57,18 +55,14 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .msg.bad { color: #c62828; }
 .hint-line { font-size: 15px; color: #8a9a7a; margin-bottom: 6px; }
 
-/* Озвучка */
 .voice-bar { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; font-size: 14px; color: #4a6a3a; }
 .voice-bar select { font-family: inherit; font-size: 14px; padding: 5px 8px; border-radius: 10px; border: 2px solid #c5e1a5; background: #fff; }
 .btn-small { border: none; border-radius: 10px; padding: 6px 12px; font-family: inherit; font-size: 14px; font-weight: bold; color: #fff; background: #1e88e5; cursor: pointer; box-shadow: 0 2px 0 #125a9c; }
-.voice-warn { display: none; text-align: center; font-size: 13px; color: #8a2a1a; background: #fff3cd; border: 1px solid #ffe08a; padding: 8px 12px; border-radius: 10px; max-width: 520px; margin: 0 auto 12px; }
 
-/* Прогресс */
 .progress { text-align: center; font-size: 14px; color: #5a7a4a; margin-top: 14px; }
 .bar { height: 12px; background: #dbeecb; border-radius: 8px; overflow: hidden; max-width: 340px; margin: 6px auto; }
 .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff9800, #8bc34a); transition: width .4s; }
 
-/* Английский */
 .letters { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 14px 0; }
 .chip { min-width: 40px; height: 46px; padding: 0 8px; border-radius: 10px; border: 2px solid #8bc34a; background: #fff; font-size: 22px; font-weight: bold; cursor: pointer; font-family: inherit; }
 .chip.used { opacity: .25; pointer-events: none; }
@@ -93,47 +87,44 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .card-phrase .phrase-text { flex: 1; font-size: 16px; font-weight: bold; color: #2e5d8a; }
 .card-phrase .phrase-btn { flex-shrink: 0; border: none; border-radius: 8px; padding: 6px 10px; font-size: 16px; cursor: pointer; background: #1e88e5; color: #fff; box-shadow: 0 2px 0 #125a9c; }
 .emoji-img { font-size: 40px; line-height: 1.1; cursor: pointer; display: inline-block; transition: transform .15s; }
-.emoji-img:active { transform: scale(0.92); }
 
-/* Карточки аудирования */
 .audio-grid { display: flex; gap: 15px; justify-content: center; margin: 20px auto; flex-wrap: wrap; }
 .audio-card { background: #fff; border: 3px solid #cbd5e0; border-radius: 16px; padding: 15px; width: 120px; cursor: pointer; transition: .15s; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 4px 0 #cbd5e0; }
-.audio-card.correct { background: #c6f6d5 !important; border-color: #48bb78 !important; box-shadow: 0 4px 0 #48bb78; }
-.audio-card.wrong { background: #fed7d7 !important; border-color: #f56565 !important; box-shadow: 0 4px 0 #f56565; animation: shake .3s; }
-.audio-sound-btn { font-size: 32px; background: #ebf8ff; border: 2px solid #90cdf4; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 0 #90cdf4; }
+.audio-card.correct { background: #c6f6d5 !important; border-color: #48bb78 !important; }
+.audio-card.wrong { background: #fed7d7 !important; border-color: #f56565 !important; }
+.audio-sound-btn { font-size: 32px; background: #ebf8ff; border: 2px solid #90cdf4; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .audio-card-text { font-weight: bold; color: #4a5568; font-size: 16px; }
 
-/* Чтение (Русский) */
 .big-speaker-btn { font-size: 50px; background: #4299e1; color: white; border: none; border-radius: 50%; width: 110px; height: 110px; cursor: pointer; box-shadow: 0 6px 0 #2b6cb0; margin: 20px auto; display: flex; align-items: center; justify-content: center; }
 .reading-options { display: flex; flex-direction: column; gap: 15px; max-width: 340px; margin: 10px auto; }
 .reading-btn { font-size: 32px; font-weight: 900; padding: 15px; background: #fff; border: 3px solid #cbd5e0; border-radius: 15px; color: #2d3748; cursor: pointer; transition: .1s; font-family: inherit; }
-.reading-btn.correct { background: #c6f6d5 !important; border-color: #48bb78 !important; color: #22543d !important; }
-.reading-btn.wrong { background: #fed7d7 !important; border-color: #f56565 !important; color: #742a2a !important; animation: shake .3s; }
+.reading-btn.correct { background: #c6f6d5 !important; border-color: #48bb78 !important; }
+.reading-btn.wrong { background: #fed7d7 !important; border-color: #f56565 !important; }
 
-/* Прописи */
-.propisi-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
-.propisi-tab { padding: 10px 20px; font-size: 16px; font-weight: bold; border: none; background: #e2e8f0; border-radius: 12px; cursor: pointer; color: #4a5568; }
+/* ПРОПИСИ */
+.propisi-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.propisi-tab { padding: 10px 15px; font-size: 16px; font-weight: bold; border: none; background: #e2e8f0; border-radius: 12px; cursor: pointer; color: #4a5568; }
 .propisi-tab.active { background: #4299e1; color: white; }
 .propisi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 600px; margin: 0 auto; }
 .propisi-item { font-size: 50px; font-weight: bold; color: #2d3748; background: #f7fafc; border-radius: 12px; padding: 20px 10px; border: 2px dashed #cbd5e0; text-align: center; font-family: 'Nunito', sans-serif; }
+.propisi-cursive { font-family: 'Caveat', cursive; font-size: 70px; line-height: 1; padding: 10px; color: #2b6cb0; }
 
-/* Математика (Общее) */
+/* МАТЕМАТИКА */
 .math-subtitle { font-size: 18px; color: #4a5568; margin-bottom: 18px; font-weight: 700; }
-.math-start-btn { background: #48bb78; color: white; border: none; border-radius: 15px; width: 100%; max-width: 340px; padding: 16px; font-size: 20px; font-weight: 700; margin-top: 20px; cursor: pointer; font-family: inherit; box-shadow: 0 4px 15px rgba(72,187,120,.4); }
+.math-start-btn { background: #48bb78; color: white; border: none; border-radius: 15px; width: 100%; max-width: 340px; padding: 16px; font-size: 20px; font-weight: 700; margin-top: 20px; cursor: pointer; font-family: inherit; }
 .math-back-btn { background: transparent; color: #4a5568; border: none; font-size: 18px; font-weight: 700; margin-top: 20px; cursor: pointer; text-decoration: underline; font-family: inherit; }
 
-/* Математика 1 класс */
-.sostav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 300px; margin: 20px auto; }
+.sostav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 340px; margin: 20px auto; }
 .sostav-item { background: #fff; border: 3px solid #cbd5e0; border-radius: 12px; padding: 15px; font-size: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.sostav-item.selected { border-color: #48bb78; background: #c6f6d5; }
 .sostav-item input { width: 20px; height: 20px; cursor: pointer; }
+.sostav-item.selected { border-color: #48bb78; background: #c6f6d5; }
+
 .sravni-task { font-size: 42px; font-weight: 900; color: #2d3748; margin: 20px 0; letter-spacing: 2px; }
 .sravni-buttons { display: flex; gap: 15px; justify-content: center; margin: 20px 0; }
 .sravni-btn { font-size: 32px; font-weight: bold; padding: 15px 30px; background: #fff; border: 3px solid #cbd5e0; border-radius: 15px; cursor: pointer; }
 .sravni-btn.correct { background: #c6f6d5; border-color: #48bb78; }
 .sravni-btn.wrong { background: #fed7d7; border-color: #f56565; }
 
-/* Математика 4 класс */
 .math-toggle-group { display: flex; background: #e2e8f0; border-radius: 12px; padding: 4px; margin: 0 auto 20px; max-width: 340px; }
 .math-toggle-btn { flex: 1; padding: 10px 0; border: none; background: transparent; font-size: 15px; font-weight: 700; color: #718096; border-radius: 8px; cursor: pointer; font-family: inherit; }
 .math-toggle-btn.active { background: #ffffff; color: #2b6cb0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
@@ -150,13 +141,12 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .math-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 360px; margin: 0 auto; }
 .math-option-btn { font-size: 24px; font-weight: 700; padding: 18px 0; background: #ffffff; border: 3px solid #cbd5e0; border-radius: 15px; color: #4a5568; cursor: pointer; }
 .math-option-btn.correct { background: #c6f6d5 !important; border-color: #48bb78 !important; }
-.math-option-btn.wrong { background: #fed7d7 !important; border-color: #f56565 !important; animation: shake .3s; }
+.math-option-btn.wrong { background: #fed7d7 !important; border-color: #f56565 !important; }
 .math-praise { min-height: 40px; font-size: 26px; font-weight: 900; color: #2f855a; opacity: 0; transition: .2s; }
 .math-praise.show { opacity: 1; }
 .math-result-emoji { font-size: 80px; }
 .math-result-title { font-size: 28px; font-weight: 900; color: #2f855a; margin: 10px 0; }
 
-/* Анимации */
 @keyframes shake { 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
 .confetti { position: fixed; font-size: 26px; pointer-events: none; animation: fall 1.6s ease-in forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: 0; } }
