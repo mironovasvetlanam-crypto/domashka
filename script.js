@@ -41,10 +41,8 @@ const THEMES = {
 const RU_WORDS = ['МАМА', 'ПАПА', 'КОТ', 'ДОМ', 'ЛЕС', 'СЫР', 'РАК', 'ЛУК', 'МЯЧ', 'СТОЛ', 'СТУЛ', 'ОКНО', 'РЫБА', 'РУКА', 'НОГА', 'ЗИМА', 'ВЕСНА'];
 
 const MODES = [
-  { id: 'cards', title: '📖 Карточки' },
-  { id: 'build', title: '🧩 Собери слово' },
-  { id: 'write', title: '✍️ Напиши по памяти' },
-  { id: 'match', title: '🎴 Найди пару' },
+  { id: 'cards', title: '📖 Карточки' }, { id: 'build', title: '🧩 Собери слово' },
+  { id: 'write', title: '✍️ Напиши по памяти' }, { id: 'match', title: '🎴 Найди пару' },
   { id: 'audio', title: '🎧 Читаем' }
 ];
 
@@ -62,17 +60,12 @@ Object.keys(THEMES).forEach(k => {
   if (savedProgress[k]) {
     learnedByTheme[k] = new Set(savedProgress[k].learned || []);
     wrongByTheme[k] = savedProgress[k].wrong || 0;
-  } else {
-    learnedByTheme[k] = new Set();
-    wrongByTheme[k] = 0;
-  }
+  } else { learnedByTheme[k] = new Set(); wrongByTheme[k] = 0; }
 });
 
 function saveProgress() {
   const toSave = {};
-  Object.keys(THEMES).forEach(k => {
-    toSave[k] = { learned: [...learnedByTheme[k]], wrong: wrongByTheme[k] };
-  });
+  Object.keys(THEMES).forEach(k => { toSave[k] = { learned: [...learnedByTheme[k]], wrong: wrongByTheme[k] }; });
   try { localStorage.setItem('domashka_progress', JSON.stringify(toSave)); } catch (e) {}
 }
 
@@ -80,24 +73,16 @@ const panel = document.getElementById('panel');
 const words = () => THEMES[currentTheme].words;
 const learned = () => learnedByTheme[currentTheme];
 
-function checkThemeComplete() {
-  if (learned().size === words().length) { confetti(); setTimeout(confetti, 500); }
-}
-
+function checkThemeComplete() { if (learned().size === words().length) { confetti(); setTimeout(confetti, 500); } }
 function updProgress() {
-  const total = words().length;
-  const done = learned().size;
+  const total = words().length, done = learned().size;
   document.getElementById('pcount').textContent = done;
   document.getElementById('ptotal').textContent = total;
   document.getElementById('perrors').textContent = wrongByTheme[currentTheme] || 0;
   document.getElementById('barFill').style.width = (total ? done / total * 100 : 0) + '%';
   saveProgress(); 
 }
-
-function addWrong() {
-  wrongByTheme[currentTheme] = (wrongByTheme[currentTheme] || 0) + 1;
-  updProgress();
-}
+function addWrong() { wrongByTheme[currentTheme] = (wrongByTheme[currentTheme] || 0) + 1; updProgress(); }
 
 function ding() {
   try {
@@ -105,8 +90,7 @@ function ding() {
     [523, 659, 784].forEach((f, i) => {
       const o = ctx.createOscillator(), g = ctx.createGain();
       o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
-      g.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.09);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.25);
+      g.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.09); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.25);
       o.start(ctx.currentTime + i * 0.09); o.stop(ctx.currentTime + i * 0.09 + 0.3);
     });
   } catch (e) {}
@@ -115,32 +99,20 @@ function ding() {
 function confetti() {
   const em = ['🎉', '✨', '⭐', '🐾', '🌟'];
   for (let i = 0; i < 16; i++) {
-    const c = document.createElement('div');
-    c.className = 'confetti';
-    c.textContent = em[Math.floor(Math.random() * em.length)];
-    c.style.left = (Math.random() * 95) + 'vw';
-    c.style.top = '-30px';
-    c.style.animationDelay = (Math.random() * 0.5) + 's';
-    document.body.appendChild(c);
-    setTimeout(() => c.remove(), 2400);
+    const c = document.createElement('div'); c.className = 'confetti'; c.textContent = em[Math.floor(Math.random() * em.length)];
+    c.style.left = (Math.random() * 95) + 'vw'; c.style.top = '-30px'; c.style.animationDelay = (Math.random() * 0.5) + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 2400);
   }
 }
 
 // ===================== ОЗВУЧКА =====================
 const PREFERRED_VOICES = ['Google US English', 'Microsoft Zira - English (United States)', 'Samantha', 'Alex'];
-
 function getEnglishVoices() { return window.speechSynthesis ? window.speechSynthesis.getVoices().filter(v => /^en(-|_)/i.test(v.lang)) : []; }
-function pickBestVoice(enVoices) {
-  for (const name of PREFERRED_VOICES) { const v = enVoices.find(v => v.name === name); if (v) return v; }
-  return enVoices[0] || null;
-}
-
+function pickBestVoice(enVoices) { for (const name of PREFERRED_VOICES) { const v = enVoices.find(v => v.name === name); if (v) return v; } return enVoices[0] || null; }
 function fillVoiceSelect() {
-  const sel = document.getElementById('voiceSelect');
-  if (!sel) return;
+  const sel = document.getElementById('voiceSelect'); if (!sel) return;
   if (!('speechSynthesis' in window)) { sel.innerHTML = '<option>Не поддерживается</option>'; return; }
-  const all = window.speechSynthesis.getVoices();
-  const en = getEnglishVoices();
+  const all = window.speechSynthesis.getVoices(), en = getEnglishVoices();
   if (all.length === 0) { sel.innerHTML = '<option>Загрузка…</option>'; return; }
   if (en.length === 0) { sel.innerHTML = '<option>Нет англ. голосов</option>'; return; }
   const savedVoiceName = localStorage.getItem('tts_voice_name');
@@ -148,122 +120,128 @@ function fillVoiceSelect() {
   sel.innerHTML = '';
   en.forEach(v => { const opt = document.createElement('option'); opt.value = v.name; opt.textContent = v.name; if (target && v.name === target.name) opt.selected = true; sel.appendChild(opt); });
 }
-
-function getSelectedVoice() {
-  const sel = document.getElementById('voiceSelect');
-  if (!sel) return null;
-  return window.speechSynthesis.getVoices().find(v => v.name === sel.value) || null;
-}
-
+function getSelectedVoice() { const sel = document.getElementById('voiceSelect'); return sel ? window.speechSynthesis.getVoices().find(v => v.name === sel.value) : null; }
 function speak(text, el) {
   if (!('speechSynthesis' in window)) return;
   try {
     if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.rate = 0.85; u.pitch = 1;
-    const isRussian = /[а-яА-Я]/.test(text);
-    const voices = window.speechSynthesis.getVoices();
-    
+    const u = new SpeechSynthesisUtterance(text); u.rate = 0.85; u.pitch = 1;
+    const isRussian = /[а-яА-Я]/.test(text), voices = window.speechSynthesis.getVoices();
     if (isRussian) {
-      u.lang = 'ru-RU';
-      const ruVoice = voices.find(v => v.lang.startsWith('ru'));
-      if (ruVoice) u.voice = ruVoice;
+      u.lang = 'ru-RU'; const ruVoice = voices.find(v => v.lang.startsWith('ru')); if (ruVoice) u.voice = ruVoice;
     } else {
-      const voice = getSelectedVoice() || pickBestVoice(getEnglishVoices());
-      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
+      const voice = getSelectedVoice() || pickBestVoice(getEnglishVoices()); if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
     }
     if (el) { el.classList.add('speaking'); u.onend = () => el.classList.remove('speaking'); }
     window.speechSynthesis.speak(u);
   } catch (e) {}
 }
-
-function initVoices() {
-  fillVoiceSelect();
-  if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = fillVoiceSelect;
-}
+function initVoices() { fillVoiceSelect(); if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = fillVoiceSelect; }
 
 // ===================== НАВИГАЦИЯ =====================
-function goHome() {
-  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
-  document.getElementById('gradeScreen').style.display = 'block';
-}
+function goHome() { showScreen('gradeScreen'); }
+function selectGrade(grade) { currentGrade = grade; showSubjectScreen(grade); }
 
-function selectGrade(grade) {
-  currentGrade = grade;
-  showSubjectScreen(grade);
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
 }
 
 function showSubjectScreen(grade) {
-  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
-  document.getElementById('subjectScreen').style.display = 'block';
-  
+  showScreen('subjectScreen');
   const container = document.getElementById('subjectsContainer');
   container.innerHTML = '';
-  
   if (grade === 1) {
-    // В 1 классе пока только чтение. Математику убрали.
     container.innerHTML = `
+      <button class="menu-btn" onclick="showMath1()">🔢 Математика</button>
       <button class="menu-btn" onclick="showRussianReading()">📖 Чтение</button>
+      <button class="menu-btn" onclick="showPropisiScreen()" style="grid-column: span 2;">✍️ Прописи</button>
     `;
   } else {
     container.innerHTML = `
       <button class="menu-btn" onclick="showThemes()">🇬🇧 Английский</button>
-      <button class="menu-btn" onclick="showMath()">🔢 Математика</button>
+      <button class="menu-btn" onclick="showMath4()">🔢 Математика</button>
     `;
   }
 }
 
-function showThemes() {
-  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
-  document.getElementById('englishThemesScreen').style.display = 'block';
+// --- МАТЕМАТИКА 1 КЛАСС ---
+function showMath1() {
+  showScreen('mathScreen');
+  document.getElementById('math1Menu').style.display = 'block';
+  document.getElementById('math4Block').style.display = 'none';
+  document.getElementById('sostavScreen').style.display = 'none';
+  document.getElementById('sravniScreen').style.display = 'none';
+}
+function backToMath1Menu() { showMath1(); }
+
+// --- МАТЕМАТИКА 4 КЛАСС ---
+function showMath4() {
+  showScreen('mathScreen');
+  document.getElementById('math1Menu').style.display = 'none';
+  document.getElementById('math4Block').style.display = 'block';
+  document.getElementById('sostavScreen').style.display = 'none';
+  document.getElementById('sravniScreen').style.display = 'none';
+  buildAllTable(); showMathScreen('alltable');
+}
+
+// --- ЧТЕНИЕ ---
+function showRussianReading() { showScreen('readingScreen'); startReadingGame(); }
+
+// --- ПРОПИСИ ---
+function showPropisiScreen() {
+  showScreen('propisiScreen');
+  renderPropisi('digits'); // По умолчанию цифры
+  document.querySelectorAll('.propisi-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === 0);
+    t.onclick = () => {
+      document.querySelectorAll('.propisi-tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      renderPropisi(i === 0 ? 'digits' : i === 1 ? 'caps' : 'lower');
+    };
+  });
+}
+
+function renderPropisi(type) {
+  const grid = document.getElementById('propisiGrid');
+  grid.innerHTML = '';
+  let items = [];
+  if (type === 'digits') items = ['0','1','2','3','4','5','6','7','8','9'];
+  else if (type === 'caps') items = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'.split('');
+  else items = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'.split('');
   
-  const container = document.getElementById('themesContainer');
-  container.innerHTML = '';
+  items.forEach(char => {
+    const d = document.createElement('div');
+    d.className = 'propisi-item';
+    d.textContent = char;
+    grid.appendChild(d);
+  });
+}
+
+// ===================== АНГЛИЙСКИЙ =====================
+function showThemes() {
+  showScreen('englishThemesScreen');
+  const container = document.getElementById('themesContainer'); container.innerHTML = '';
   Object.entries(THEMES).forEach(([key, t]) => {
-    const btn = document.createElement('button');
-    btn.className = 'menu-btn';
-    btn.textContent = t.title;
+    const btn = document.createElement('button'); btn.className = 'menu-btn'; btn.textContent = t.title;
     btn.onclick = () => { currentTheme = key; showModes(); };
     container.appendChild(btn);
   });
 }
 
 function showModes() {
-  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
-  document.getElementById('englishModesScreen').style.display = 'block';
-  
-  const container = document.getElementById('modesContainer');
-  container.innerHTML = '';
+  showScreen('englishModesScreen');
+  const container = document.getElementById('modesContainer'); container.innerHTML = '';
   MODES.forEach(m => {
-    const btn = document.createElement('button');
-    btn.className = 'menu-btn';
-    btn.textContent = m.title;
+    const btn = document.createElement('button'); btn.className = 'menu-btn'; btn.textContent = m.title;
     btn.onclick = () => { 
-      mode = m.id; 
-      document.getElementById('englishHeaderTitle').textContent = THEMES[currentTheme].title;
-      document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
-      document.getElementById('appScreen').style.display = 'block';
-      updProgress();
-      render(); 
+      mode = m.id; document.getElementById('englishHeaderTitle').textContent = THEMES[currentTheme].title;
+      showScreen('appScreen'); updProgress(); render(); 
     };
     container.appendChild(btn);
   });
 }
 
-function showMath() {
-  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
-  document.getElementById('mathScreen').style.display = 'block';
-  buildAllTable();
-  showMathScreen('alltable');
-}
-
-function showRussianReading() {
-  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
-  document.getElementById('readingScreen').style.display = 'block';
-  startReadingGame();
-}
-
-// ===================== АНГЛИЙСКИЙ (РЕНДЕР) =====================
 function render() {
   if (mode === 'cards') renderCards();
   if (mode === 'build') renderBuild(0);
@@ -272,26 +250,17 @@ function render() {
   if (mode === 'audio') renderAudio();
 }
 
-function showExample(phraseBox, phrase, tr) {
-  if (!phraseBox) return;
-  phraseBox.style.display = 'block';
-  phraseBox.querySelector('.example-text').textContent = phrase;
-  phraseBox.querySelector('.example-tr').textContent = tr || '';
-  phraseBox.querySelector('.example-btn').onclick = (e) => speak(phrase, e.currentTarget);
-}
 function exampleBlockHtml() { return '<div class="example-card" id="phraseBox"><div class="example-title">📝 Пример</div><div class="example-text"></div><div class="example-tr"></div><button class="example-btn">🔊 Прослушать фразу</button></div>'; }
 
 function renderCards() {
   const list = words();
   panel.innerHTML = '<div class="hint-line">🔊 Нажми на картинку, чтобы услышать.</div>';
   list.forEach(w => {
-    const card = document.createElement('div');
-    card.className = 'card-item';
+    const card = document.createElement('div'); card.className = 'card-item';
     const phraseHtml = w.phrase ? '<div class="card-phrase"><div class="phrase-text">' + w.phrase + '</div><button class="phrase-btn">🔊</button></div>' : '';
     card.innerHTML = '<div class="emoji-img">' + w.emoji + '</div><div class="word">' + w.en + '</div><div class="details" style="display:none"><div class="translate">' + w.ru + (w.tr ? ' — ' + w.tr : '') + '</div>' + phraseHtml + '</div>';
     card.querySelector('.emoji-img').addEventListener('click', (e) => { e.stopPropagation(); speak(w.en, e.target); });
-    const pb = card.querySelector('.phrase-btn');
-    if (pb) pb.addEventListener('click', (e) => { e.stopPropagation(); speak(w.phrase, e.target); });
+    const pb = card.querySelector('.phrase-btn'); if (pb) pb.addEventListener('click', (e) => { e.stopPropagation(); speak(w.phrase, e.target); });
     card.addEventListener('click', () => { const d = card.querySelector('.details'); d.style.display = d.style.display === 'none' ? 'block' : 'none'; });
     panel.appendChild(card);
   });
@@ -321,8 +290,7 @@ function renderWrite(idx) {
   const list = words(), w = list[idx];
   panel.innerHTML = '<div class="hint-line">Напиши по-английски: «' + w.ru + '»</div><div class="big-emoji">' + w.emoji + '</div><input class="type" id="inp" autocomplete="off"><div class="msg" id="msg"></div>' + exampleBlockHtml();
   const inp = panel.querySelector('#inp'), msg = panel.querySelector('#msg');
-  inp.focus();
-  inp.onkeydown = (e) => { if (e.key === 'Enter') check(); };
+  inp.focus(); inp.onkeydown = (e) => { if (e.key === 'Enter') check(); };
   function check() {
     if (inp.value.trim().toLowerCase() === w.en) {
       msg.className = 'msg good'; msg.textContent = '🎉 Отлично!'; ding(); confetti(); speak(w.en); learned().add(w.en); updProgress(); checkThemeComplete(); setTimeout(()=>renderWrite((idx+1)%list.length), 1500);
@@ -354,7 +322,6 @@ function renderMatch() {
   for(let i=0; i<list.length; i++) { mg.appendChild(mk(en[i])); mg.appendChild(mk(ru[i])); }
 }
 
-// ===================== РЕЖИМ ЧИТАЕМ (АНГЛИЙСКИЙ) =====================
 function renderAudio() {
   const list = words();
   const target = list[Math.floor(Math.random() * list.length)];
@@ -367,39 +334,17 @@ function renderAudio() {
   let answered = false;
 
   opts.forEach(o => {
-    // Создаем карточку
-    const card = document.createElement('div');
-    card.className = 'audio-card';
-    
-    // Внутри карточки кнопка звука и текст
-    card.innerHTML = `
-      <button class="audio-sound-btn" type="button">🔊</button>
-      <div class="audio-card-text">Выбрать</div>
-    `;
-
-    // Кнопка звука только проигрывает звук (e.stopPropagation не дает выбрать карточку)
+    const card = document.createElement('div'); card.className = 'audio-card';
+    card.innerHTML = `<button class="audio-sound-btn" type="button">🔊</button><div class="audio-card-text">Выбрать</div>`;
     const soundBtn = card.querySelector('.audio-sound-btn');
-    soundBtn.onclick = (e) => {
-      e.stopPropagation(); 
-      speak(o.en, soundBtn);
-    };
-
-    // Клик по самой карточке (вне кнопки звука) означает выбор ответа
+    soundBtn.onclick = (e) => { e.stopPropagation(); speak(o.en, soundBtn); };
     card.onclick = () => {
       if (answered) return;
       if (o.en === target.en) {
-        answered = true;
-        card.classList.add('correct');
-        msg.className = 'msg good'; msg.textContent = '🎉 Верно!';
-        ding(); learned().add(target.en); updProgress(); checkThemeComplete();
-        setTimeout(() => { if (mode === 'audio') renderAudio(); }, 1500);
-      } else {
-        card.classList.add('wrong');
-        msg.className = 'msg bad'; msg.textContent = 'Нет, послушай еще раз.';
-        addWrong(); setTimeout(() => card.classList.remove('wrong'), 500);
-      }
+        answered = true; card.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Верно!';
+        ding(); learned().add(target.en); updProgress(); checkThemeComplete(); setTimeout(() => { if (mode === 'audio') renderAudio(); }, 1500);
+      } else { card.classList.add('wrong'); msg.className = 'msg bad'; msg.textContent = 'Нет, послушай еще раз.'; addWrong(); setTimeout(() => card.classList.remove('wrong'), 500); }
     };
-
     container.appendChild(card);
   });
 }
@@ -410,11 +355,8 @@ function startReadingGame() {
   opts.innerHTML = ''; msg.textContent = '';
   const shuf = [...RU_WORDS].sort(() => Math.random() - 0.5);
   const target = shuf[0], options = shuf.slice(0, 3).sort(() => Math.random() - 0.5);
-  
-  setTimeout(() => speak(target, play), 300);
-  play.onclick = () => speak(target, play);
+  setTimeout(() => speak(target, play), 300); play.onclick = () => speak(target, play);
   let answered = false;
-
   options.forEach(w => {
     const b = document.createElement('button'); b.className = 'reading-btn'; b.textContent = w;
     b.onclick = () => {
@@ -426,10 +368,67 @@ function startReadingGame() {
   });
 }
 
-// ===================== МАТЕМАТИКА =====================
+// ===================== МАТЕМАТИКА 1 КЛАСС =====================
+let sostavTargetNum = 5;
+const sostavPairs = { 5: [[1,4],[2,3],[3,2],[4,1],[5,0],[0,5]], 6: [[1,5],[2,4],[3,3],[4,2],[5,1],[0,6]], 7: [[1,6],[2,5],[3,4],[4,3],[5,2],[6,1]], 8: [[1,7],[2,6],[3,5],[4,4],[5,3],[6,2],[7,1]], 9: [[1,8],[2,7],[3,6],[4,5],[5,4],[6,3],[7,2],[8,1]] };
+
+function startSostav() {
+  document.getElementById('math1Menu').style.display = 'none';
+  document.getElementById('sostavScreen').style.display = 'block';
+  document.getElementById('sostavMsg').textContent = '';
+  const nums = [5,6,7,8,9]; sostavTargetNum = nums[Math.floor(Math.random() * nums.length)];
+  document.getElementById('sostavTarget').textContent = sostavTargetNum;
+  const pairs = sostavPairs[sostavTargetNum];
+  const container = document.getElementById('sostavOptions'); container.innerHTML = '';
+  const shuffled = [...pairs].sort(() => Math.random() - 0.5);
+  shuffled.forEach(([a, b]) => {
+    const label = document.createElement('label'); label.className = 'sostav-item';
+    label.innerHTML = `<input type="checkbox" value="${a}+${b}"> ${a} + ${b}`;
+    container.appendChild(label);
+  });
+  document.getElementById('sostavCheckBtn').onclick = () => {
+    const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+    let allCorrect = true;
+    checkboxes.forEach(cb => {
+      const [a, b] = cb.value.split('+').map(Number);
+      if (cb.checked !== (a + b === sostavTargetNum)) allCorrect = false;
+    });
+    const msg = document.getElementById('sostavMsg');
+    if (allCorrect) { msg.className = 'msg good'; msg.textContent = '🎉 Молодец! Всё верно!'; ding(); confetti(); }
+    else { msg.className = 'msg bad'; msg.textContent = 'Почти! Проверь ещё раз.'; }
+  };
+}
+
+let sravniAnswer = '';
+function startSravni() {
+  document.getElementById('math1Menu').style.display = 'none';
+  document.getElementById('sravniScreen').style.display = 'block';
+  document.getElementById('sravniMsg').textContent = '';
+  generateSravni();
+}
+function generateSravni() {
+  const type = Math.random() > 0.5; let left, right;
+  if (type) {
+    left = Math.floor(Math.random() * 10) + 1; right = Math.floor(Math.random() * 10) + 1;
+    document.getElementById('sravniTask').textContent = `${left} ? ${right}`;
+    sravniAnswer = left < right ? '<' : (left > right ? '>' : '=');
+  } else {
+    const a = Math.floor(Math.random() * 5) + 1, b = Math.floor(Math.random() * 5) + 1, sum = a + b;
+    left = Math.floor(Math.random() * 10) + 1;
+    if (Math.random() > 0.5) { document.getElementById('sravniTask').textContent = `${left} ? ${a} + ${b}`; sravniAnswer = left < sum ? '<' : (left > sum ? '>' : '='); }
+    else { document.getElementById('sravniTask').textContent = `${a} + ${b} ? ${left}`; sravniAnswer = sum < left ? '<' : (sum > left ? '>' : '='); }
+  }
+}
+function checkSravni(sign) {
+  const msg = document.getElementById('sravniMsg');
+  if (sign === sravniAnswer) { msg.className = 'msg good'; msg.textContent = '🎉 Верно!'; ding(); confetti(); setTimeout(() => { generateSravni(); msg.textContent = ''; }, 1500); }
+  else { msg.className = 'msg bad'; msg.textContent = 'Ой, не правильно.'; setTimeout(() => { msg.textContent = ''; }, 1500); }
+}
+
+// ===================== МАТЕМАТИКА 4 КЛАСС =====================
 let mathOp = 'mul', mathLvl = 2, mathMode = 'train';
 let mathAns = 0, mathScore = 0, mathQIdx = 0, mathIsAns = false;
-const M_SIZE = 10, M_MULTS = [];
+const M_SIZE = 10;
 
 (function initMathLevels() {
   const grid = document.getElementById('mathLevelGrid');
@@ -443,31 +442,19 @@ function showMathScreen(n) {
   document.getElementById('mathResultScreen').style.display = n === 'result' ? 'block' : 'none';
   document.getElementById('mathMatchScreen').style.display = n === 'match' ? 'block' : 'none';
 }
-
 function buildAllTable() {
   const box = document.getElementById('mathAllTableGrid'); box.innerHTML = '';
   for (let l = 2; l <= 9; l++) {
     let html = '<div class="math-all-col"><div class="math-all-col-title">на ' + l + '</div>';
-    for (let i = 1; i <= 10; i++) {
-      if (mathOp === 'mul') html += '<div class="math-all-row">' + l + ' × ' + i + ' = <b>' + (l * i) + '</b></div>';
-      else html += '<div class="math-all-row">' + (l * i) + ' ÷ ' + l + ' = <b>' + i + '</b></div>';
-    }
+    for (let i = 1; i <= 10; i++) { if (mathOp === 'mul') html += '<div class="math-all-row">' + l + ' × ' + i + ' = <b>' + (l * i) + '</b></div>'; else html += '<div class="math-all-row">' + (l * i) + ' ÷ ' + l + ' = <b>' + i + '</b></div>'; }
     box.innerHTML += html + '</div>';
   }
 }
-
-function startMathGame() {
-  mathScore = 0; mathQIdx = 0; document.getElementById('mathScoreText').textContent = '0';
-  showMathScreen('game'); genMathTask();
-}
-
+function startMathGame() { mathScore = 0; mathQIdx = 0; document.getElementById('mathScoreText').textContent = '0'; showMathScreen('game'); genMathTask(); }
 function genMathTask() {
   mathIsAns = false; document.getElementById('mathPraise').classList.remove('show');
   document.getElementById('mathProgressText').textContent = mathQIdx + 1;
-  const m = Math.floor(Math.random() * 10) + 1;
-  const isMiss = Math.random() < 0.3;
-  
-  let q = '';
+  const m = Math.floor(Math.random() * 10) + 1; const isMiss = Math.random() < 0.3; let q = '';
   if (mathOp === 'mul') {
     if (!isMiss) { mathAns = mathLvl * m; q = mathLvl + ' × ' + m + ' = ?'; }
     else if (Math.random() < 0.5) { mathAns = mathLvl; q = '? × ' + m + ' = ' + (mathLvl * m); }
@@ -477,15 +464,11 @@ function genMathTask() {
     else { mathAns = mathLvl; q = (mathLvl * m) + ' ÷ ? = ' + m; }
   }
   document.getElementById('mathTaskDisplay').textContent = q;
-  
-  let opts = [mathAns];
-  while (opts.length < 4) { let f = Math.floor(Math.random() * 10) + 1; if (!opts.includes(f)) opts.push(f); }
+  let opts = [mathAns]; while (opts.length < 4) { let f = Math.floor(Math.random() * 10) + 1; if (!opts.includes(f)) opts.push(f); }
   opts.sort(() => Math.random() - 0.5);
-  
   const c = document.getElementById('mathOptionsContainer'); c.innerHTML = '';
   opts.forEach(o => { const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o; b.onclick = () => checkMathAns(o, b); c.appendChild(b); });
 }
-
 function checkMathAns(u, b) {
   if (mathIsAns) return; mathIsAns = true;
   if (u === mathAns) {
@@ -494,9 +477,7 @@ function checkMathAns(u, b) {
     setTimeout(nextMath, 1000);
   } else { b.classList.add('wrong'); document.querySelectorAll('.math-option-btn').forEach(x => { if (parseInt(x.textContent) === mathAns) x.classList.add('correct'); }); setTimeout(nextMath, 1600); }
 }
-
 function nextMath() { mathQIdx++; if (mathQIdx >= M_SIZE) showMathResult(); else genMathTask(); }
-
 function showMathResult() {
   const c = mathScore; let e, t;
   if (c === 10) { e = '🏆'; t = 'Просто молодчина!'; } else if (c >= 7) { e = '🌟'; t = 'Умница!'; } else if (c >= 5) { e = '👍'; t = 'Молодец!'; } else { e = '💪'; t = 'Хорошая попытка!'; }
@@ -504,13 +485,10 @@ function showMathResult() {
   document.getElementById('mathResultScore').textContent = 'Правильно ' + c + ' из 10.'; showMathScreen('result'); if (c >= 7) confetti();
 }
 
-// ===================== ЗАПУСК =====================
 document.getElementById('testVoice').onclick = () => { localStorage.setItem('tts_voice_name', document.getElementById('voiceSelect').value); speak('cat, dog'); };
 document.getElementById('voiceSelect').onchange = () => { localStorage.setItem('tts_voice_name', document.getElementById('voiceSelect').value); speak('bird'); };
-
 document.querySelectorAll('.math-toggle-btn[data-op]').forEach(btn => { btn.onclick = () => { mathOp = btn.dataset.op; document.querySelectorAll('.math-toggle-btn[data-op]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); buildAllTable(); }; });
 document.querySelectorAll('.math-toggle-btn[data-mode]').forEach(btn => { btn.onclick = () => { mathMode = btn.dataset.mode; document.querySelectorAll('.math-toggle-btn[data-mode]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); document.getElementById('mathStartBtn').textContent = mathMode === 'train' ? 'Начать тренировку' : 'Начать игру'; }; });
-
 document.getElementById('mathAllStartBtn').onclick = () => showMathScreen('levels');
 document.getElementById('mathLevelsBackToTable').onclick = () => showMathScreen('alltable');
 document.getElementById('mathStartBtn').onclick = () => { if (mathMode === 'train') startMathGame(); else { showMathScreen('match'); } };
@@ -520,3 +498,4 @@ document.getElementById('mathResultBackBtn').onclick = () => showMathScreen('lev
 document.getElementById('mathMatchBackBtn').onclick = () => showMathScreen('levels');
 
 initVoices();
+showScreen('gradeScreen');
