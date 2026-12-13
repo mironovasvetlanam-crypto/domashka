@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Моя Домашка</title>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -50,7 +50,6 @@
           <span class="math-score-badge">Правильно: <span id="sostavScoreText">0</span></span>
         </div>
         <div class="math-subtitle">Найди все примеры для числа <span id="sostavTarget" style="font-size:32px; color:#2b6cb0; font-weight:900;">5</span></div>
-        
         <div id="sostavOptions" class="sostav-grid"></div>
         <div class="math-praise" id="sostavPraise"></div>
         <button class="math-start-btn" id="sostavCheckBtn">Проверить</button>
@@ -71,7 +70,16 @@
         <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
       </div>
 
-      <!-- Блок математики 4 класса -->
+      <!-- МЕНЮ МАТЕМАТИКИ 4 КЛАССА -->
+      <div id="math4Menu" style="display:none;">
+        <div class="menu-grid">
+          <button class="menu-btn" onclick="showMathTables()">✖️ Таблица</button>
+          <button class="menu-btn" onclick="showWordProblems()">📝 Задачи</button>
+          <button class="menu-btn" onclick="startLength()" style="grid-column: span 2;">📏 Меры длины</button>
+        </div>
+      </div>
+
+      <!-- БЛОК ТАБЛИЦЫ УМНОЖЕНИЯ -->
       <div id="math4Block" style="display:none;">
         <div id="mathAllTableScreen">
           <div class="math-toggle-group">
@@ -80,6 +88,7 @@
           </div>
           <div class="math-all-table" id="mathAllTableGrid"></div>
           <button class="math-start-btn" id="mathAllStartBtn">Тренироваться</button>
+          <div><button class="math-back-btn" onclick="showMath4()">← Назад</button></div>
         </div>
 
         <div id="mathStartScreen" style="display:none">
@@ -112,7 +121,6 @@
           <div><button class="math-back-btn" id="mathResultBackBtn">← К выбору уровня</button></div>
         </div>
 
-        <!-- ЭКРАН НАЙДИ ПАРУ (вернули!) -->
         <div id="mathMatchScreen" style="display:none">
           <div class="math-subtitle">Соедини пример с правильным ответом!</div>
           <div class="match-grid" id="mathMatchGrid"></div>
@@ -121,10 +129,29 @@
         </div>
       </div>
 
+      <!-- ЭКРАН: ЗАДАЧИ -->
+      <div id="wordProblemsScreen" style="display:none;">
+        <div class="math-subtitle" id="wpLevelTitle">Уровень 1</div>
+        <div class="wp-animation-box" id="wpAnimation"></div>
+        <div class="wp-text" id="wpText">Текст задачи...</div>
+        <div class="math-options" id="wpOptions" style="margin-top:20px;"></div>
+        <div class="msg" id="wpMsg"></div>
+        <button class="math-back-btn" onclick="showMath4()">← Назад</button>
+      </div>
+
+      <!-- ЭКРАН: МЕРЫ ДЛИНЫ -->
+      <div id="lengthScreen" style="display:none;">
+        <div class="math-subtitle">Переведи единицы измерения</div>
+        <div class="math-task" id="lengthTask">1 м = ? см</div>
+        <div class="math-options" id="lengthOptions"></div>
+        <div class="msg" id="lengthMsg"></div>
+        <button class="math-back-btn" onclick="showMath4()">← Назад</button>
+      </div>
+
     </div>
   </div>
 
-  <!-- ЧТЕНИЕ -->
+  <!-- ЧТЕНИЕ 1 КЛАСС -->
   <div id="readingScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(1)">← Назад</button>
@@ -132,14 +159,36 @@
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
-      <div class="hint-line">Послушай слово и найди его!</div>
-      <button class="big-speaker-btn" id="playRussianWord">🔊</button>
-      <div class="reading-options" id="readingOptions"></div>
-      <div class="msg" id="readingMsg" style="font-size: 24px; margin-top: 20px;"></div>
+      <!-- Меню чтения -->
+      <div id="readingMenu">
+        <div class="menu-grid">
+          <button class="menu-btn" onclick="startReadingGame()">🎧 Слушай и ищи</button>
+          <button class="menu-btn" onclick="startWritingGame()">✍️ Напиши слово</button>
+        </div>
+      </div>
+
+      <!-- Экран: Слушай и ищи -->
+      <div id="readingAudioScreen" style="display:none;">
+        <div class="hint-line">Послушай слово и найди его!</div>
+        <button class="big-speaker-btn" id="playRussianWord">🔊</button>
+        <div class="reading-options" id="readingOptions"></div>
+        <div class="msg" id="readingMsg" style="font-size: 24px; margin-top: 20px;"></div>
+        <button class="math-back-btn" onclick="showReadingMenu()">← Назад</button>
+      </div>
+
+      <!-- Экран: Напиши слово -->
+      <div id="readingWriteScreen" style="display:none;">
+        <div class="hint-line">Послушай слово и напиши его:</div>
+        <button class="big-speaker-btn" id="playRussianWriteWord">🔊</button>
+        <input class="type" id="readingWriteInput" autocomplete="off" spellcheck="false" style="margin-top:10px;">
+        <div class="msg" id="readingWriteMsg" style="font-size: 24px;"></div>
+        <button class="btn" onclick="checkReadingWrite()">Проверить</button>
+        <button class="math-back-btn" onclick="showReadingMenu()">← Назад</button>
+      </div>
     </div>
   </div>
 
-  <!-- ПРОПИСИ -->
+  <!-- ПРОПИСИ 1 КЛАСС -->
   <div id="propisiScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(1)">← Назад</button>
@@ -147,12 +196,7 @@
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
-      <div class="propisi-tabs">
-        <button class="propisi-tab active" onclick="renderPropisi(0)">Цифры</button>
-        <button class="propisi-tab" onclick="renderPropisi(1)">Заглавные</button>
-        <button class="propisi-tab" onclick="renderPropisi(2)">Строчные</button>
-        <button class="propisi-tab" onclick="renderPropisi(3)">Парами</button>
-      </div>
+      <div class="math-subtitle" style="margin-bottom:5px;">Смотри, как пишутся буквы и цифры</div>
       <div class="propisi-grid" id="propisiGrid"></div>
     </div>
   </div>
@@ -194,6 +238,6 @@
   </div>
 
 </div>
-<script src="script.js?v=15"></script>
+<script src="script.js?v=16"></script>
 </body>
 </html>
