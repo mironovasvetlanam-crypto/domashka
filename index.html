@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Моя Домашка</title>
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -111,6 +111,14 @@
           <button class="math-start-btn" id="mathRestartBtn">Ещё раз</button>
           <div><button class="math-back-btn" id="mathResultBackBtn">← К выбору уровня</button></div>
         </div>
+
+        <!-- ЭКРАН НАЙДИ ПАРУ (вернули!) -->
+        <div id="mathMatchScreen" style="display:none">
+          <div class="math-subtitle">Соедини пример с правильным ответом!</div>
+          <div class="match-grid" id="mathMatchGrid"></div>
+          <div class="msg" id="mathMatchMsg"></div>
+          <div><button class="math-back-btn" id="mathMatchBackBtn">← Назад</button></div>
+        </div>
       </div>
 
     </div>
@@ -186,6 +194,6 @@
   </div>
 
 </div>
-<script src="script.js?v=14"></script>
+<script src="script.js?v=15"></script>
 </body>
 </html>
