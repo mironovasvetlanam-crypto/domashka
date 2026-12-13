@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Моя Домашка</title>
-<link rel="stylesheet" href="style.css?v=13">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=14">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
   
-  <!-- 1. ЭКРАН ВЫБОРА КЛАССА -->
   <div id="gradeScreen" class="screen">
     <div class="start-title">🎓 Моя Домашка</div>
     <div class="start-sub">Кто сегодня занимается?</div>
@@ -18,7 +17,6 @@
     <button class="subject-btn" onclick="selectGrade(4)">👦 4 класс</button>
   </div>
 
-  <!-- 2. ЭКРАН ВЫБОРА ПРЕДМЕТА -->
   <div id="subjectScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="goHome()">← На главную</button>
@@ -28,7 +26,7 @@
     <div id="subjectsContainer" class="menu-grid"></div>
   </div>
 
-  <!-- 3. ЭКРАН МАТЕМАТИКИ (Для 1 и 4 класса) -->
+  <!-- МАТЕМАТИКА -->
   <div id="mathScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(currentGrade)">← Назад</button>
@@ -37,7 +35,7 @@
     </div>
     <div class="panel">
       
-      <!-- МЕНЮ МАТЕМАТИКИ 1 КЛАССА -->
+      <!-- Меню математики 1 класса -->
       <div id="math1Menu" style="display:none;">
         <div class="menu-grid">
           <button class="menu-btn" onclick="startSostav()">🧩 Состав числа</button>
@@ -45,16 +43,22 @@
         </div>
       </div>
 
-      <!-- ЭКРАН: СОСТАВ ЧИСЛА -->
+      <!-- Экран: СОСТАВ ЧИСЛА -->
       <div id="sostavScreen" style="display:none;">
-        <div class="math-subtitle">Выбери все примеры для числа <span id="sostavTarget" style="font-size:32px; color:#2b6cb0; font-weight:900;">5</span></div>
+        <div class="math-header-info">
+          <span>Задание <span id="sostavProgress">1</span></span>
+          <span class="math-score-badge">Правильно: <span id="sostavScoreText">0</span></span>
+        </div>
+        <div class="math-subtitle">Найди все примеры для числа <span id="sostavTarget" style="font-size:32px; color:#2b6cb0; font-weight:900;">5</span></div>
+        
         <div id="sostavOptions" class="sostav-grid"></div>
+        <div class="math-praise" id="sostavPraise"></div>
         <button class="math-start-btn" id="sostavCheckBtn">Проверить</button>
         <div class="msg" id="sostavMsg"></div>
-        <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
+        <button class="math-back-btn" onclick="backToMath1Menu()">← Прервать</button>
       </div>
 
-      <!-- ЭКРАН: СРАВНИ -->
+      <!-- Экран: СРАВНИ -->
       <div id="sravniScreen" style="display:none;">
         <div class="math-subtitle">Поставь правильный знак</div>
         <div class="sravni-task" id="sravniTask">5 ? 3 + 4</div>
@@ -67,7 +71,7 @@
         <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
       </div>
 
-      <!-- МЕНЮ МАТЕМАТИКИ 4 КЛАССА (Таблица умножения) -->
+      <!-- Блок математики 4 класса -->
       <div id="math4Block" style="display:none;">
         <div id="mathAllTableScreen">
           <div class="math-toggle-group">
@@ -107,19 +111,12 @@
           <button class="math-start-btn" id="mathRestartBtn">Ещё раз</button>
           <div><button class="math-back-btn" id="mathResultBackBtn">← К выбору уровня</button></div>
         </div>
-
-        <div id="mathMatchScreen" style="display:none">
-          <div class="math-subtitle">Соедини пример с правильным ответом!</div>
-          <div class="match-grid" id="mathMatchGrid"></div>
-          <div class="msg" id="mathMatchMsg"></div>
-          <div><button class="math-back-btn" id="mathMatchBackBtn">← Назад</button></div>
-        </div>
       </div>
 
     </div>
   </div>
 
-  <!-- 4. ЭКРАН ЧТЕНИЯ НА РУССКОМ -->
+  <!-- ЧТЕНИЕ -->
   <div id="readingScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(1)">← Назад</button>
@@ -134,7 +131,7 @@
     </div>
   </div>
 
-  <!-- 5. ЭКРАН ПРОПИСИ -->
+  <!-- ПРОПИСИ -->
   <div id="propisiScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(1)">← Назад</button>
@@ -143,15 +140,16 @@
     </div>
     <div class="panel">
       <div class="propisi-tabs">
-        <button class="propisi-tab active" onclick="renderPropisi('digits')">Цифры</button>
-        <button class="propisi-tab" onclick="renderPropisi('caps')">Заглавные</button>
-        <button class="propisi-tab" onclick="renderPropisi('lower')">Прописные</button>
+        <button class="propisi-tab active" onclick="renderPropisi(0)">Цифры</button>
+        <button class="propisi-tab" onclick="renderPropisi(1)">Заглавные</button>
+        <button class="propisi-tab" onclick="renderPropisi(2)">Строчные</button>
+        <button class="propisi-tab" onclick="renderPropisi(3)">Парами</button>
       </div>
       <div class="propisi-grid" id="propisiGrid"></div>
     </div>
   </div>
 
-  <!-- 6. ЭКРАН ТЕМ (АНГЛИЙСКИЙ, ТОЛЬКО 4 КЛАСС) -->
+  <!-- АНГЛИЙСКИЙ -->
   <div id="englishThemesScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(4)">← Назад</button>
@@ -161,7 +159,6 @@
     <div id="themesContainer" class="menu-grid"></div>
   </div>
 
-  <!-- 7. ЭКРАН ТРЕНАЖЕРОВ (АНГЛИЙСКИЙ) -->
   <div id="englishModesScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showThemes()">← Назад</button>
@@ -171,7 +168,6 @@
     <div id="modesContainer" class="menu-grid"></div>
   </div>
 
-  <!-- 8. ЭКРАН АНГЛИЙСКОГО (ИГРА) -->
   <div id="appScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showModes()">← Назад</button>
@@ -182,7 +178,6 @@
       <label>🔊 Голос: <select id="voiceSelect"><option>Загрузка…</option></select></label>
       <button class="btn-small" id="testVoice">▶ Проверить</button>
     </div>
-    <div class="voice-warn" id="voiceWarn"></div>
     <div class="panel" id="panel"></div>
     <div class="progress">
       Прогресс: <b id="pcount">0</b> из <span id="ptotal">0</span> · ошибок: <b id="perrors">0</b>
@@ -191,6 +186,6 @@
   </div>
 
 </div>
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>
