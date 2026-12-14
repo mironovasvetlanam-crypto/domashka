@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Моя Домашка</title>
-<link rel="stylesheet" href="style.css?v=17">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=18">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Caveat:wght@700&family=Marck+Script&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
   
   <div id="gradeScreen" class="screen">
-    <div class="start-title">🎓 Моя Домашка</div>
+    <div class="start-title">Моя Домашка</div>
     <div class="start-sub">Кто сегодня занимается?</div>
-    <button class="subject-btn" onclick="selectGrade(1)">🧒 1 класс</button>
-    <button class="subject-btn" onclick="selectGrade(4)">👦 4 класс</button>
+    <button class="subject-btn" onclick="selectGrade(1)">1 класс</button>
+    <button class="subject-btn" onclick="selectGrade(4)">4 класс</button>
   </div>
 
   <div id="subjectScreen" class="screen" style="display:none;">
@@ -30,7 +30,7 @@
   <div id="mathScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(currentGrade)">← Назад</button>
-      <h1>🔢 Математика</h1>
+      <h1>Математика</h1>
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
@@ -38,8 +38,8 @@
       <!-- Меню математики 1 класса -->
       <div id="math1Menu" style="display:none;">
         <div class="menu-grid">
-          <button class="menu-btn" onclick="startSostav()">🧩 Состав числа</button>
-          <button class="menu-btn" onclick="startSravni()">⚖️ Сравни</button>
+          <button class="menu-btn" onclick="startSostav()">Состав числа</button>
+          <button class="menu-btn" onclick="startSravni()">Сравни</button>
         </div>
       </div>
 
@@ -73,9 +73,10 @@
       <!-- МЕНЮ МАТЕМАТИКИ 4 КЛАССА -->
       <div id="math4Menu" style="display:none;">
         <div class="menu-grid">
-          <button class="menu-btn" onclick="showMathTables()">✖️ Таблица</button>
-          <button class="menu-btn" onclick="showWordProblems()">📝 Задачи</button>
-          <button class="menu-btn" onclick="startLength()" style="grid-column: span 2;">📏 Меры длины</button>
+          <button class="menu-btn" onclick="showMathTables()">Таблица умножения</button>
+          <button class="menu-btn" onclick="showWordProblems()">Задачи</button>
+          <button class="menu-btn" onclick="startLength()">Меры длины</button>
+          <button class="menu-btn" onclick="showClockRussian()">Часы (Русский)</button>
         </div>
       </div>
 
@@ -99,7 +100,7 @@
           </div>
           <div class="math-level-grid" id="mathLevelGrid"></div>
           <button class="math-start-btn" id="mathStartBtn">Начать</button>
-          <div><button class="math-back-btn" id="mathLevelsBackToTable">← Вся таблица</button></div>
+          <div><button class="math-back-btn" id="mathLevelsBackToTable">← Таблица умножения</button></div>
         </div>
 
         <div id="mathGameScreen" style="display:none">
@@ -136,17 +137,50 @@
         <div class="wp-text" id="wpText">Текст задачи...</div>
         <div class="math-options" id="wpOptions" style="margin-top:20px;"></div>
         <div class="msg" id="wpMsg"></div>
-        <button class="math-back-btn" onclick="showMath4()">← Назад</button>
+        <div id="wpControls">
+          <button class="math-start-btn" id="wpNextBtn" style="display:none">Дальше</button>
+          <button class="math-back-btn" onclick="showMath4()">← Назад</button>
+        </div>
       </div>
 
       <!-- ЭКРАН: МЕРЫ ДЛИНЫ -->
       <div id="lengthScreen" style="display:none;">
-        <div class="math-subtitle">Переведи единицы измерения</div>
-        <div class="math-task" id="lengthTask">1 м = ? см</div>
-        <div class="math-options" id="lengthOptions"></div>
-        <div class="msg" id="lengthMsg"></div>
+        <div id="lengthRefScreen">
+          <div class="math-subtitle">Справка: меры длины</div>
+          <div class="ref-table">
+            <div class="ref-row"><b>1 см</b> = 10 мм</div>
+            <div class="ref-row"><b>1 дм</b> = 10 см</div>
+            <div class="ref-row"><b>1 м</b> = 10 дм = 100 см</div>
+            <div class="ref-row"><b>1 км</b> = 1000 м</div>
+          </div>
+          <button class="math-start-btn" onclick="startLengthQuiz()">Начать задания</button>
+          <div><button class="math-back-btn" onclick="showMath4()">← Назад</button></div>
+        </div>
+        <div id="lengthQuizScreen" style="display:none;">
+          <div class="math-subtitle">Переведи единицы измерения</div>
+          <div class="math-task" id="lengthTask">1 м = ? см</div>
+          <div class="math-options" id="lengthOptions"></div>
+          <div class="msg" id="lengthMsg"></div>
+          <button class="math-back-btn" onclick="showMath4()">← Назад</button>
+        </div>
+      </div>
+
+      <!-- ЭКРАН: ЧАСЫ (РУССКИЙ) -->
+      <div id="clockRussianScreen" style="display:none;">
+        <div class="math-subtitle">Который час? Напиши словами</div>
+        <div class="clock-display">
+          <div class="clock-face">
+            <div class="clock-center"></div>
+            <div class="hand hour-hand" id="ruHourHand"></div>
+            <div class="hand minute-hand" id="ruMinuteHand"></div>
+          </div>
+        </div>
+        <div class="math-task" id="ruClockDigital" style="font-size:28px; margin:10px 0;">5:15</div>
+        <div class="math-options" id="ruClockOptions"></div>
+        <div class="msg" id="ruClockMsg"></div>
         <button class="math-back-btn" onclick="showMath4()">← Назад</button>
       </div>
+
     </div>
   </div>
 
@@ -154,14 +188,14 @@
   <div id="readingScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(1)">← Назад</button>
-      <h1>📖 Чтение</h1>
+      <h1>Чтение</h1>
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
       <div id="readingMenu">
         <div class="menu-grid">
-          <button class="menu-btn" onclick="startReadingGame()">🎧 Слушай и ищи</button>
-          <button class="menu-btn" onclick="startWritingGame()">✍️ Напиши слово</button>
+          <button class="menu-btn" onclick="startReadingGame()">Слушай и ищи</button>
+          <button class="menu-btn" onclick="startWritingGame()">Напиши слово</button>
         </div>
       </div>
       <div id="readingAudioScreen" style="display:none;">
@@ -186,7 +220,7 @@
   <div id="propisiScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(1)">← Назад</button>
-      <h1>✍️ Прописи</h1>
+      <h1>Прописи</h1>
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
@@ -199,7 +233,7 @@
   <div id="englishThemesScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(4)">← Назад</button>
-      <h1>🇬🇧 Выбери тему</h1>
+      <h1>Английский</h1>
       <span class="topbar-spacer"></span>
     </div>
     <div id="themesContainer" class="menu-grid"></div>
@@ -231,11 +265,11 @@
     </div>
   </div>
 
-  <!-- ЭКРАН: ВРЕМЯ (TIME) -->
+  <!-- ЭКРАН: ВРЕМЯ (АНГЛИЙСКИЙ) -->
   <div id="timeScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showThemes()">← Назад</button>
-      <h1>⏰ Время (Time)</h1>
+      <h1>Время (English)</h1>
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
@@ -254,6 +288,6 @@
   </div>
 
 </div>
-<script src="script.js?v=17"></script>
+<script src="script.js?v=18"></script>
 </body>
 </html>
