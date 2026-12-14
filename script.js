@@ -661,8 +661,10 @@ function showWordProblems() {
 function loadWordProblem() {
   const container = document.getElementById('wpOptions'); container.innerHTML = '';
   document.getElementById('wpMsg').textContent = '';
+  document.getElementById('wpNextBtn').style.display = 'none';
   const prob = WORD_PROBLEMS[currentWpIndex];
   document.getElementById('wpAnimation').innerHTML = ''; 
+  
   if (currentWpIndex < 3) {
     document.getElementById('wpLevelTitle').textContent = "Уровень 1 (с анимацией)";
     const animBox = document.getElementById('wpAnimation');
@@ -688,24 +690,26 @@ function loadWordProblem() {
     b.onclick = () => checkWpAns(o, prob.ans, b); container.appendChild(b);
   });
 }
+
 function checkWpAns(u, correct, btn) {
   if (btn.disabled) return;
   const msg = document.getElementById('wpMsg');
   if (u === correct) {
     btn.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Верно!'; ding(); confetti();
-    setTimeout(() => {
+    document.getElementById('wpNextBtn').style.display = 'block';
+    document.getElementById('wpNextBtn').onclick = () => {
       currentWpIndex++;
       if (currentWpIndex === 3) {
         document.getElementById('wordProblemsScreen').innerHTML = `
           <div class="big-emoji">🌟</div><div class="math-result-title">Уровень 1 пройден!</div>
-          <button class="math-start-btn" onclick="currentWpIndex=3; loadWordProblem()">Перейти к Уровню 2</button>
+          <button class="math-start-btn" onclick="currentWpIndex=3; document.getElementById('wordProblemsScreen').innerHTML = document.getElementById('wpTemplate').innerHTML; loadWordProblem()">Перейти к Уровню 2</button>
           <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
       } else if (currentWpIndex >= WORD_PROBLEMS.length) {
          document.getElementById('wordProblemsScreen').innerHTML = `
           <div class="big-emoji">🏆</div><div class="math-result-title">Все задачи решены!</div>
           <button class="math-start-btn" onclick="showMath4()">В меню</button>`;
       } else { loadWordProblem(); }
-    }, 1500);
+    };
   } else {
     btn.classList.add('wrong'); btn.disabled = true; msg.className = 'msg bad'; msg.textContent = 'Ой, не правильно. Попробуй ещё.';
   }
