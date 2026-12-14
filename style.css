@@ -8,7 +8,6 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .screen.active { display: block; }
 .start-title { font-size: 32px; color: #2e7d32; margin-bottom: 8px; text-align: center; }
 .start-sub { font-size: 16px; color: #5a7a4a; margin-bottom: 28px; text-align: center; }
-
 .subject-btn { display: block; width: 100%; max-width: 340px; margin: 14px auto; padding: 22px; font-size: 22px; font-family: inherit; font-weight: bold; border: none; border-radius: 20px; cursor: pointer; color: #2e5d8a; background: #fff; box-shadow: 0 6px 0 #c5e1a5, 0 8px 20px rgba(0,0,0,.1); transition: .15s; text-align: center; }
 .subject-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #c5e1a5; }
 .topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
@@ -33,8 +32,6 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .progress { text-align: center; font-size: 14px; color: #5a7a4a; margin-top: 14px; }
 .bar { height: 12px; background: #dbeecb; border-radius: 8px; overflow: hidden; max-width: 340px; margin: 6px auto; }
 .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff9800, #8bc34a); transition: width .4s; }
-
-/* Английский */
 .letters { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 14px 0; }
 .chip { min-width: 40px; height: 46px; padding: 0 8px; border-radius: 10px; border: 2px solid #8bc34a; background: #fff; font-size: 22px; font-weight: bold; cursor: pointer; font-family: inherit; }
 .chip.used { opacity: .25; pointer-events: none; }
@@ -65,21 +62,15 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .audio-card.wrong { background: #fed7d7 !important; border-color: #f56565 !important; }
 .audio-sound-btn { font-size: 32px; background: #ebf8ff; border: 2px solid #90cdf4; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .audio-card-text { font-weight: bold; color: #4a5568; font-size: 16px; }
-
-/* Чтение */
 .big-speaker-btn { font-size: 50px; background: #4299e1; color: white; border: none; border-radius: 50%; width: 110px; height: 110px; cursor: pointer; box-shadow: 0 6px 0 #2b6cb0; margin: 20px auto; display: flex; align-items: center; justify-content: center; }
 .reading-options { display: flex; flex-direction: column; gap: 15px; max-width: 340px; margin: 10px auto; }
 .reading-btn { font-size: 32px; font-weight: 900; padding: 15px; background: #fff; border: 3px solid #cbd5e0; border-radius: 15px; color: #2d3748; cursor: pointer; transition: .1s; font-family: inherit; }
 .reading-btn.correct { background: #c6f6d5 !important; border-color: #48bb78 !important; }
 .reading-btn.wrong { background: #fed7d7 !important; border-color: #f56565 !important; }
-
-/* Прописи */
 .propisi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; max-width: 700px; margin: 0 auto; }
 .propisi-item { font-size: 40px; font-weight: bold; color: #2b6cb0; background: #f7fafc; border-radius: 12px; padding: 10px 5px; border: 2px dashed #cbd5e0; text-align: center; font-family: 'Caveat', cursive; line-height: 1.1; display: flex; flex-direction: column; justify-content: center; min-height: 80px; }
 .propisi-caps { font-size: 45px; }
 .propisi-lower { font-size: 45px; }
-
-/* Математика */
 .math-subtitle { font-size: 18px; color: #4a5568; margin-bottom: 18px; font-weight: 700; }
 .math-start-btn { background: #48bb78; color: white; border: none; border-radius: 15px; width: 100%; max-width: 340px; padding: 16px; font-size: 20px; font-weight: 700; margin-top: 20px; cursor: pointer; font-family: inherit; }
 .math-back-btn { background: transparent; color: #4a5568; border: none; font-size: 18px; font-weight: 700; margin-top: 20px; cursor: pointer; text-decoration: underline; font-family: inherit; }
@@ -113,13 +104,40 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .math-praise.show { opacity: 1; }
 .math-result-emoji { font-size: 80px; }
 .math-result-title { font-size: 28px; font-weight: 900; color: #2f855a; margin: 10px 0; }
-
-/* Задачи */
 .wp-animation-box { min-height: 80px; display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; margin: 15px 0; }
 .anim-item { font-size: 30px; opacity: 0; transform: scale(0.5); animation: popIn 0.4s forwards; }
 @keyframes popIn { to { opacity: 1; transform: scale(1); } }
 .wp-text { font-size: 20px; font-weight: bold; color: #2d3748; line-height: 1.5; background: #edf2f7; padding: 15px; border-radius: 15px; margin-top: 10px; }
 
+/* ЦИФЕРБЛАТ */
+.clock-display { display: flex; justify-content: center; margin: 20px 0; }
+.clock-face {
+  width: 200px; height: 200px; border-radius: 50%; border: 6px solid #2b6cb0;
+  position: relative; background: #fff;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.clock-face::before {
+  content: ''; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 10px; background: #2d3748; border-radius: 2px; box-shadow: 0 170px 0 #2d3748;
+}
+.clock-face::after {
+  content: ''; position: absolute; top: 50%; left: 10px; transform: translateY(-50%);
+  width: 10px; height: 4px; background: #2d3748; border-radius: 2px; box-shadow: 170px 0 0 #2d3748;
+}
+.clock-center {
+  width: 12px; height: 12px; background: #e53e3e; border-radius: 50%;
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;
+}
+.hand {
+  position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center;
+  border-radius: 4px; z-index: 5;
+}
+.hour-hand {
+  width: 8px; height: 50px; background: #2d3748; margin-left: -4px;
+}
+.minute-hand {
+  width: 4px; height: 75px; background: #4a5568; margin-left: -2px;
+}
 @keyframes shake { 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
 .confetti { position: fixed; font-size: 26px; pointer-events: none; animation: fall 1.6s ease-in forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: 0; } }
