@@ -182,14 +182,14 @@ function showSubjectScreen(grade) {
   const container = document.getElementById('subjectsContainer'); container.innerHTML = '';
   if (grade === 1) {
     container.innerHTML = `
-      <button class="menu-btn" onclick="showMath1()">🔢 Математика</button>
-      <button class="menu-btn" onclick="showRussianReading()">📖 Чтение</button>
-      <button class="menu-btn" onclick="showPropisiScreen()" style="grid-column: span 2;">✍️ Прописи</button>
+      <button class="menu-btn" onclick="showMath1()">Математика</button>
+      <button class="menu-btn" onclick="showRussianReading()">Чтение</button>
+      <button class="menu-btn" onclick="showPropisiScreen()" style="grid-column: span 2;">Прописи</button>
     `;
   } else {
     container.innerHTML = `
-      <button class="menu-btn" onclick="showThemes()">🇬🇧 Английский</button>
-      <button class="menu-btn" onclick="showMath4()">🔢 Математика</button>
+      <button class="menu-btn" onclick="showThemes()">Английский</button>
+      <button class="menu-btn" onclick="showMath4()">Математика</button>
     `;
   }
 }
