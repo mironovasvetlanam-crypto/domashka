@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Моя Домашка</title>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -147,7 +147,6 @@
         <div class="msg" id="lengthMsg"></div>
         <button class="math-back-btn" onclick="showMath4()">← Назад</button>
       </div>
-
     </div>
   </div>
 
@@ -159,15 +158,12 @@
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
-      <!-- Меню чтения -->
       <div id="readingMenu">
         <div class="menu-grid">
           <button class="menu-btn" onclick="startReadingGame()">🎧 Слушай и ищи</button>
           <button class="menu-btn" onclick="startWritingGame()">✍️ Напиши слово</button>
         </div>
       </div>
-
-      <!-- Экран: Слушай и ищи -->
       <div id="readingAudioScreen" style="display:none;">
         <div class="hint-line">Послушай слово и найди его!</div>
         <button class="big-speaker-btn" id="playRussianWord">🔊</button>
@@ -175,8 +171,6 @@
         <div class="msg" id="readingMsg" style="font-size: 24px; margin-top: 20px;"></div>
         <button class="math-back-btn" onclick="showReadingMenu()">← Назад</button>
       </div>
-
-      <!-- Экран: Напиши слово -->
       <div id="readingWriteScreen" style="display:none;">
         <div class="hint-line">Послушай слово и напиши его:</div>
         <button class="big-speaker-btn" id="playRussianWriteWord">🔊</button>
@@ -237,7 +231,29 @@
     </div>
   </div>
 
+  <!-- ЭКРАН: ВРЕМЯ (TIME) -->
+  <div id="timeScreen" class="screen" style="display:none;">
+    <div class="topbar">
+      <button class="btn-home" onclick="showThemes()">← Назад</button>
+      <h1>⏰ Время (Time)</h1>
+      <span class="topbar-spacer"></span>
+    </div>
+    <div class="panel">
+      <div class="clock-display">
+        <div class="clock-face">
+          <div class="clock-center"></div>
+          <div class="hand hour-hand" id="hourHand"></div>
+          <div class="hand minute-hand" id="minuteHand"></div>
+        </div>
+      </div>
+      <div class="math-subtitle" id="timeText">5:15</div>
+      <div class="math-options" id="timeOptions" style="margin-top:20px;"></div>
+      <div class="msg" id="timeMsg"></div>
+      <button class="math-back-btn" onclick="showThemes()">← Назад</button>
+    </div>
+  </div>
+
 </div>
-<script src="script.js?v=16"></script>
+<script src="script.js?v=17"></script>
 </body>
 </html>
