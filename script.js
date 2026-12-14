@@ -723,7 +723,15 @@ let lenIdx = 0;
 function startLength() {
   document.getElementById('math4Menu').style.display = 'none';
   document.getElementById('lengthScreen').style.display = 'block';
-  lenIdx = 0; loadLengthQ();
+  document.getElementById('lengthRefScreen').style.display = 'block';
+  document.getElementById('lengthQuizScreen').style.display = 'none';
+}
+
+function startLengthQuiz() {
+  document.getElementById('lengthRefScreen').style.display = 'none';
+  document.getElementById('lengthQuizScreen').style.display = 'block';
+  lenIdx = 0;
+  loadLengthQ();
 }
 function loadLengthQ() {
   if (lenIdx >= LENGTH_QS.length) {
