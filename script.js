@@ -261,13 +261,12 @@ function showThemes() {
   showScreen('englishThemesScreen');
   const container = document.getElementById('themesContainer'); container.innerHTML = '';
   Object.entries(THEMES).forEach(([key, t]) => {
-    const btn = document.createElement('button'); btn.className = 'menu-btn'; btn.textContent = t.title;
+    const btn = document.createElement('button'); btn.className = 'menu-btn'; btn.textContent = t.title.replace(/^[^\wа-яА-Я]+/, '').trim();
     btn.onclick = () => { currentTheme = key; showModes(); };
     container.appendChild(btn);
   });
-  // Добавляем тему Время
   const timeBtn = document.createElement('button'); 
-  timeBtn.className = 'menu-btn'; timeBtn.textContent = '⏰ Время';
+  timeBtn.className = 'menu-btn'; timeBtn.textContent = 'Время';
   timeBtn.onclick = () => { showScreen('timeScreen'); loadTimeQuestion(); };
   container.appendChild(timeBtn);
 }
@@ -764,3 +763,52 @@ document.getElementById('mathMatchBackBtn').onclick = () => showMathScreen('leve
 
 initVoices();
 showScreen('gradeScreen');
+// ===================== ЧАСЫ (РУССКИЙ) =====================
+const RU_CLOCK_QUESTIONS = [
+  { time: "5:15", correct: "пятнадцать минут шестого / четверть шестого", options: ["пятнадцать минут шестого / четверть шестого", "пятнадцать минут пятого", "без пятнадцати пять"] },
+  { time: "6:50", correct: "без десяти семь", options: ["без десяти семь", "десять минут седьмого", "без десяти шесть"] },
+  { time: "3:30", correct: "половина четвёртого", options: ["половина третьего", "половина четвёртого", "три тридцать"] },
+  { time: "8:00", correct: "восемь часов", options: ["восемь часов", "ровно восемь", "половина восьмого"] },
+  { time: "9:45", correct: "без пятнадцати десять", options: ["без пятнадцати десять", "четверть десятого", "без пятнадцати девять"] }
+];
+let ruClockIdx = 0;
+
+function showClockRussian() {
+  document.getElementById('math4Menu').style.display = 'none';
+  document.getElementById('clockRussianScreen').style.display = 'block';
+  ruClockIdx = 0;
+  loadRuClockQ();
+}
+
+function loadRuClockQ() {
+  if (ruClockIdx >= RU_CLOCK_QUESTIONS.length) {
+    document.getElementById('clockRussianScreen').innerHTML = `<div class="big-emoji">🏆</div><div class="math-result-title">Отлично! Ты знаешь часы!</div><button class="math-start-btn" onclick="ruClockIdx=0; loadRuClockQ()">Ещё раз</button><button class="math-back-btn" onclick="showMath4()">В меню</button>`;
+    return;
+  }
+  const q = RU_CLOCK_QUESTIONS[ruClockIdx];
+  document.getElementById('ruClockDigital').textContent = q.time;
+  document.getElementById('ruClockMsg').textContent = '';
+  
+  const [h, m] = q.time.split(':').map(Number);
+  const hourAngle = (h % 12) * 30 + (m / 60) * 30;
+  const minuteAngle = m * 6;
+  document.getElementById('ruHourHand').style.transform = `rotate(${hourAngle}deg)`;
+  document.getElementById('ruMinuteHand').style.transform = `rotate(${minuteAngle}deg)`;
+
+  const container = document.getElementById('ruClockOptions'); container.innerHTML = '';
+  const opts = [...q.options].sort(() => Math.random() - 0.5);
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o;
+    b.style.fontSize = '16px';
+    b.onclick = () => {
+      if (o === q.correct) {
+        b.classList.add('correct'); ding(); confetti();
+        document.getElementById('ruClockMsg').className = 'msg good'; document.getElementById('ruClockMsg').textContent = '🎉 Верно!';
+        setTimeout(() => { ruClockIdx++; loadRuClockQ(); }, 1500);
+      } else {
+        b.classList.add('wrong'); document.getElementById('ruClockMsg').className = 'msg bad'; document.getElementById('ruClockMsg').textContent = 'Попробуй ещё.';
+      }
+    };
+    container.appendChild(b);
+  });
+}
