@@ -795,7 +795,90 @@ document.getElementById('mathGameAbort').onclick = () => showMathScreen('levels'
 document.getElementById('mathRestartBtn').onclick = startMathGame;
 document.getElementById('mathResultBackBtn').onclick = () => showMathScreen('levels');
 document.getElementById('mathMatchBackBtn').onclick = () => showMathScreen('levels');
+// ===================== ТРЕНИРОВКА НА 3 (1 КЛАСС) =====================
+const DRILL3 = [
+  { a: 1, op: '+', b: 3, ans: 4 },
+  { a: 10, op: '-', b: 3, ans: 7 },
+  { a: 2, op: '+', b: 3, ans: 5 },
+  { a: 9, op: '-', b: 3, ans: 6 },
+  { a: 3, op: '+', b: 3, ans: 6 },
+  { a: 8, op: '-', b: 3, ans: 5 },
+  { a: 4, op: '+', b: 3, ans: 7 },
+  { a: 7, op: '-', b: 3, ans: 4 },
+  { a: 5, op: '+', b: 3, ans: 8 },
+  { a: 6, op: '-', b: 3, ans: 3 },
+  { a: 7, op: '+', b: 3, ans: 10 },
+  { a: 6, op: '+', b: 3, ans: 9 },
+  { a: 5, op: '-', b: 3, ans: 2 },
+  { a: 8, op: '+', b: 3, ans: 11 },
+  { a: 4, op: '-', b: 3, ans: 1 },
+  { a: 3, op: '-', b: 3, ans: 0 },
+  { a: 7, op: '-', b: 3, ans: 4 }
+];
+let d3Idx = 0, d3Score = 0, d3Locked = false;
 
+function startDrill3() {
+  document.getElementById('math1Menu').style.display = 'none';
+  document.getElementById('drill3Screen').style.display = 'block';
+  d3Idx = 0; d3Score = 0;
+  document.getElementById('d3Total').textContent = DRILL3.length;
+  document.getElementById('d3Score').textContent = '0';
+  loadDrill3();
+}
+
+function loadDrill3() {
+  if (d3Idx >= DRILL3.length) {
+    document.getElementById('drill3Screen').innerHTML = `
+      <div class="big-emoji">🏆</div>
+      <div class="math-result-title">Отлично! Тренировка на 3 пройдена!</div>
+      <div class="math-result-score">Правильно: ${d3Score} из ${DRILL3.length}</div>
+      <button class="math-start-btn" onclick="startDrill3()">Ещё раз</button>
+      <button class="math-back-btn" onclick="backToMath1Menu()">← В меню</button>`;
+    return;
+  }
+  d3Locked = false;
+  document.getElementById('d3Praise').classList.remove('show');
+  document.getElementById('d3Progress').textContent = d3Idx + 1;
+  const q = DRILL3[d3Idx];
+  document.getElementById('d3Task').textContent = `${q.a} ${q.op} ${q.b} = ?`;
+
+  const opts = [q.ans];
+  while (opts.length < 4) {
+    let f = Math.max(0, q.ans + Math.floor(Math.random() * 7) - 3);
+    if (!opts.includes(f)) opts.push(f);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  const box = document.getElementById('d3Options'); box.innerHTML = '';
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o;
+    b.onclick = () => checkDrill3(o, q.ans, b);
+    box.appendChild(b);
+  });
+}
+
+function checkDrill3(u, correct, btn) {
+  if (d3Locked) return;
+  d3Locked = true;
+  if (u === correct) {
+    btn.classList.add('correct');
+    d3Score++;
+    document.getElementById('d3Score').textContent = d3Score;
+    ding();
+    if ([5, 7, 10].includes(d3Score)) {
+      const el = document.getElementById('d3Praise');
+      el.textContent = d3Score === 10 ? '🏆 Просто молодчина!' : (d3Score === 7 ? '🌟 Умница!' : '👍 Молодец!');
+      el.classList.add('show');
+      if (d3Score === 10) confetti();
+    }
+    setTimeout(() => { d3Idx++; loadDrill3(); }, 1000);
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('#d3Options .math-option-btn').forEach(x => {
+      if (parseInt(x.textContent) === correct) x.classList.add('correct');
+    });
+    setTimeout(() => { d3Idx++; loadDrill3(); }, 1500);
+  }
+}
 initVoices();
 showScreen('gradeScreen');
 // ===================== ЧАСЫ (РУССКИЙ) =====================
