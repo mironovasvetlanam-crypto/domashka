@@ -542,7 +542,6 @@ function nextSostavTask() {
     } else { msg.className = 'msg bad'; msg.textContent = 'Есть ошибки! Проверь ещё раз.'; }
   };
 }
-let sravniAnswer = '';
 let sravniAnswer = '', sravniIdx = 0, sravniScore = 0;
 
 function startSravni() {
