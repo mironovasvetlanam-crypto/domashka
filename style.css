@@ -70,14 +70,36 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .reading-btn.correct { background: #c6f6d5 !important; border-color: #48bb78 !important; }
 .reading-btn.wrong { background: #fed7d7 !important; border-color: #f56565 !important; }
 
-/* ПРОПИСИ */
-.propisi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 12px; max-width: 700px; margin: 0 auto; }
-.propisi-item { font-size: 45px; font-weight: bold; color: #2b6cb0; background: #fff; border-radius: 16px; padding: 15px 5px; text-align: center; line-height: 1.1; display: flex; flex-direction: column; justify-content: center; min-height: 90px; font-family: 'Caveat', cursive; }
-.propisi-caps { font-size: 50px; }
-.propisi-lower { font-size: 50px; }
-
-/* Для прописи рукописным шрифтом */
-.propisi-cursive { font-family: 'Caveat', cursive; font-size: 45px; color: #2b6cb0; }
+/* ПРОПИСИ (как в школьной тетради) */
+.propisi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.propisi-item {
+  height: 85px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Propis', 'Marck Script', 'Caveat', cursive;
+  font-size: 46px;
+  line-height: 1;
+  position: relative;
+  /* Тетрадная разлиновка: верхняя, нижняя, средняя пунктирная и косая */
+  background-color: #fcfdff;
+  background-image:
+    linear-gradient(to bottom, transparent 18%, #c8d6e5 19%, transparent 20%, transparent 49%, #90a4ae 50%, transparent 51%, transparent 80%, #c8d6e5 81%, transparent 82%),
+    repeating-linear-gradient(-65deg, rgba(144,164,174,0.22) 0px, rgba(144,164,174,0.22) 1px, transparent 1px, transparent 22px);
+  border: 1px solid #dce4ec;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.03);
+}
+.propisi-vowel { color: #d32f2f; }     /* гласные — красные */
+.propisi-consonant { color: #1565c0; } /* согласные — синие */
+.propisi-digits { font-size: 42px; color: #1565c0; }
 
 /* Математика */
 .math-subtitle { font-size: 18px; color: #4a5568; margin-bottom: 18px; font-weight: 700; }
