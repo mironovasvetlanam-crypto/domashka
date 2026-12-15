@@ -5,7 +5,7 @@ const THEMES = {
     { en: 'dog', ru: 'собака', emoji: '🐶', phrase: 'The dog is running.', tr: 'Собака бежит.' },
     { en: 'bird', ru: 'птица', emoji: '🐦', phrase: 'The bird is singing.', tr: 'Птица поёт.' },
     { en: 'fish', ru: 'рыба', emoji: '🐟', phrase: 'The fish is swimming.', tr: 'Рыба плывёт.' },
-    { en: 'rabbit', ru: 'const WORD_PROBLEMSкролик', emoji: '🐰', phrase: 'The rabbit is jumping.', tr: 'Кролик прыгает.' },
+    { en: 'rabbit', ru: 'кролик', emoji: '🐰', phrase: 'The rabbit is jumping.', tr: 'Кролик прыгает.' },
     { en: 'horse', ru: 'лошадь', emoji: '🐴', phrase: 'The horse is fast.', tr: 'Лошадь быстрая.' },
     { en: 'cow', ru: 'корова', emoji: '🐮', phrase: 'The cow gives milk.', tr: 'Корова даёт молоко.' },
     { en: 'fox', ru: 'лиса', emoji: '🦊', phrase: 'The fox is red.', tr: 'Лиса рыжая.' },
