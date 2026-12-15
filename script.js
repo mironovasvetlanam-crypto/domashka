@@ -808,14 +808,6 @@ function startLength() {
   document.getElementById('lengthQuizScreen').style.display = 'none';
 }
 
-function startLengthQuiz() {
-  document.getElementById('lengthRefScreen').style.display = 'none';
-  document.getElementById('lengthQuizScreen').style.display = 'block';
-  lenIdx = 0;
-  renderLengthQuizUI();
-  loadLengthQ();
-}
-
 let lenScore = 0;
 
 function startLengthQuiz() {
