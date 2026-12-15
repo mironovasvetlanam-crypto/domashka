@@ -288,17 +288,16 @@ function loadTimeQuestion() {
   const numContainer = document.createElement('div'); numContainer.className = 'clock-numbers';
   const minContainer = document.createElement('div'); minContainer.className = 'clock-minutes';
   
-  for (let i = 1; i <= 12; i++) {
+ for (let i = 1; i <= 12; i++) {
     const n = document.createElement('div'); n.className = 'clock-number'; n.textContent = i;
-    // Угол: 12 часов = 0 град, 3 = 90 град и т.д.
-    const angle = i * 30 - 90; 
-    n.style.transform = `rotate(${angle}deg) translate(90px) rotate(-${angle}deg)`;
+    const angle = i * 30;
+    n.style.transform = `rotate(${angle}deg) translate(84px) rotate(-${angle}deg)`;
     numContainer.appendChild(n);
   }
   for (let i = 0; i < 12; i++) {
     const m = document.createElement('div'); m.className = 'clock-minute'; m.textContent = i * 5;
-    const angle = i * 30 - 90;
-    m.style.transform = `rotate(${angle}deg) translate(115px) rotate(-${angle}deg)`;
+    const angle = i * 30;
+    m.style.transform = `rotate(${angle}deg) translate(112px) rotate(-${angle}deg)`;
     minContainer.appendChild(m);
   }
   clockFace.appendChild(numContainer);
