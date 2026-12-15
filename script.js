@@ -301,8 +301,7 @@ function loadTimeQuestion() {
     const angle = i * 30;
     m.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-110px) rotate(-${angle}deg)`;
     minContainer.appendChild(m);
-  }
-  }
+   }
   clockFace.appendChild(numContainer);
   clockFace.appendChild(minContainer);
 
