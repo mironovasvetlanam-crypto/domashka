@@ -60,7 +60,11 @@
       </div>
 
       <!-- Экран: СРАВНИ -->
-      <div id="sravniScreen" style="display:none;">
+            <div id="sravniScreen" style="display:none;">
+        <div class="math-header-info">
+          <span>Задание <span id="sravniProgress">1</span></span>
+          <span class="math-score-badge">Правильно: <span id="sravniScore">0</span></span>
+        </div>
         <div class="math-subtitle">Поставь правильный знак</div>
         <div class="sravni-task" id="sravniTask">5 ? 3 + 4</div>
         <div class="sravni-buttons">
@@ -68,6 +72,7 @@
           <button class="sravni-btn" onclick="checkSravni('>')">&gt;</button>
           <button class="sravni-btn" onclick="checkSravni('=')">=</button>
         </div>
+        <div class="math-praise" id="sravniPraise"></div>
         <div class="msg" id="sravniMsg"></div>
         <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
       </div>
