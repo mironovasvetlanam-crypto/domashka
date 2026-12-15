@@ -824,6 +824,26 @@ function loadRuClockQ() {
   document.getElementById('ruClockDigital').textContent = q.time;
   document.getElementById('ruClockMsg').textContent = '';
   
+  const clockFace = document.querySelector('#clockRussianScreen .clock-face');
+  clockFace.querySelectorAll('.clock-numbers, .clock-minutes').forEach(el => el.remove());
+  const numContainer = document.createElement('div'); numContainer.className = 'clock-numbers';
+  const minContainer = document.createElement('div'); minContainer.className = 'clock-minutes';
+  
+  for (let i = 1; i <= 12; i++) {
+    const n = document.createElement('div'); n.className = 'clock-number'; n.textContent = i;
+    const angle = i * 30 - 90;
+    n.style.transform = `rotate(${angle}deg) translate(90px) rotate(-${angle}deg)`;
+    numContainer.appendChild(n);
+  }
+  for (let i = 0; i < 12; i++) {
+    const m = document.createElement('div'); m.className = 'clock-minute'; m.textContent = i * 5;
+    const angle = i * 30 - 90;
+    m.style.transform = `rotate(${angle}deg) translate(115px) rotate(-${angle}deg)`;
+    minContainer.appendChild(m);
+  }
+  clockFace.appendChild(numContainer);
+  clockFace.appendChild(minContainer);
+
   const [h, m] = q.time.split(':').map(Number);
   const hourAngle = (h % 12) * 30 + (m / 60) * 30;
   const minuteAngle = m * 6;
