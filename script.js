@@ -203,6 +203,7 @@ function showMath1() {
   document.getElementById('sravniScreen').style.display = 'none';
   document.getElementById('wordProblemsScreen').style.display = 'none';
   document.getElementById('lengthScreen').style.display = 'none';
+  document.getElementById('drill3Screen').style.display = 'none';
 }
 function backToMath1Menu() { showMath1(); }
 
