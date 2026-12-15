@@ -5,7 +5,7 @@ const THEMES = {
     { en: 'dog', ru: 'собака', emoji: '🐶', phrase: 'The dog is running.', tr: 'Собака бежит.' },
     { en: 'bird', ru: 'птица', emoji: '🐦', phrase: 'The bird is singing.', tr: 'Птица поёт.' },
     { en: 'fish', ru: 'рыба', emoji: '🐟', phrase: 'The fish is swimming.', tr: 'Рыба плывёт.' },
-    { en: 'rabbit', ru: 'кролик', emoji: '🐰', phrase: 'The rabbit is jumping.', tr: 'Кролик прыгает.' },
+    { en: 'rabbit', ru: 'const WORD_PROBLEMSкролик', emoji: '🐰', phrase: 'The rabbit is jumping.', tr: 'Кролик прыгает.' },
     { en: 'horse', ru: 'лошадь', emoji: '🐴', phrase: 'The horse is fast.', tr: 'Лошадь быстрая.' },
     { en: 'cow', ru: 'корова', emoji: '🐮', phrase: 'The cow gives milk.', tr: 'Корова даёт молоко.' },
     { en: 'fox', ru: 'лиса', emoji: '🦊', phrase: 'The fox is red.', tr: 'Лиса рыжая.' },
@@ -691,28 +691,38 @@ function startMathMatch() {
 
 // ЗАДАЧИ
 const WORD_PROBLEMS = [
+  // Уровень 1
   { text: "В одной коробке 6 карандашей. Сколько карандашей в 4 таких коробках?", a: 6, b: 4, ans: 24, anim: '✏️', animCount: 4 },
   { text: "За один день мама печёт 5 пирожков. Сколько пирожков она испечёт за 3 дня?", a: 5, b: 3, ans: 15, anim: '🥧', animCount: 3 },
-  { text: "В классе 4 ряда парт, по 6 парт в каждом ряду. Сколько всего парт в классе?", a: 4, b: 6, ans: 24, anim: '🪑', animCount: 4 },
+  { text: "В классе 4 ряда парт, по 6 парт в каждом ряду. Сколько всего парт в классе?", a: 6, b: 4, ans: 24, anim: '📚', animCount: 4 },
+  // Уровень 2
   { text: "Купили 3 ручки по 5 рублей и 2 тетради по 10 рублей. Сколько всего денег потратили?", ans: 35, options: [35, 25, 40, 30] },
-  { text: "В саду росло 4 яблони. С каждой собрали по 8 кг яблок. Из 10 кг сварили варенье. Сколько кг яблок осталось?", ans: 22, options: [22, 32, 18, 12] }
+  { text: "В саду росло 4 яблони. С каждой собрали по 8 кг яблок. Из 10 кг сварили варенье. Сколько кг яблок осталось?", ans: 22, options: [22, 32, 18, 12] },
+  { text: "На 3 полках по 8 книг. 5 книг взяли почитать. Сколько книг осталось?", ans: 19, options: [19, 24, 29, 14] },
+  { text: "В магазине купили 4 альбома по 7 рублей и 1 ручку за 15 рублей. Сколько всего денег заплатили?", ans: 43, options: [43, 28, 38, 48] }
 ];
-let currentWpIndex = 0;
+const WP_LEVEL1_COUNT = 3;
+let currentWpIndex = 0, WP_TEMPLATE = '';
+
 function showWordProblems() {
+  const scr = document.getElementById('wordProblemsScreen');
+  if (!WP_TEMPLATE) WP_TEMPLATE = scr.innerHTML;
+  scr.innerHTML = WP_TEMPLATE;
+  scr.style.display = 'block';
   document.getElementById('math4Menu').style.display = 'none';
-  document.getElementById('wordProblemsScreen').style.display = 'block';
-  currentWpIndex = 0; loadWordProblem();
+  currentWpIndex = 0;
+  loadWordProblem();
 }
+
 function loadWordProblem() {
   const container = document.getElementById('wpOptions'); container.innerHTML = '';
   document.getElementById('wpMsg').textContent = '';
-  document.getElementById('wpNextBtn').style.display = 'none';
+  const nextBtn = document.getElementById('wpNextBtn'); if (nextBtn) nextBtn.style.display = 'none';
   const prob = WORD_PROBLEMS[currentWpIndex];
-  document.getElementById('wpAnimation').innerHTML = ''; 
-  
-  if (currentWpIndex < 3) {
-    document.getElementById('wpLevelTitle').textContent = "Уровень 1 (с анимацией)";
-    const animBox = document.getElementById('wpAnimation');
+  const animBox = document.getElementById('wpAnimation'); animBox.innerHTML = '';
+
+  if (currentWpIndex < WP_LEVEL1_COUNT) {
+    document.getElementById('wpLevelTitle').textContent = `Уровень 1 · Задача ${currentWpIndex + 1} из ${WP_LEVEL1_COUNT}`;
     for (let i = 0; i < prob.animCount; i++) {
       const row = document.createElement('div');
       row.style.display = 'flex'; row.style.gap = '2px'; row.style.marginRight = '10px'; row.style.marginBottom = '10px';
@@ -723,12 +733,16 @@ function loadWordProblem() {
       animBox.appendChild(row);
     }
   } else {
-    document.getElementById('wpLevelTitle').textContent = "Уровень 2";
+    const lvl2Total = WORD_PROBLEMS.length - WP_LEVEL1_COUNT;
+    document.getElementById('wpLevelTitle').textContent = `Уровень 2 · Задача ${currentWpIndex - WP_LEVEL1_COUNT + 1} из ${lvl2Total}`;
   }
+
   document.getElementById('wpText').textContent = prob.text;
-  
-  let opts = currentWpIndex < 3 ? [prob.ans] : [...prob.options];
-  if (currentWpIndex < 3) while (opts.length < 4) { let f = Math.floor(Math.random() * 20) + 10; if (!opts.includes(f)) opts.push(f); }
+
+  let opts = currentWpIndex < WP_LEVEL1_COUNT ? [prob.ans] : [...prob.options];
+  if (currentWpIndex < WP_LEVEL1_COUNT) {
+    while (opts.length < 4) { let f = Math.floor(Math.random() * 20) + 10; if (!opts.includes(f)) opts.push(f); }
+  }
   opts.sort(() => Math.random() - 0.5);
   opts.forEach(o => {
     const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o;
@@ -741,19 +755,24 @@ function checkWpAns(u, correct, btn) {
   const msg = document.getElementById('wpMsg');
   if (u === correct) {
     btn.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Верно!'; ding(); confetti();
-    document.getElementById('wpNextBtn').style.display = 'block';
-    document.getElementById('wpNextBtn').onclick = () => {
+    const nextBtn = document.getElementById('wpNextBtn');
+    nextBtn.style.display = 'block';
+    nextBtn.onclick = () => {
       currentWpIndex++;
-      if (currentWpIndex === 3) {
+      if (currentWpIndex === WP_LEVEL1_COUNT) {
         document.getElementById('wordProblemsScreen').innerHTML = `
-          <div class="big-emoji">🌟</div><div class="math-result-title">Уровень 1 пройден!</div>
-          <button class="math-start-btn" onclick="currentWpIndex=3; document.getElementById('wordProblemsScreen').innerHTML = document.getElementById('wpTemplate').innerHTML; loadWordProblem()">Перейти к Уровню 2</button>
+          <div class="big-emoji">🌟</div>
+          <div class="math-result-title">Уровень 1 пройден!</div>
+          <button class="math-start-btn" onclick="document.getElementById('wordProblemsScreen').innerHTML = WP_TEMPLATE; currentWpIndex = ${WP_LEVEL1_COUNT}; loadWordProblem()">Перейти к Уровню 2</button>
           <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
       } else if (currentWpIndex >= WORD_PROBLEMS.length) {
-         document.getElementById('wordProblemsScreen').innerHTML = `
+        document.getElementById('wordProblemsScreen').innerHTML = `
           <div class="big-emoji">🏆</div><div class="math-result-title">Все задачи решены!</div>
-          <button class="math-start-btn" onclick="showMath4()">В меню</button>`;
-      } else { loadWordProblem(); }
+          <button class="math-start-btn" onclick="showWordProblems()">Ещё раз</button>
+          <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
+      } else {
+        loadWordProblem();
+      }
     };
   } else {
     btn.classList.add('wrong'); btn.disabled = true; msg.className = 'msg bad'; msg.textContent = 'Ой, не правильно. Попробуй ещё.';
