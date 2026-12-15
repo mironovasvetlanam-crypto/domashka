@@ -196,25 +196,17 @@ function showSubjectScreen(grade) {
 
 function showMath1() {
   showScreen('mathScreen');
+  ['math1Menu','math4Menu','math4Block','sostavScreen','sravniScreen','drill3Screen','wordProblemsScreen','lengthScreen','clockRussianScreen'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
+  });
   document.getElementById('math1Menu').style.display = 'block';
-  document.getElementById('math4Block').style.display = 'none';
-  document.getElementById('math4Menu').style.display = 'none';
-  document.getElementById('sostavScreen').style.display = 'none';
-  document.getElementById('sravniScreen').style.display = 'none';
-  document.getElementById('wordProblemsScreen').style.display = 'none';
-  document.getElementById('lengthScreen').style.display = 'none';
-  document.getElementById('drill3Screen').style.display = 'none';
 }
-function backToMath1Menu() { showMath1(); }
 
 function showMath4() {
   showScreen('mathScreen');
-  document.getElementById('math1Menu').style.display = 'none';
-  document.getElementById('math4Block').style.display = 'none';
-  document.getElementById('wordProblemsScreen').style.display = 'none';
-  document.getElementById('lengthScreen').style.display = 'none';
-  document.getElementById('sostavScreen').style.display = 'none';
-  document.getElementById('sravniScreen').style.display = 'none';
+  ['math1Menu','math4Menu','math4Block','sostavScreen','sravniScreen','drill3Screen','wordProblemsScreen','lengthScreen','clockRussianScreen'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
+  });
   document.getElementById('math4Menu').style.display = 'block';
 }
 
