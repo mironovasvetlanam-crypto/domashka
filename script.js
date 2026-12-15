@@ -798,16 +798,30 @@ function startLengthQuiz() {
   loadLengthQ();
 }
 
+let lenScore = 0;
+
+function startLengthQuiz() {
+  document.getElementById('lengthRefScreen').style.display = 'none';
+  document.getElementById('lengthQuizScreen').style.display = 'block';
+  lenIdx = 0; lenScore = 0;
+  renderLengthQuizUI();
+  loadLengthQ();
+}
+
 function renderLengthQuizUI() {
   document.getElementById('lengthQuizScreen').innerHTML = `
-    <div class="math-subtitle" id="lenLvlTitle">Уровень 1</div>
+    <div class="math-header-info">
+      <span>Уровень <span id="lenLvlTitle">1</span> · Задание <span id="lenProgress">1</span> из <span id="lenTotal">${LENGTH_QS.length}</span></span>
+      <span class="math-score-badge">Правильно: <span id="lenScore">0</span></span>
+    </div>
     <div class="math-task" id="lengthTask">1 м = ? см</div>
     <div class="math-options" id="lengthOptions"></div>
+    <div class="math-praise" id="lenPraise"></div>
     <div class="msg" id="lengthMsg"></div>
     <div id="lengthControls">
       <button class="math-back-btn" onclick="showMath4()">← Назад</button>
-    </div>
-  `;
+    </div>`;
+  document.getElementById('lenScore').textContent = lenScore;
 }
 
 function loadLengthQ() {
@@ -815,14 +829,19 @@ function loadLengthQ() {
     document.getElementById('lengthQuizScreen').innerHTML = `
       <div class="big-emoji">🏆</div>
       <div class="math-result-title">Отлично! Все меры длины и площади пройдены!</div>
+      <div class="math-result-score">Правильно: ${lenScore} из ${LENGTH_QS.length}</div>
       <button class="math-start-btn" onclick="startLengthQuiz()">Ещё раз</button>
       <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
     return;
   }
   const q = LENGTH_QS[lenIdx];
-  document.getElementById('lenLvlTitle').textContent = 'Уровень ' + q.lvl;
+  document.getElementById('lenLvlTitle').textContent = q.lvl;
+  document.getElementById('lenProgress').textContent = lenIdx + 1;
+  document.getElementById('lenTotal').textContent = LENGTH_QS.length;
+  document.getElementById('lenScore').textContent = lenScore;
   document.getElementById('lengthTask').textContent = q.q;
   document.getElementById('lengthMsg').textContent = '';
+  document.getElementById('lenPraise').classList.remove('show');
   const container = document.getElementById('lengthOptions'); container.innerHTML = '';
   const opts = [...q.opts].sort(() => Math.random() - 0.5);
   opts.forEach(o => {
@@ -830,7 +849,14 @@ function loadLengthQ() {
     b.onclick = () => {
       if (o === q.ans) {
         b.classList.add('correct'); ding(); confetti();
+        lenScore++;
+        document.getElementById('lenScore').textContent = lenScore;
         document.getElementById('lengthMsg').className = 'msg good'; document.getElementById('lengthMsg').textContent = '🎉 Верно!';
+        if ([5, 7, 10].includes(lenScore)) {
+          const p = document.getElementById('lenPraise');
+          p.textContent = lenScore === 10 ? '🏆 Просто молодчина!' : (lenScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
+          p.classList.add('show'); if (lenScore === 10) confetti();
+        }
         setTimeout(() => {
           const nextQ = LENGTH_QS[lenIdx + 1];
           if (nextQ && nextQ.lvl !== q.lvl) {
