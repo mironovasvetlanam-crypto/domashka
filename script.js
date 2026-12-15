@@ -228,24 +228,25 @@ function showRussianReading() { showScreen('readingScreen'); showReadingMenu(); 
 function showPropisiScreen() {
   showScreen('propisiScreen');
   const grid = document.getElementById('propisiGrid'); grid.innerHTML = '';
+  const vowels = 'АЕЁИОУЫЭЮЯаеёиоуыэюя';
   const caps = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'.split('');
   const lower = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'.split('');
   const digits = ['0','1','2','3','4','5','6','7','8','9'];
-  
+
   for (let i = 0; i < caps.length; i++) {
-    const el = document.createElement('div'); 
-    el.className = 'propisi-item';
-    el.innerHTML = `<span class="propisi-caps">${caps[i]}</span><span class="propisi-lower">${lower[i]}</span>`;
+    const el = document.createElement('div');
+    const cls = vowels.includes(caps[i]) ? 'propisi-vowel' : 'propisi-consonant';
+    el.className = 'propisi-item ' + cls;
+    el.textContent = caps[i] + lower[i];
     grid.appendChild(el);
   }
   digits.forEach(d => {
-    const el = document.createElement('div'); 
-    el.className = 'propisi-item propisi-caps'; 
-    el.textContent = d; 
-    grid.appendChild(el); 
+    const el = document.createElement('div');
+    el.className = 'propisi-item propisi-digits';
+    el.textContent = d;
+    grid.appendChild(el);
   });
 }
-
 // ===================== ВРЕМЯ (TIME) =====================
 const TIME_QUESTIONS = [
   { time: "5:15", h: 5, m: 15, correct: "It is quarter past five", options: ["It is quarter past five", "It is quarter to five", "It is half past five"] },
