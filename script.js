@@ -961,16 +961,16 @@ function loadRuClockQ() {
   const numContainer = document.createElement('div'); numContainer.className = 'clock-numbers';
   const minContainer = document.createElement('div'); minContainer.className = 'clock-minutes';
   
-  for (let i = 1; i <= 12; i++) {
+    for (let i = 1; i <= 12; i++) {
     const n = document.createElement('div'); n.className = 'clock-number'; n.textContent = i;
     const angle = i * 30;
-    n.style.transform = `rotate(${angle}deg) translate(84px) rotate(-${angle}deg)`;
+    n.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-82px) rotate(-${angle}deg)`;
     numContainer.appendChild(n);
   }
   for (let i = 0; i < 12; i++) {
     const m = document.createElement('div'); m.className = 'clock-minute'; m.textContent = i * 5;
     const angle = i * 30;
-    m.style.transform = `rotate(${angle}deg) translate(112px) rotate(-${angle}deg)`;
+    m.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-110px) rotate(-${angle}deg)`;
     minContainer.appendChild(m);
   }
   clockFace.appendChild(numContainer);
