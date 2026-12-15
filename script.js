@@ -543,24 +543,53 @@ function nextSostavTask() {
   };
 }
 let sravniAnswer = '';
+let sravniAnswer = '', sravniIdx = 0, sravniScore = 0;
+
 function startSravni() {
   document.getElementById('math1Menu').style.display = 'none';
   document.getElementById('sravniScreen').style.display = 'block';
-  document.getElementById('sravniMsg').textContent = ''; generateSravni();
+  sravniIdx = 0; sravniScore = 0;
+  document.getElementById('sravniScore').textContent = '0';
+  document.getElementById('sravniMsg').textContent = '';
+  generateSravni();
 }
+
 function generateSravni() {
+  sravniIdx++;
+  document.getElementById('sravniProgress').textContent = sravniIdx;
+  document.getElementById('sravniMsg').textContent = '';
+  document.getElementById('sravniPraise').classList.remove('show');
   const type = Math.random() > 0.5; let left, right;
-  if (type) { left = Math.floor(Math.random() * 10) + 1; right = Math.floor(Math.random() * 10) + 1; document.getElementById('sravniTask').textContent = `${left} ? ${right}`; sravniAnswer = left < right ? '<' : (left > right ? '>' : '='); }
-  else {
-    const a = Math.floor(Math.random() * 5) + 1, b = Math.floor(Math.random() * 5) + 1, sum = a + b; left = Math.floor(Math.random() * 10) + 1;
+  if (type) {
+    left = Math.floor(Math.random() * 10) + 1; right = Math.floor(Math.random() * 10) + 1;
+    document.getElementById('sravniTask').textContent = `${left} ? ${right}`;
+    sravniAnswer = left < right ? '<' : (left > right ? '>' : '=');
+  } else {
+    const a = Math.floor(Math.random() * 5) + 1, b = Math.floor(Math.random() * 5) + 1, sum = a + b;
+    left = Math.floor(Math.random() * 10) + 1;
     if (Math.random() > 0.5) { document.getElementById('sravniTask').textContent = `${left} ? ${a} + ${b}`; sravniAnswer = left < sum ? '<' : (left > sum ? '>' : '='); }
     else { document.getElementById('sravniTask').textContent = `${a} + ${b} ? ${left}`; sravniAnswer = sum < left ? '<' : (sum > left ? '>' : '='); }
   }
 }
+
 function checkSravni(sign) {
   const msg = document.getElementById('sravniMsg');
-  if (sign === sravniAnswer) { msg.className = 'msg good'; msg.textContent = '🎉 Верно!'; ding(); confetti(); setTimeout(() => { generateSravni(); msg.textContent = ''; }, 1500); }
-  else { msg.className = 'msg bad'; msg.textContent = 'Ой, не правильно.'; setTimeout(() => { msg.textContent = ''; }, 1500); }
+  if (sign === sravniAnswer) {
+    msg.className = 'msg good'; msg.textContent = '🎉 Верно!';
+    ding(); confetti();
+    sravniScore++;
+    document.getElementById('sravniScore').textContent = sravniScore;
+    if ([5, 7, 10].includes(sravniScore)) {
+      const p = document.getElementById('sravniPraise');
+      p.textContent = sravniScore === 10 ? '🏆 Просто молодчина!' : (sravniScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
+      p.classList.add('show');
+      if (sravniScore === 10) confetti();
+    }
+    setTimeout(() => generateSravni(), 1500);
+  } else {
+    msg.className = 'msg bad'; msg.textContent = 'Ой, не правильно.';
+    setTimeout(() => { msg.textContent = ''; }, 1500);
+  }
 }
 
 // ===================== МАТЕМАТИКА 4 КЛАСС =====================
