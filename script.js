@@ -740,15 +740,29 @@ function checkWpAns(u, correct, btn) {
   }
 }
 
-// МЕРЫ ДЛИНЫ
+// МЕРЫ ДЛИНЫ (3 УРОВНЯ)
 const LENGTH_QS = [
-  { q: "1 м = ? см", ans: 100, opts: [10, 100, 1000, 50] },
-  { q: "1 дм = ? см", ans: 10, opts: [10, 100, 5, 20] },
-  { q: "1 м = ? дм", ans: 10, opts: [10, 100, 50, 5] },
-  { q: "3 м = ? см", ans: 300, opts: [30, 300, 3000, 100] },
-  { q: "50 дм = ? м", ans: 5, opts: [5, 50, 500, 10] }
+  // Уровень 1 — обычные меры
+  { lvl: 1, q: "1 м = ? см", ans: 100, opts: [10, 100, 1000, 50] },
+  { lvl: 1, q: "1 дм = ? см", ans: 10, opts: [10, 100, 5, 20] },
+  { lvl: 1, q: "1 м = ? дм", ans: 10, opts: [10, 100, 50, 5] },
+  { lvl: 1, q: "1 см = ? мм", ans: 10, opts: [10, 100, 5, 20] },
+  { lvl: 1, q: "1 км = ? м", ans: 1000, opts: [10, 100, 1000, 500] },
+  // Уровень 2 — посложнее
+  { lvl: 2, q: "3 м = ? см", ans: 300, opts: [30, 300, 3000, 100] },
+  { lvl: 2, q: "50 дм = ? м", ans: 5, opts: [5, 50, 500, 10] },
+  { lvl: 2, q: "2 м 40 см = ? см", ans: 240, opts: [24, 204, 240, 2400] },
+  { lvl: 2, q: "1 км 200 м = ? м", ans: 1200, opts: [120, 1200, 1020, 2000] },
+  { lvl: 2, q: "6 дм 5 см = ? см", ans: 65, opts: [56, 65, 605, 15] },
+  // Уровень 3 — квадратные меры
+  { lvl: 3, q: "1 дм² = ? см²", ans: 100, opts: [10, 100, 1000, 20] },
+  { lvl: 3, q: "1 м² = ? дм²", ans: 100, opts: [10, 100, 1000, 10000] },
+  { lvl: 3, q: "1 см² = ? мм²", ans: 100, opts: [10, 100, 1000, 50] },
+  { lvl: 3, q: "1 м² = ? см²", ans: 10000, opts: [100, 1000, 10000, 100000] },
+  { lvl: 3, q: "2 дм² = ? см²", ans: 200, opts: [20, 200, 2000, 100] }
 ];
 let lenIdx = 0;
+
 function startLength() {
   document.getElementById('math4Menu').style.display = 'none';
   document.getElementById('lengthScreen').style.display = 'block';
@@ -760,14 +774,33 @@ function startLengthQuiz() {
   document.getElementById('lengthRefScreen').style.display = 'none';
   document.getElementById('lengthQuizScreen').style.display = 'block';
   lenIdx = 0;
+  renderLengthQuizUI();
   loadLengthQ();
 }
+
+function renderLengthQuizUI() {
+  document.getElementById('lengthQuizScreen').innerHTML = `
+    <div class="math-subtitle" id="lenLvlTitle">Уровень 1</div>
+    <div class="math-task" id="lengthTask">1 м = ? см</div>
+    <div class="math-options" id="lengthOptions"></div>
+    <div class="msg" id="lengthMsg"></div>
+    <div id="lengthControls">
+      <button class="math-back-btn" onclick="showMath4()">← Назад</button>
+    </div>
+  `;
+}
+
 function loadLengthQ() {
   if (lenIdx >= LENGTH_QS.length) {
-    document.getElementById('lengthScreen').innerHTML = `<div class="big-emoji">📏</div><div class="math-result-title">Отлично! Ты знаешь меры длины!</div><button class="math-start-btn" onclick="showMath4()">В меню</button>`;
+    document.getElementById('lengthQuizScreen').innerHTML = `
+      <div class="big-emoji">🏆</div>
+      <div class="math-result-title">Отлично! Все меры длины и площади пройдены!</div>
+      <button class="math-start-btn" onclick="startLengthQuiz()">Ещё раз</button>
+      <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
     return;
   }
   const q = LENGTH_QS[lenIdx];
+  document.getElementById('lenLvlTitle').textContent = 'Уровень ' + q.lvl;
   document.getElementById('lengthTask').textContent = q.q;
   document.getElementById('lengthMsg').textContent = '';
   const container = document.getElementById('lengthOptions'); container.innerHTML = '';
@@ -778,8 +811,23 @@ function loadLengthQ() {
       if (o === q.ans) {
         b.classList.add('correct'); ding(); confetti();
         document.getElementById('lengthMsg').className = 'msg good'; document.getElementById('lengthMsg').textContent = '🎉 Верно!';
-        setTimeout(() => { lenIdx++; loadLengthQ(); }, 1500);
-      } else { b.classList.add('wrong'); document.getElementById('lengthMsg').className = 'msg bad'; document.getElementById('lengthMsg').textContent = 'Попробуй ещё.'; }
+        setTimeout(() => {
+          const nextQ = LENGTH_QS[lenIdx + 1];
+          if (nextQ && nextQ.lvl !== q.lvl) {
+            lenIdx++;
+            document.getElementById('lengthQuizScreen').innerHTML = `
+              <div class="big-emoji">🌟</div>
+              <div class="math-result-title">Уровень ${q.lvl} пройден!</div>
+              <button class="math-start-btn" onclick="renderLengthQuizUI(); loadLengthQ()">Перейти к Уровню ${nextQ.lvl}</button>
+              <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
+          } else {
+            lenIdx++;
+            loadLengthQ();
+          }
+        }, 1500);
+      } else {
+        b.classList.add('wrong'); document.getElementById('lengthMsg').className = 'msg bad'; document.getElementById('lengthMsg').textContent = 'Попробуй ещё.';
+      }
     };
     container.appendChild(b);
   });
