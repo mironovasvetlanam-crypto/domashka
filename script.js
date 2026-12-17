@@ -60,7 +60,42 @@ const THEMES = {
     { en: 'orange', ru: 'оранжевый', emoji: '🟠', phrase: 'The orange is orange.', tr: 'Апельсин оранжевый.' },
     { en: 'pink', ru: 'розовый', emoji: '🌸', phrase: 'The flower is pink.', tr: 'Цветок розовый.' }
   ]}
-};
+  ,
+  num1: { title: '🔢 Числа 1-10', words: [
+    { en: 'one',   ru: 'один',   emoji: '1️⃣', phrase: 'I have one cat.',   tr: 'У меня один кот.' },
+    { en: 'two',   ru: 'два',    emoji: '2️⃣', phrase: 'I have two dogs.',  tr: 'У меня две собаки.' },
+    { en: 'three', ru: 'три',    emoji: '3️⃣', phrase: 'I have three books.',tr: 'У меня три книги.' },
+    { en: 'four',  ru: 'четыре', emoji: '4️⃣', phrase: 'I have four pens.', tr: 'У меня четыре ручки.' },
+    { en: 'five',  ru: 'пять',   emoji: '5️⃣', phrase: 'I have five toys.', tr: 'У меня пять игрушек.' },
+    { en: 'six',   ru: 'шесть',  emoji: '6️⃣', phrase: 'I have six eggs.',  tr: 'У меня шесть яиц.' },
+    { en: 'seven', ru: 'семь',   emoji: '7️⃣', phrase: 'I have seven hats.', tr: 'У меня семь шляп.' },
+    { en: 'eight', ru: 'восемь', emoji: '8️⃣', phrase: 'I have eight balls.',tr: 'У меня восемь мячей.' },
+    { en: 'nine',  ru: 'девять', emoji: '9️⃣', phrase: 'I have nine cars.',  tr: 'У меня девять машин.' },
+    { en: 'ten',   ru: 'десять', emoji: '🔟', phrase: 'I have ten fingers.',tr: 'У меня десять пальцев.' }
+  ]},
+  num2: { title: '🔢 Числа 11-20', words: [
+    { en: 'eleven',    ru: 'одиннадцать', emoji: '1️⃣1️⃣', phrase: 'I see eleven birds.',    tr: 'Я вижу одиннадцать птиц.' },
+    { en: 'twelve',    ru: 'двенадцать',  emoji: '1️⃣2️⃣', phrase: 'I see twelve stars.',    tr: 'Я вижу двенадцать звезд.' },
+    { en: 'thirteen',  ru: 'тринадцать',  emoji: '1️⃣3️⃣', phrase: 'I see thirteen cats.',   tr: 'Я вижу тринадцать кошек.' },
+    { en: 'fourteen',  ru: 'четырнадцать',emoji: '1️⃣4️⃣', phrase: 'I see fourteen dogs.',   tr: 'Я вижу четырнадцать собак.' },
+    { en: 'fifteen',   ru: 'пятнадцать',  emoji: '1️⃣5️⃣', phrase: 'I see fifteen fish.',    tr: 'Я вижу пятнадцать рыб.' },
+    { en: 'sixteen',   ru: 'шестнадцать', emoji: '1️⃣6️⃣', phrase: 'I see sixteen eggs.',    tr: 'Я вижу шестнадцать яиц.' },
+    { en: 'seventeen', ru: 'семнадцать',  emoji: '1️⃣7️⃣', phrase: 'I see seventeen toys.',  tr: 'Я вижу семнадцать игрушек.' },
+    { en: 'eighteen',  ru: 'восемнадцать',emoji: '1️⃣8️⃣', phrase: 'I see eighteen pens.',   tr: 'Я вижу восемнадцать ручек.' },
+    { en: 'nineteen',  ru: 'девятнадцать',emoji: '1️⃣9️⃣', phrase: 'I see nineteen hats.',   tr: 'Я вижу девятнадцать шляп.' },
+    { en: 'twenty',    ru: 'двадцать',    emoji: '2️⃣0️⃣', phrase: 'I see twenty cars.',     tr: 'Я вижу двадцать машин.' }
+  ]},
+  num3: { title: '🔢 Десятки', words: [
+    { en: 'ten',    ru: 'десять',      emoji: '🔟', phrase: 'Ten is a good number.', tr: 'Десять — хорошее число.' },
+    { en: 'twenty', ru: 'двадцать',    emoji: '2️⃣0️⃣', phrase: 'I have twenty toys.', tr: 'У меня двадцать игрушек.' },
+    { en: 'thirty', ru: 'тридцать',    emoji: '3️⃣0️⃣', phrase: 'I have thirty books.', tr: 'У меня тридцать книг.' },
+    { en: 'forty',  ru: 'сорок',       emoji: '4️⃣0️⃣', phrase: 'I have forty pens.',  tr: 'У меня сорок ручек.' },
+    { en: 'fifty',  ru: 'пятьдесят',   emoji: '5️⃣0️⃣', phrase: 'I have fifty hats.',  tr: 'У меня пятьдесят шляп.' },
+    { en: 'sixty',  ru: 'шестьдесят',  emoji: '6️⃣0️⃣', phrase: 'I have sixty eggs.', tr: 'У меня шестьдесят яиц.' },
+    { en: 'seventy',ru: 'семьдесят',   emoji: '7️⃣0️⃣', phrase: 'I have seventy cars.',tr: 'У меня семьдесят машин.' },
+    { en: 'eighty', ru: 'восемьдесят', emoji: '8️⃣0️⃣', phrase: 'I have eighty balls.',tr: 'У меня восемьдесят мячей.' },
+    { en: 'ninety', ru: 'девяносто',   emoji: '9️⃣0️⃣', phrase: 'I have ninety fish.', tr: 'У меня девяносто рыб.' }
+  ]}};
 
 const RU_WORDS = [
   'МАМА', 'ПАПА', 'КОТ', 'ДОМ', 'ЛЕС', 'СЫР', 'РАК', 'ЛУК', 'МЯЧ', 'СТОЛ', 
