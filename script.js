@@ -356,7 +356,7 @@ function loadTimeQuestion() {
     b.onclick = () => {
       if (o === q.correct) {
         b.classList.add('correct'); ding(); confetti();
-        document.getElementById('timeMsg').className = 'msg good'; document.getElementById('timeMsg').textContent = '🎉 Верно!';
+        document.getElementById('timeMsg').className = 'msg good'; document.getElementById('timeMsg').textContent = '🎉 Правильно!';
         setTimeout(() => { timeIdx++; loadTimeQuestion(); }, 1500);
       } else {
         b.classList.add('wrong'); document.getElementById('timeMsg').className = 'msg bad'; document.getElementById('timeMsg').textContent = 'Не совсем. Посмотри на циферблат!';
@@ -536,7 +536,7 @@ function renderAudio() {
     card.onclick = () => {
       if (answered) return;
       if (o.en === target.en) {
-        answered = true; card.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Верно!';
+        answered = true; card.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Правильно!';
         ding(); learned().add(target.en); updProgress(); 
         if (!checkThemeComplete()) setTimeout(() => { if (mode === 'audio') renderAudio(); }, 1500);
         else setTimeout(()=>renderCompleteScreen('renderAudio()'), 1500);
@@ -578,7 +578,7 @@ function nextSostavTask() {
     checkboxes.forEach(cb => { const [a, b] = cb.value.split('+').map(Number); if (cb.checked !== (a + b === sostavTargetNum)) allCorrect = false; });
     const msg = document.getElementById('sostavMsg');
     if (allCorrect) {
-      msg.className = 'msg good'; msg.textContent = '🎉 Верно!'; ding(); sostavScore++;
+      msg.className = 'msg good'; msg.textContent = '🎉 Правильно!'; ding(); sostavScore++;
       document.getElementById('sostavScoreText').textContent = sostavScore;
       if ([5, 7, 10].includes(sostavScore)) {
         const praise = document.getElementById('sostavPraise'); praise.textContent = sostavScore === 10 ? '🏆 Просто молодчина!' : (sostavScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
@@ -620,7 +620,7 @@ function generateSravni() {
 function checkSravni(sign) {
   const msg = document.getElementById('sravniMsg');
   if (sign === sravniAnswer) {
-    msg.className = 'msg good'; msg.textContent = '🎉 Верно!';
+    msg.className = 'msg good'; msg.textContent = '🎉 Правильно!';
     ding(); confetti();
     sravniScore++;
     document.getElementById('sravniScore').textContent = sravniScore;
@@ -906,7 +906,7 @@ function loadLengthQ() {
         b.classList.add('correct'); ding(); confetti();
         lenScore++;
         document.getElementById('lenScore').textContent = lenScore;
-        document.getElementById('lengthMsg').className = 'msg good'; document.getElementById('lengthMsg').textContent = '🎉 Верно!';
+        document.getElementById('lengthMsg').className = 'msg good'; document.getElementById('lengthMsg').textContent = '🎉 Правильно!';
         if ([5, 7, 10].includes(lenScore)) {
           const p = document.getElementById('lenPraise');
           p.textContent = lenScore === 10 ? '🏆 Просто молодчина!' : (lenScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
@@ -1092,7 +1092,7 @@ function loadRuClockQ() {
     b.onclick = () => {
       if (o === q.correct) {
         b.classList.add('correct'); ding(); confetti();
-        document.getElementById('ruClockMsg').className = 'msg good'; document.getElementById('ruClockMsg').textContent = '🎉 Верно!';
+        document.getElementById('ruClockMsg').className = 'msg good'; document.getElementById('ruClockMsg').textContent = '🎉 Правильно!';
         setTimeout(() => { ruClockIdx++; loadRuClockQ(); }, 1500);
       } else {
         b.classList.add('wrong'); document.getElementById('ruClockMsg').className = 'msg bad'; document.getElementById('ruClockMsg').textContent = 'Попробуй ещё.';
