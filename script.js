@@ -294,7 +294,7 @@ const TIME_QUESTIONS = [
   { time: "3:05", h: 3, m: 5, correct: "It is five past three", options: ["It is five past three", "It is five to three", "It is three past five"] },
   { time: "8:35", h: 8, m: 35, correct: "It is twenty-five to nine", options: ["It is twenty-five to nine", "It is twenty-five past eight", "It is thirty-five past eight"] }
 ];
-
+let timeIdx = 0;
 function showThemes() {
   showScreen('englishThemesScreen');
   const container = document.getElementById('themesContainer'); container.innerHTML = '';
@@ -1031,8 +1031,7 @@ function checkDrill3(u, correct, btn) {
 initVoices();
 showScreen('gradeScreen');
 // ===================== ЧАСЫ (РУССКИЙ) =====================
-const RU_CLOCK_QUESTIONS = [
-  const RU_CLOCK_QUESTIONS = [
+const RU_CLOCK_QUESTIONS = [ 
   { time: "5:15", correct: "пятнадцать минут шестого / четверть шестого", options: ["пятнадцать минут шестого / четверть шестого", "пятнадцать минут пятого", "без пятнадцати пять"] },
   { time: "6:50", correct: "без десяти семь", options: ["без десяти семь", "десять минут седьмого", "без десяти шесть"] },
   { time: "3:30", correct: "половина четвёртого", options: ["половина третьего", "половина четвёртого", "три тридцать"] },
