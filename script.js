@@ -766,26 +766,24 @@ function loadWordProblem() {
   const prob = WORD_PROBLEMS[currentWpIndex];
   const animBox = document.getElementById('wpAnimation'); animBox.innerHTML = '';
 
-  if (currentWpIndex < WP_LEVEL1_COUNT) {
-    document.getElementById('wpLevelTitle').textContent = `Уровень 1 · Задача ${currentWpIndex + 1} из ${WP_LEVEL1_COUNT}`;
-    for (let i = 0; i < prob.animCount; i++) {
-      const row = document.createElement('div');
-      row.style.display = 'flex'; row.style.gap = '2px'; row.style.marginRight = '10px'; row.style.marginBottom = '10px';
-      for (let j = 0; j < prob.a; j++) {
-        const item = document.createElement('div'); item.className = 'anim-item'; item.textContent = prob.anim;
-        item.style.animationDelay = (i * 0.3 + j * 0.05) + 's'; row.appendChild(item);
-      }
-      animBox.appendChild(row);
+  const lvlTotal = prob.lvl === 1 ? WP_LEVEL1_COUNT : (WORD_PROBLEMS.length - WP_LEVEL1_COUNT);
+  const lvlNum = prob.lvl === 1 ? currentWpIndex + 1 : (currentWpIndex - WP_LEVEL1_COUNT + 1);
+  document.getElementById('wpLevelTitle').textContent = `Уровень ${prob.lvl} · Задача ${lvlNum} из ${lvlTotal} · Правильно: ${wpScore}`;
+
+  for (let i = 0; i < prob.animCount; i++) {
+    const row = document.createElement('div');
+    row.style.display = 'flex'; row.style.gap = '2px'; row.style.marginRight = '10px'; row.style.marginBottom = '10px';
+    for (let j = 0; j < prob.a; j++) {
+      const item = document.createElement('div'); item.className = 'anim-item'; item.textContent = prob.anim;
+      item.style.animationDelay = (i * 0.3 + j * 0.05) + 's'; row.appendChild(item);
     }
-  } else {
-    const lvl2Total = WORD_PROBLEMS.length - WP_LEVEL1_COUNT;
-    document.getElementById('wpLevelTitle').textContent = `Уровень 2 · Задача ${currentWpIndex - WP_LEVEL1_COUNT + 1} из ${lvl2Total}`;
+    animBox.appendChild(row);
   }
 
   document.getElementById('wpText').textContent = prob.text;
 
-  let opts = currentWpIndex < WP_LEVEL1_COUNT ? [prob.ans] : [...prob.options];
-  if (currentWpIndex < WP_LEVEL1_COUNT) {
+  let opts = prob.lvl === 1 ? [prob.ans] : [...prob.options];
+  if (prob.lvl === 1) {
     while (opts.length < 4) { let f = Math.floor(Math.random() * 20) + 10; if (!opts.includes(f)) opts.push(f); }
   }
   opts.sort(() => Math.random() - 0.5);
