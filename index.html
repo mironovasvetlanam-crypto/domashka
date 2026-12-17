@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Моя Домашка</title>
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Caveat:wght@700&family=Marck+Script&family=Bad+Script&display=swap" rel="stylesheet">
-  <link href="https://fonts.cdnfonts.com/css/propis" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/propis" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
@@ -35,22 +35,19 @@
       <span class="topbar-spacer"></span>
     </div>
     <div class="panel">
-      
-      <!-- Меню математики 1 класса -->
-           <div id="math1Menu" style="display:none;">
-  <div class="menu-grid">
-    <button class="menu-btn" onclick="showSostavAll()">Состав числа</button>
-    <button class="menu-btn" onclick="startSravni()">Сравни</button>
-    <button class="menu-btn" onclick="startDrill3()" style="grid-column: span 2;">Тренировка на 3 (+3 и −3)</button>
-  </div>
-</div>
- 
-      <!-- Экран: ВСЕ СОСТАВЫ ЧИСЕЛ -->
-<div id="sostavAllScreen" style="display:none;">
-  <div class="math-subtitle">Состав числа — выбери число и тренируйся</div>
-  <div class="sostav-all-grid" id="sostavAllGrid"></div>
-  <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
-</div>
+      <div id="math1Menu" style="display:none;">
+        <div class="menu-grid">
+          <button class="menu-btn" onclick="showSostavAll()">Состав числа</button>
+          <button class="menu-btn" onclick="startSravni()">Сравни</button>
+          <button class="menu-btn" onclick="startDrill3()" style="grid-column: span 2;">Тренировка на 3 (+3 и −3)</button>
+        </div>
+      </div>
+
+      <div id="sostavAllScreen" style="display:none;">
+        <div class="math-subtitle">Состав числа — выбери число и тренируйся</div>
+        <div class="sostav-all-grid" id="sostavAllGrid"></div>
+        <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
+      </div>
       <div id="sostavScreen" style="display:none;">
         <div class="math-header-info">
           <span>Задание <span id="sostavProgress">1</span></span>
@@ -64,8 +61,7 @@
         <button class="math-back-btn" onclick="backToMath1Menu()">← Прервать</button>
       </div>
 
-      <!-- Экран: СРАВНИ -->
-            <div id="sravniScreen" style="display:none;">
+      <div id="sravniScreen" style="display:none;">
         <div class="math-header-info">
           <span>Задание <span id="sravniProgress">1</span></span>
           <span class="math-score-badge">Правильно: <span id="sravniScore">0</span></span>
@@ -81,7 +77,7 @@
         <div class="msg" id="sravniMsg"></div>
         <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
       </div>
-      <!-- Экран: ТРЕНИРОВКА НА 3 -->
+
       <div id="drill3Screen" style="display:none;">
         <div class="math-header-info">
           <span>Пример <span id="d3Progress">1</span> из <span id="d3Total">17</span></span>
@@ -92,7 +88,7 @@
         <div class="math-praise" id="d3Praise"></div>
         <button class="math-back-btn" onclick="backToMath1Menu()">← Прервать</button>
       </div>
-      <!-- МЕНЮ МАТЕМАТИКИ 4 КЛАССА -->
+
       <div id="math4Menu" style="display:none;">
         <div class="menu-grid">
           <button class="menu-btn" onclick="showMathTables()">Таблица умножения</button>
@@ -102,7 +98,6 @@
         </div>
       </div>
 
-      <!-- БЛОК ТАБЛИЦЫ УМНОЖЕНИЯ -->
       <div id="math4Block" style="display:none;">
         <div id="mathAllTableScreen">
           <div class="math-toggle-group">
@@ -152,7 +147,6 @@
         </div>
       </div>
 
-      <!-- ЭКРАН: ЗАДАЧИ -->
       <div id="wordProblemsScreen" style="display:none;">
         <div class="math-subtitle" id="wpLevelTitle">Уровень 1</div>
         <div class="wp-animation-box" id="wpAnimation"></div>
@@ -165,9 +159,8 @@
         </div>
       </div>
 
-      <!-- ЭКРАН: МЕРЫ ДЛИНЫ -->
       <div id="lengthScreen" style="display:none;">
-               <div id="lengthRefScreen">
+        <div id="lengthRefScreen">
           <div class="math-subtitle">Справка: меры длины и площади</div>
           <div class="ref-table">
             <div class="ref-row"><b>1 см</b> = 10 мм</div>
@@ -190,7 +183,6 @@
         </div>
       </div>
 
-      <!-- ЭКРАН: ЧАСЫ (РУССКИЙ) -->
       <div id="clockRussianScreen" style="display:none;">
         <div class="math-subtitle">Который час? Напиши словами</div>
         <div class="clock-display">
@@ -205,7 +197,6 @@
         <div class="msg" id="ruClockMsg"></div>
         <button class="math-back-btn" onclick="showMath4()">← Назад</button>
       </div>
-
     </div>
   </div>
 
@@ -254,16 +245,43 @@
     </div>
   </div>
 
-  <!-- АНГЛИЙСКИЙ -->
-  <div id="englishThemesScreen" class="screen" style="display:none;">
+  <!-- АНГЛИЙСКИЙ: ВЫБОР ГРУППЫ -->
+  <div id="englishGroupsScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(4)">← Назад</button>
       <h1>Английский</h1>
       <span class="topbar-spacer"></span>
     </div>
+    <div class="menu-grid">
+      <button class="menu-btn" onclick="showThemes()">Слова</button>
+      <button class="menu-btn" onclick="showGrammar()">Грамматика</button>
+    </div>
+  </div>
+
+  <!-- АНГЛИЙСКИЙ: ГРАММАТИКА (заглушка) -->
+  <div id="grammarScreen" class="screen" style="display:none;">
+    <div class="topbar">
+      <button class="btn-home" onclick="showEnglishGroups()">← Назад</button>
+      <h1>Грамматика</h1>
+      <span class="topbar-spacer"></span>
+    </div>
+    <div class="panel">
+      <div class="big-emoji">🚧</div>
+      <div class="math-subtitle">Грамматика скоро появится</div>
+    </div>
+  </div>
+
+  <!-- АНГЛИЙСКИЙ: ТЕМЫ -->
+  <div id="englishThemesScreen" class="screen" style="display:none;">
+    <div class="topbar">
+      <button class="btn-home" onclick="showEnglishGroups()">← Назад</button>
+      <h1>Слова</h1>
+      <span class="topbar-spacer"></span>
+    </div>
     <div id="themesContainer" class="menu-grid"></div>
   </div>
 
+  <!-- АНГЛИЙСКИЙ: ТРЕНАЖЕРЫ -->
   <div id="englishModesScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showThemes()">← Назад</button>
@@ -273,6 +291,7 @@
     <div id="modesContainer" class="menu-grid"></div>
   </div>
 
+  <!-- АНГЛИЙСКИЙ: ИГРА -->
   <div id="appScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showModes()">← Назад</button>
@@ -290,7 +309,7 @@
     </div>
   </div>
 
-  <!-- ЭКРАН: ВРЕМЯ (АНГЛИЙСКИЙ) -->
+  <!-- АНГЛИЙСКИЙ: ВРЕМЯ -->
   <div id="timeScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showThemes()">← Назад</button>
@@ -313,6 +332,6 @@
   </div>
 
 </div>
-<script src="script.js?v=28"></script>
+<script src="script.js?v=29"></script>
 </body>
 </html>
