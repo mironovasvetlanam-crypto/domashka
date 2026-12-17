@@ -755,7 +755,7 @@ function showWordProblems() {
   scr.innerHTML = WP_TEMPLATE;
   scr.style.display = 'block';
   document.getElementById('math4Menu').style.display = 'none';
-  currentWpIndex = 0;
+  currentWpIndex = 0; wpScore = 0;
   loadWordProblem();
 }
 
