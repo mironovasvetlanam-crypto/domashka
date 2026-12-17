@@ -44,8 +44,13 @@
     <button class="menu-btn" onclick="startDrill3()" style="grid-column: span 2;">Тренировка на 3 (+3 и −3)</button>
   </div>
 </div>
-
-      <!-- Экран: СОСТАВ ЧИСЛА -->
+ 
+      <!-- Экран: ВСЕ СОСТАВЫ ЧИСЕЛ -->
+<div id="sostavAllScreen" style="display:none;">
+  <div class="math-subtitle">Состав числа — выбери число и тренируйся</div>
+  <div class="sostav-all-grid" id="sostavAllGrid"></div>
+  <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
+</div>
       <div id="sostavScreen" style="display:none;">
         <div class="math-header-info">
           <span>Задание <span id="sostavProgress">1</span></span>
