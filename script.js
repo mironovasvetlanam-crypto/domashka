@@ -230,8 +230,9 @@ function showSubjectScreen(grade) {
 }
 
 function showMath1() {
+ function showMath1() {
   showScreen('mathScreen');
-  ['math1Menu','math4Menu','math4Block','sostavScreen','sravniScreen','drill3Screen','wordProblemsScreen','lengthScreen','clockRussianScreen'].forEach(id => {
+  ['math1Menu','math4Menu','math4Block','sostavScreen','sostavAllScreen','sravniScreen','drill3Screen','wordProblemsScreen','lengthScreen','clockRussianScreen'].forEach(id => {
     const el = document.getElementById(id); if (el) el.style.display = 'none';
   });
   document.getElementById('math1Menu').style.display = 'block';
