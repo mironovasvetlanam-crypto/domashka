@@ -276,8 +276,7 @@ function showPropisiScreen() {
   });
 }
 // ===================== ВРЕМЯ (TIME) =====================
-const TIME_QUESTIONS = [
- const TIME_QUESTIONS = [
+const TIME_QUESTIONS = [ 
   { time: "5:15", h: 5, m: 15, correct: "It is quarter past five", options: ["It is quarter past five", "It is quarter to five", "It is half past five"] },
   { time: "6:50", h: 6, m: 50, correct: "It is ten to seven", options: ["It is ten past six", "It is ten to seven", "It is half past six"] },
   { time: "3:30", h: 3, m: 30, correct: "It is half past three", options: ["It is half past three", "It is half to three", "It is quarter past three"] },
