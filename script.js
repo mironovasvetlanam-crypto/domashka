@@ -797,7 +797,8 @@ function checkWpAns(u, correct, btn) {
   if (btn.disabled) return;
   const msg = document.getElementById('wpMsg');
   if (u === correct) {
-    btn.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Верно!'; ding(); confetti();
+    btn.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Правильно!'; ding(); confetti();
+    wpScore++;
     const nextBtn = document.getElementById('wpNextBtn');
     nextBtn.style.display = 'block';
     nextBtn.onclick = () => {
