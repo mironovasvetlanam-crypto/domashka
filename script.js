@@ -20,7 +20,7 @@ const THEMES = {
     { en: 'apple', ru: 'яблоко', emoji: '🍎', phrase: 'I eat an apple.', tr: 'Я ем яблоко.' },
     { en: 'banana', ru: 'банан', emoji: '🍌', phrase: 'I like bananas.', tr: 'Я люблю бананы.' },
     { en: 'orange', ru: 'апельсин', emoji: '🍊', phrase: 'The orange is sweet.', tr: 'Апельсин сладкий.' },
-    { en: 'cake', ru: 'торт', emoji: '🎂', phrase: 'The cake is sweet.', tr: 'Торт сладкий.' },
+    { en: 'bread', ru: 'хлеб', emoji: '🍞', phrase: 'The bread is fresh.', tr: 'Хлеб свежий.' },
     { en: 'milk', ru: 'молоко', emoji: '🥛', phrase: 'I drink milk.', tr: 'Я пью молоко.' },
     { en: 'water', ru: 'вода', emoji: '💧', phrase: 'I drink water.', tr: 'Я пью воду.' }
   ]},
@@ -96,4 +96,1095 @@ const THEMES = {
     { en: 'shorts', ru: 'шорты', emoji: '🩳', phrase: 'The shorts are short.', tr: 'Шорты короткие.' },
     { en: 'socks', ru: 'носки', emoji: '🧦', phrase: 'The socks are white.', tr: 'Носки белые.' }
   ]},
-  colors: { title:
+  colors: { title: 'Цвета', words: [
+    { en: 'red', ru: 'красный', emoji: '🔴', phrase: 'The apple is red.', tr: 'Яблоко красное.' },
+    { en: 'blue', ru: 'синий', emoji: '🔵', phrase: 'The sky is blue.', tr: 'Небо синее.' },
+    { en: 'green', ru: 'зеленый', emoji: '🟢', phrase: 'The grass is green.', tr: 'Трава зеленая.' },
+    { en: 'yellow', ru: 'желтый', emoji: '🟡', phrase: 'The sun is yellow.', tr: 'Солнце желтое.' },
+    { en: 'black', ru: 'черный', emoji: '⚫', phrase: 'The cat is black.', tr: 'Кошка черная.' },
+    { en: 'white', ru: 'белый', emoji: '⚪', phrase: 'The snow is white.', tr: 'Снег белый.' },
+    { en: 'orange', ru: 'оранжевый', emoji: '🟠', phrase: 'The orange is orange.', tr: 'Апельсин оранжевый.' },
+    { en: 'pink', ru: 'розовый', emoji: '🌸', phrase: 'The flower is pink.', tr: 'Цветок розовый.' }
+  ]},
+  num1: { title: 'Числа 1-10', words: [
+    { en: 'one',   ru: 'один',   emoji: '1️⃣', phrase: 'I have one cat.',   tr: 'У меня один кот.' },
+    { en: 'two',   ru: 'два',    emoji: '2️⃣', phrase: 'I have two dogs.',  tr: 'У меня две собаки.' },
+    { en: 'three', ru: 'три',    emoji: '3️⃣', phrase: 'I have three books.',tr: 'У меня три книги.' },
+    { en: 'four',  ru: 'четыре', emoji: '4️⃣', phrase: 'I have four pens.', tr: 'У меня четыре ручки.' },
+    { en: 'five',  ru: 'пять',   emoji: '5️⃣', phrase: 'I have five toys.', tr: 'У меня пять игрушек.' },
+    { en: 'six',   ru: 'шесть',  emoji: '6️⃣', phrase: 'I have six eggs.',  tr: 'У меня шесть яиц.' },
+    { en: 'seven', ru: 'семь',   emoji: '7️⃣', phrase: 'I have seven hats.', tr: 'У меня семь шляп.' },
+    { en: 'eight', ru: 'восемь', emoji: '8️⃣', phrase: 'I have eight balls.',tr: 'У меня восемь мячей.' },
+    { en: 'nine',  ru: 'девять', emoji: '9️⃣', phrase: 'I have nine cars.',  tr: 'У меня девять машин.' },
+    { en: 'ten',   ru: 'десять', emoji: '🔟', phrase: 'I have ten fingers.',tr: 'У меня десять пальцев.' }
+  ]},
+  num2: { title: 'Числа 11-20', words: [
+    { en: 'eleven',    ru: 'одиннадцать', emoji: '1️⃣1️⃣', phrase: 'I see eleven birds.',    tr: 'Я вижу одиннадцать птиц.' },
+    { en: 'twelve',    ru: 'двенадцать',  emoji: '1️⃣2️⃣', phrase: 'I see twelve stars.',    tr: 'Я вижу двенадцать звезд.' },
+    { en: 'thirteen',  ru: 'тринадцать',  emoji: '1️⃣3️⃣', phrase: 'I see thirteen cats.',   tr: 'Я вижу тринадцать кошек.' },
+    { en: 'fourteen',  ru: 'четырнадцать',emoji: '1️⃣4️⃣', phrase: 'I see fourteen dogs.',   tr: 'Я вижу четырнадцать собак.' },
+    { en: 'fifteen',   ru: 'пятнадцать',  emoji: '1️⃣5️⃣', phrase: 'I see fifteen fish.',    tr: 'Я вижу пятнадцать рыб.' },
+    { en: 'sixteen',   ru: 'шестнадцать', emoji: '1️⃣6️⃣', phrase: 'I see sixteen eggs.',    tr: 'Я вижу шестнадцать яиц.' },
+    { en: 'seventeen', ru: 'семнадцать',  emoji: '1️⃣7️⃣', phrase: 'I see seventeen toys.',  tr: 'Я вижу семнадцать игрушек.' },
+    { en: 'eighteen',  ru: 'восемнадцать',emoji: '1️⃣8️⃣', phrase: 'I see eighteen pens.',   tr: 'Я вижу восемнадцать ручек.' },
+    { en: 'nineteen',  ru: 'девятнадцать',emoji: '1️⃣9️⃣', phrase: 'I see nineteen hats.',   tr: 'Я вижу девятнадцать шляп.' },
+    { en: 'twenty',    ru: 'двадцать',    emoji: '2️⃣0️⃣', phrase: 'I see twenty cars.',     tr: 'Я вижу двадцать машин.' }
+  ]},
+  num3: { title: 'Десятки', words: [
+    { en: 'ten',    ru: 'десять',      emoji: '🔟', phrase: 'Ten is a good number.', tr: 'Десять — хорошее число.' },
+    { en: 'twenty', ru: 'двадцать',    emoji: '2️⃣0️⃣', phrase: 'I have twenty toys.', tr: 'У меня двадцать игрушек.' },
+    { en: 'thirty', ru: 'тридцать',    emoji: '3️⃣0️⃣', phrase: 'I have thirty books.', tr: 'У меня тридцать книг.' },
+    { en: 'forty',  ru: 'сорок',       emoji: '4️⃣0️⃣', phrase: 'I have forty pens.',  tr: 'У меня сорок ручек.' },
+    { en: 'fifty',  ru: 'пятьдесят',   emoji: '5️⃣0️⃣', phrase: 'I have fifty hats.',  tr: 'У меня пятьдесят шляп.' },
+    { en: 'sixty',  ru: 'шестьдесят',  emoji: '6️⃣0️⃣', phrase: 'I have sixty eggs.', tr: 'У меня шестьдесят яиц.' },
+    { en: 'seventy',ru: 'семьдесят',   emoji: '7️⃣0️⃣', phrase: 'I have seventy cars.',tr: 'У меня семьдесят машин.' },
+    { en: 'eighty', ru: 'восемьдесят', emoji: '8️⃣0️⃣', phrase: 'I have eighty balls.',tr: 'У меня восемьдесят мячей.' },
+    { en: 'ninety', ru: 'девяносто',   emoji: '9️⃣0️⃣', phrase: 'I have ninety fish.', tr: 'У меня девяносто рыб.' }
+  ]}
+};
+
+const RU_WORDS = [
+  'МАМА', 'ПАПА', 'КОТ', 'ДОМ', 'ЛЕС', 'СЫР', 'РАК', 'ЛУК', 'МЯЧ', 'СТОЛ',
+  'СТУЛ', 'ОКНО', 'РЫБА', 'РУКА', 'НОГА', 'ЗИМА', 'ВЕСНА', 'ЛЕТО', 'ОСЕНЬ',
+  'СОК', 'НОС', 'РОТ', 'САД', 'ДУБ', 'ЕЛЬ', 'МОРЕ', 'ПОЛЕ', 'ГОРА', 'РЕКА',
+  'КОЗА', 'ОВЦА', 'ЛИСА', 'ВОЛК', 'ЗАЯЦ', 'ЁЖИК', 'ПТИЦА', 'ГНЕЗДО', 'ЛИСТ'
+];
+
+const MODES = [
+  { id: 'cards', title: 'Карточки' }, { id: 'build', title: 'Собери слово' },
+  { id: 'write', title: 'Напиши по памяти' }, { id: 'match', title: 'Найди пару' },
+  { id: 'audio', title: 'Читаем' }
+];
+
+// ===================== СОСТОЯНИЕ =====================
+let currentGrade = null;
+let currentTheme = 'animals';
+let mode = 'cards';
+
+let savedProgress = {};
+try { savedProgress = JSON.parse(localStorage.getItem('domashka_progress')) || {}; } catch (e) {}
+
+const learnedByTheme = {}, wrongByTheme = {};
+Object.keys(THEMES).forEach(k => {
+  if (savedProgress[k]) {
+    const validWords = THEMES[k].words.map(w => w.en);
+    const savedWords = (savedProgress[k].learned || []).filter(w => validWords.includes(w));
+    learnedByTheme[k] = new Set(savedWords);
+    wrongByTheme[k] = savedProgress[k].wrong || 0;
+  } else { learnedByTheme[k] = new Set(); wrongByTheme[k] = 0; }
+});
+
+function saveProgress() {
+  const toSave = {};
+  Object.keys(THEMES).forEach(k => { toSave[k] = { learned: [...learnedByTheme[k]], wrong: wrongByTheme[k] }; });
+  try { localStorage.setItem('domashka_progress', JSON.stringify(toSave)); } catch (e) {}
+}
+
+const panel = document.getElementById('panel');
+const words = () => THEMES[currentTheme].words;
+const learned = () => learnedByTheme[currentTheme];
+
+function checkThemeComplete() {
+  if (learned().size === words().length) { confetti(); setTimeout(confetti, 500); return true; }
+  return false;
+}
+
+function updProgress() {
+  const total = words().length, done = learned().size;
+  document.getElementById('pcount').textContent = done;
+  document.getElementById('ptotal').textContent = total;
+  document.getElementById('perrors').textContent = wrongByTheme[currentTheme] || 0;
+  document.getElementById('barFill').style.width = (total ? done / total * 100 : 0) + '%';
+  saveProgress();
+}
+function addWrong() { wrongByTheme[currentTheme] = (wrongByTheme[currentTheme] || 0) + 1; updProgress(); }
+
+function ding() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523, 659, 784].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.09);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.25);
+      o.start(ctx.currentTime + i * 0.09); o.stop(ctx.currentTime + i * 0.09 + 0.3);
+    });
+  } catch (e) {}
+}
+
+function confetti() {
+  const em = ['🎉', '✨', '⭐', '🐾', '🌟'];
+  for (let i = 0; i < 16; i++) {
+    const c = document.createElement('div'); c.className = 'confetti'; c.textContent = em[Math.floor(Math.random() * em.length)];
+    c.style.left = (Math.random() * 95) + 'vw'; c.style.top = '-30px'; c.style.animationDelay = (Math.random() * 0.5) + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 2400);
+  }
+}
+
+// ===================== ОЗВУЧКА =====================
+const PREFERRED_VOICES = ['Google US English', 'Microsoft Zira - English (United States)', 'Samantha', 'Alex'];
+function getEnglishVoices() { return window.speechSynthesis ? window.speechSynthesis.getVoices().filter(v => /^en(-|_)/i.test(v.lang)) : []; }
+function pickBestVoice(enVoices) { for (const name of PREFERRED_VOICES) { const v = enVoices.find(v => v.name === name); if (v) return v; } return enVoices[0] || null; }
+function fillVoiceSelect() {
+  const sel = document.getElementById('voiceSelect'); if (!sel) return;
+  if (!('speechSynthesis' in window)) { sel.innerHTML = '<option>Не поддерживается</option>'; return; }
+  const all = window.speechSynthesis.getVoices(), en = getEnglishVoices();
+  if (all.length === 0) { sel.innerHTML = '<option>Загрузка…</option>'; return; }
+  if (en.length === 0) { sel.innerHTML = '<option>Нет англ. голосов</option>'; return; }
+  const savedVoiceName = localStorage.getItem('tts_voice_name');
+  const target = (savedVoiceName ? en.find(v => v.name === savedVoiceName) : null) || pickBestVoice(en);
+  sel.innerHTML = '';
+  en.forEach(v => { const opt = document.createElement('option'); opt.value = v.name; opt.textContent = v.name; if (target && v.name === target.name) opt.selected = true; sel.appendChild(opt); });
+}
+function getSelectedVoice() { const sel = document.getElementById('voiceSelect'); return sel ? window.speechSynthesis.getVoices().find(v => v.name === sel.value) : null; }
+function speak(text, el) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.rate = 0.85; u.pitch = 1;
+    const isRussian = /[а-яА-Я]/.test(text), voices = window.speechSynthesis.getVoices();
+    if (isRussian) {
+      u.lang = 'ru-RU'; const ruVoice = voices.find(v => v.lang.startsWith('ru')); if (ruVoice) u.voice = ruVoice;
+    } else {
+      const voice = getSelectedVoice() || pickBestVoice(getEnglishVoices()); if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
+    }
+    if (el) { el.classList.add('speaking'); u.onend = () => el.classList.remove('speaking'); }
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function initVoices() { fillVoiceSelect(); if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = fillVoiceSelect; }
+
+// ===================== НАВИГАЦИЯ =====================
+function goHome() { showScreen('gradeScreen'); }
+function selectGrade(grade) { currentGrade = grade; showSubjectScreen(grade); }
+function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.style.display = 'none'); document.getElementById(id).style.display = 'block'; }
+
+function showSubjectScreen(grade) {
+  showScreen('subjectScreen');
+  const container = document.getElementById('subjectsContainer'); container.innerHTML = '';
+  if (grade === 1) {
+    container.innerHTML = `
+      <button class="menu-btn" onclick="showMath1()">Математика</button>
+      <button class="menu-btn" onclick="showRussianReading()">Чтение</button>
+      <button class="menu-btn" onclick="showPropisiScreen()" style="grid-column: span 2;">Прописи</button>
+    `;
+  } else {
+    container.innerHTML = `
+      <button class="menu-btn" onclick="showEnglishGroups()">Английский</button>
+      <button class="menu-btn" onclick="showMath4()">Математика</button>
+    `;
+  }
+}
+
+function showEnglishGroups() { showScreen('englishGroupsScreen'); }
+function showGrammar() { showScreen('grammarScreen'); }
+
+function showMath1() {
+  showScreen('mathScreen');
+  ['math1Menu','math4Menu','math4Block','sostavScreen','sostavAllScreen','sravniScreen','drill3Screen','wordProblemsScreen','lengthScreen','clockRussianScreen'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
+  });
+  document.getElementById('math1Menu').style.display = 'block';
+}
+function backToMath1Menu() { showMath1(); }
+
+function showMath4() {
+  showScreen('mathScreen');
+  ['math1Menu','math4Menu','math4Block','sostavScreen','sostavAllScreen','sravniScreen','drill3Screen','wordProblemsScreen','lengthScreen','clockRussianScreen'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
+  });
+  document.getElementById('math4Menu').style.display = 'block';
+}
+
+function showMathTables() {
+  document.getElementById('math4Menu').style.display = 'none';
+  document.getElementById('math4Block').style.display = 'block';
+  buildAllTable(); showMathScreen('alltable');
+}
+
+function showRussianReading() { showScreen('readingScreen'); showReadingMenu(); }
+
+function showPropisiScreen() {
+  showScreen('propisiScreen');
+  const grid = document.getElementById('propisiGrid'); grid.innerHTML = '';
+  const vowels = 'АЕЁИОУЫЭЮЯаеёиоуыэюя';
+  const caps = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'.split('');
+  const lower = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'.split('');
+  const digits = ['0','1','2','3','4','5','6','7','8','9'];
+
+  for (let i = 0; i < caps.length; i++) {
+    const el = document.createElement('div');
+    const cls = vowels.includes(caps[i]) ? 'propisi-vowel' : 'propisi-consonant';
+    el.className = 'propisi-item ' + cls;
+    el.textContent = caps[i] + lower[i];
+    grid.appendChild(el);
+  }
+  digits.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'propisi-item propisi-digits';
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+}
+
+// ===================== ВРЕМЯ (ENGLISH) =====================
+const TIME_QUESTIONS = [
+  { time: "5:15", h: 5, m: 15, correct: "It is quarter past five", options: ["It is quarter past five", "It is quarter to five", "It is half past five"] },
+  { time: "6:50", h: 6, m: 50, correct: "It is ten to seven", options: ["It is ten past six", "It is ten to seven", "It is half past six"] },
+  { time: "3:30", h: 3, m: 30, correct: "It is half past three", options: ["It is half past three", "It is half to three", "It is quarter past three"] },
+  { time: "8:00", h: 8, m: 0, correct: "It is eight o'clock", options: ["It is eight o'clock", "It is eight hours", "It is half past eight"] },
+  { time: "9:45", h: 9, m: 45, correct: "It is quarter to ten", options: ["It is quarter to ten", "It is quarter past nine", "It is fifteen to nine"] },
+  { time: "2:20", h: 2, m: 20, correct: "It is twenty past two", options: ["It is twenty past two", "It is twenty to two", "It is half past two"] },
+  { time: "1:00", h: 1, m: 0, correct: "It is one o'clock", options: ["It is one o'clock", "It is one hour", "It is half past one"] },
+  { time: "4:15", h: 4, m: 15, correct: "It is quarter past four", options: ["It is quarter past four", "It is quarter to four", "It is fifteen to four"] },
+  { time: "7:30", h: 7, m: 30, correct: "It is half past seven", options: ["It is half past seven", "It is half to seven", "It is thirty past seven"] },
+  { time: "10:40", h: 10, m: 40, correct: "It is twenty to eleven", options: ["It is twenty to eleven", "It is twenty past ten", "It is forty past ten"] },
+  { time: "11:55", h: 11, m: 55, correct: "It is five to twelve", options: ["It is five to twelve", "It is five past eleven", "It is eleven fifty-five to twelve"] },
+  { time: "2:45", h: 2, m: 45, correct: "It is quarter to three", options: ["It is quarter to three", "It is quarter past two", "It is fifteen to two"] },
+  { time: "6:10", h: 6, m: 10, correct: "It is ten past six", options: ["It is ten past six", "It is ten to six", "It is ten past seven"] },
+  { time: "12:00", h: 12, m: 0, correct: "It is twelve o'clock", options: ["It is twelve o'clock", "It is twelve hours", "It is zero o'clock"] },
+  { time: "3:05", h: 3, m: 5, correct: "It is five past three", options: ["It is five past three", "It is five to three", "It is three past five"] },
+  { time: "8:35", h: 8, m: 35, correct: "It is twenty-five to nine", options: ["It is twenty-five to nine", "It is twenty-five past eight", "It is thirty-five past eight"] }
+];
+let timeIdx = 0;
+
+function showThemes() {
+  showScreen('englishThemesScreen');
+  const container = document.getElementById('themesContainer'); container.innerHTML = '';
+  Object.entries(THEMES).forEach(([key, t]) => {
+    const btn = document.createElement('button'); btn.className = 'menu-btn'; btn.textContent = t.title;
+    btn.onclick = () => { currentTheme = key; showModes(); };
+    container.appendChild(btn);
+  });
+  const timeBtn = document.createElement('button');
+  timeBtn.className = 'menu-btn'; timeBtn.textContent = 'Время';
+  timeBtn.onclick = () => { showScreen('timeScreen'); loadTimeQuestion(); };
+  container.appendChild(timeBtn);
+}
+
+function loadTimeQuestion() {
+  if (timeIdx >= TIME_QUESTIONS.length) {
+    document.getElementById('timeScreen').innerHTML = `<div class="big-emoji">🏆</div><div class="math-result-title">Ты знаешь время!</div><button class="math-start-btn" onclick="timeIdx=0; loadTimeQuestion()">Ещё раз</button><button class="math-back-btn" onclick="showThemes()">В меню</button>`;
+    return;
+  }
+  const q = TIME_QUESTIONS[timeIdx];
+  document.getElementById('timeText').textContent = q.time;
+  document.getElementById('timeMsg').textContent = '';
+
+  const clockFace = document.querySelector('#timeScreen .clock-face');
+  clockFace.querySelectorAll('.clock-numbers, .clock-minutes').forEach(el => el.remove());
+  const numContainer = document.createElement('div'); numContainer.className = 'clock-numbers';
+  const minContainer = document.createElement('div'); minContainer.className = 'clock-minutes';
+
+  for (let i = 1; i <= 12; i++) {
+    const n = document.createElement('div'); n.className = 'clock-number'; n.textContent = i;
+    const angle = i * 30;
+    n.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-82px) rotate(-${angle}deg)`;
+    numContainer.appendChild(n);
+  }
+  for (let i = 0; i < 12; i++) {
+    const m = document.createElement('div'); m.className = 'clock-minute'; m.textContent = i * 5;
+    const angle = i * 30;
+    m.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-110px) rotate(-${angle}deg)`;
+    minContainer.appendChild(m);
+  }
+  clockFace.appendChild(numContainer);
+  clockFace.appendChild(minContainer);
+
+  const hourAngle = (q.h % 12) * 30 + (q.m / 60) * 30;
+  const minuteAngle = q.m * 6;
+  document.getElementById('hourHand').style.transform = `rotate(${hourAngle}deg)`;
+  document.getElementById('minuteHand').style.transform = `rotate(${minuteAngle}deg)`;
+
+  const container = document.getElementById('timeOptions'); container.innerHTML = '';
+  const opts = [...q.options].sort(() => Math.random() - 0.5);
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o;
+    b.style.fontSize = '16px';
+    b.onclick = () => {
+      if (o === q.correct) {
+        b.classList.add('correct'); ding(); confetti();
+        document.getElementById('timeMsg').className = 'msg good'; document.getElementById('timeMsg').textContent = '🎉 Правильно!';
+        setTimeout(() => { timeIdx++; loadTimeQuestion(); }, 1500);
+      } else {
+        b.classList.add('wrong'); document.getElementById('timeMsg').className = 'msg bad'; document.getElementById('timeMsg').textContent = 'Не совсем. Посмотри на циферблат!';
+      }
+    };
+    container.appendChild(b);
+  });
+}
+
+// ===================== ЧТЕНИЕ 1 КЛАСС =====================
+function showReadingMenu() {
+  document.getElementById('readingMenu').style.display = 'block';
+  document.getElementById('readingAudioScreen').style.display = 'none';
+  document.getElementById('readingWriteScreen').style.display = 'none';
+}
+function startReadingGame() {
+  document.getElementById('readingMenu').style.display = 'none';
+  document.getElementById('readingAudioScreen').style.display = 'block';
+  const opts = document.getElementById('readingOptions'), msg = document.getElementById('readingMsg'), play = document.getElementById('playRussianWord');
+  opts.innerHTML = ''; msg.textContent = '';
+  const shuf = [...RU_WORDS].sort(() => Math.random() - 0.5);
+  const target = shuf[0], options = shuf.slice(0, 3).sort(() => Math.random() - 0.5);
+  setTimeout(() => speak(target, play), 300); play.onclick = () => speak(target, play);
+  let answered = false;
+  options.forEach(w => {
+    const b = document.createElement('button'); b.className = 'reading-btn'; b.textContent = w;
+    b.onclick = () => {
+      if (answered) return;
+      if (w === target) { answered = true; b.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Правильно!'; ding(); confetti(); setTimeout(startReadingGame, 1500); }
+      else { b.classList.add('wrong'); msg.className = 'msg bad'; msg.textContent = 'Ой, не это. Послушай еще!'; setTimeout(() => b.classList.remove('wrong'), 500); }
+    };
+    opts.appendChild(b);
+  });
+}
+let currentWriteWord = '';
+function startWritingGame() {
+  document.getElementById('readingMenu').style.display = 'none';
+  document.getElementById('readingWriteScreen').style.display = 'block';
+  document.getElementById('readingWriteMsg').textContent = '';
+  document.getElementById('readingWriteInput').value = '';
+  currentWriteWord = RU_WORDS[Math.floor(Math.random() * RU_WORDS.length)];
+  const playBtn = document.getElementById('playRussianWriteWord');
+  setTimeout(() => speak(currentWriteWord, playBtn), 300);
+  playBtn.onclick = () => speak(currentWriteWord, playBtn);
+  document.getElementById('readingWriteInput').focus();
+}
+function checkReadingWrite() {
+  const inp = document.getElementById('readingWriteInput');
+  const msg = document.getElementById('readingWriteMsg');
+  if (inp.value.trim().toUpperCase() === currentWriteWord) {
+    msg.className = 'msg good'; msg.textContent = '🎉 Молодец! Правильно!'; ding(); confetti();
+    setTimeout(startWritingGame, 1500);
+  } else {
+    msg.className = 'msg bad'; msg.textContent = 'Почти! Послушай еще раз и попробуй снова.';
+    inp.style.borderColor = '#e53935'; setTimeout(() => inp.style.borderColor = '', 500);
+  }
+}
+
+// ===================== АНГЛИЙСКИЙ: ИГРЫ =====================
+function showModes() {
+  showScreen('englishModesScreen');
+  const container = document.getElementById('modesContainer'); container.innerHTML = '';
+  MODES.forEach(m => {
+    const btn = document.createElement('button'); btn.className = 'menu-btn'; btn.textContent = m.title;
+    btn.onclick = () => {
+      mode = m.id; document.getElementById('englishHeaderTitle').textContent = THEMES[currentTheme].title;
+      showScreen('appScreen'); updProgress(); render();
+    };
+    container.appendChild(btn);
+  });
+}
+function render() {
+  if (mode === 'cards') renderCards();
+  if (mode === 'build') renderBuild(0);
+  if (mode === 'write') renderWrite(0);
+  if (mode === 'match') renderMatch();
+  if (mode === 'audio') renderAudio();
+}
+function renderCompleteScreen(nextAction) {
+  panel.innerHTML = `<div class="big-emoji">🏆</div><div class="word" style="color:#2e7d32; margin-top:20px;">Тема пройдена!</div><div class="translate">Ты выучил все слова в этой теме.</div><button class="btn" onclick="showModes()">Выбрать другой тренажер</button><button class="btn orange" onclick="${nextAction}">Ещё раз</button>`;
+}
+function exampleBlockHtml() { return '<div class="example-card" id="phraseBox"><div class="example-title">📝 Пример</div><div class="example-text"></div><div class="example-tr"></div><button class="example-btn">🔊 Прослушать фразу</button></div>'; }
+
+function renderCards() {
+  const list = words();
+  panel.innerHTML = '<div class="hint-line">🔊 Нажми на картинку, чтобы услышать.</div>';
+  list.forEach(w => {
+    const card = document.createElement('div'); card.className = 'card-item';
+    const phraseHtml = w.phrase ? '<div class="card-phrase"><div class="phrase-text">' + w.phrase + '</div><button class="phrase-btn">🔊</button></div>' : '';
+    card.innerHTML = '<div class="emoji-img">' + w.emoji + '</div><div class="word">' + w.en + '</div><div class="details" style="display:none"><div class="translate">' + w.ru + (w.tr ? ' — ' + w.tr : '') + '</div>' + phraseHtml + '</div>';
+    card.querySelector('.emoji-img').addEventListener('click', (e) => { e.stopPropagation(); speak(w.en, e.target); });
+    const pb = card.querySelector('.phrase-btn'); if (pb) pb.addEventListener('click', (e) => { e.stopPropagation(); speak(w.phrase, e.target); });
+    card.addEventListener('click', () => { const d = card.querySelector('.details'); d.style.display = d.style.display === 'none' ? 'block' : 'none'; });
+    panel.appendChild(card);
+  });
+}
+
+function renderBuild(idx) {
+  if (learned().size === words().length) { renderCompleteScreen('renderBuild(0)'); return; }
+  const list = words(), w = list[idx], target = w.en;
+  panel.innerHTML = '<div class="hint-line">Собери слово: «' + w.ru + '»</div><div class="big-emoji">' + w.emoji + '</div><div class="slots" id="slots"></div><div class="letters" id="letters"></div><div class="msg" id="msg"></div>' + exampleBlockHtml();
+  const slotsBox = panel.querySelector('#slots'), lbox = panel.querySelector('#letters'), msg = panel.querySelector('#msg');
+  const slots = [];
+  for (let i = 0; i < target.length; i++) { const s = document.createElement('div'); s.className = 'slot'; slotsBox.appendChild(s); slots.push(s); }
+  let pos = 0;
+  const pool = target.split('').sort(() => Math.random() - 0.5);
+  pool.forEach(ch => {
+    const c = document.createElement('button'); c.className = 'chip'; c.textContent = ch;
+    c.onclick = () => {
+      if (ch === target[pos]) {
+        c.classList.add('used'); slots[pos].textContent = ch; pos++;
+        if (pos === target.length) {
+          msg.className = 'msg good'; msg.textContent = '🎉 Правильно!'; ding(); confetti(); speak(w.en);
+          learned().add(w.en); updProgress();
+          if (!checkThemeComplete()) setTimeout(()=>renderBuild((idx+1)%list.length), 1500);
+          else setTimeout(()=>renderCompleteScreen('renderBuild(0)'), 1500);
+        }
+      } else { c.classList.add('wrong'); msg.className = 'msg bad'; msg.textContent = 'Ой!'; addWrong(); setTimeout(() => c.classList.remove('wrong'), 350); }
+    };
+    lbox.appendChild(c);
+  });
+}
+
+function renderWrite(idx) {
+  if (learned().size === words().length) { renderCompleteScreen('renderWrite(0)'); return; }
+  const list = words(), w = list[idx];
+  panel.innerHTML = '<div class="hint-line">Напиши по-английски: «' + w.ru + '»</div><div class="big-emoji">' + w.emoji + '</div><input class="type" id="inp" autocomplete="off"><div class="msg" id="msg"></div>' + exampleBlockHtml();
+  const inp = panel.querySelector('#inp'), msg = panel.querySelector('#msg');
+  inp.focus(); inp.onkeydown = (e) => { if (e.key === 'Enter') check(); };
+  function check() {
+    if (inp.value.trim().toLowerCase() === w.en) {
+      msg.className = 'msg good'; msg.textContent = '🎉 Отлично!'; ding(); confetti(); speak(w.en);
+      learned().add(w.en); updProgress();
+      if (!checkThemeComplete()) setTimeout(()=>renderWrite((idx+1)%list.length), 1500);
+      else setTimeout(()=>renderCompleteScreen('renderWrite(0)'), 1500);
+    } else { msg.className = 'msg bad'; msg.textContent = 'Почти!'; addWrong(); inp.classList.add('wrong'); setTimeout(() => inp.classList.remove('wrong'), 400); }
+  }
+  const btn = document.createElement('button'); btn.className='btn'; btn.textContent='Проверить'; btn.onclick=check; panel.appendChild(btn);
+}
+
+function renderMatch() {
+  const list = words();
+  panel.innerHTML = '<div class="hint-line">Найди пары!</div><div class="match-grid" id="mg"></div>';
+  const mg = panel.querySelector('#mg');
+  let sel1 = null, sel2 = null, done = 0;
+  const en = list.map((w,i)=>({txt:w.en,id:i,lang:'en'})).sort(()=>Math.random()-0.5);
+  const ru = list.map((w,i)=>({txt:w.ru,id:i,lang:'ru'})).sort(()=>Math.random()-0.5);
+  function mk(d) {
+    const c = document.createElement('button'); c.className='mcard'; c.textContent=d.txt; c.dataset.id=d.id; c.dataset.lang=d.lang;
+    c.onclick = () => {
+      if (c.classList.contains('done')) return;
+      if (d.lang === 'en') { mg.querySelectorAll('[data-lang="en"]').forEach(x=>x.classList.remove('sel')); c.classList.add('sel'); sel1 = c; speak(d.txt); }
+      else { mg.querySelectorAll('[data-lang="ru"]').forEach(x=>x.classList.remove('sel')); c.classList.add('sel'); sel2 = c; }
+      if (sel1 && sel2) {
+        if (sel1.dataset.id === sel2.dataset.id) {
+          sel1.classList.add('done'); sel2.classList.add('done'); sel1=sel2=null; done++; ding(); learned().add(list[d.id].en); updProgress();
+          if(done === list.length) setTimeout(()=>renderCompleteScreen('renderMatch()'), 1000);
+        }
+        else { addWrong(); setTimeout(()=>{sel1.classList.remove('sel'); sel2.classList.remove('sel'); sel1=sel2=null;},500); }
+      }
+    };
+    return c;
+  }
+  for(let i=0; i<list.length; i++) { mg.appendChild(mk(en[i])); mg.appendChild(mk(ru[i])); }
+}
+
+function renderAudio() {
+  if (learned().size === words().length) { renderCompleteScreen('renderAudio()'); return; }
+  const list = words();
+  const target = list[Math.floor(Math.random() * list.length)];
+  let opts = [target];
+  while (opts.length < 3) { const f = list[Math.floor(Math.random() * list.length)]; if (!opts.find(o => o.en === f.en)) opts.push(f); }
+  opts.sort(() => Math.random() - 0.5);
+  panel.innerHTML = '<div class="hint-line">Прочитай слово и выбери правильную карточку:</div><div class="word" style="font-size:48px; margin:20px 0;">' + target.en + '</div><div class="audio-grid" id="audioOpts"></div><div class="msg" id="msg"></div>';
+  const container = panel.querySelector('#audioOpts'), msg = panel.querySelector('#msg');
+  let answered = false;
+  opts.forEach(o => {
+    const card = document.createElement('div'); card.className = 'audio-card';
+    card.innerHTML = `<button class="audio-sound-btn" type="button">🔊</button><div class="audio-card-text">Выбрать</div>`;
+    const soundBtn = card.querySelector('.audio-sound-btn');
+    soundBtn.onclick = (e) => { e.stopPropagation(); speak(o.en, soundBtn); };
+    card.onclick = () => {
+      if (answered) return;
+      if (o.en === target.en) {
+        answered = true; card.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Правильно!';
+        ding(); learned().add(target.en); updProgress();
+        if (!checkThemeComplete()) setTimeout(() => { if (mode === 'audio') renderAudio(); }, 1500);
+        else setTimeout(()=>renderCompleteScreen('renderAudio()'), 1500);
+      } else { card.classList.add('wrong'); msg.className = 'msg bad'; msg.textContent = 'Нет, послушай еще раз.'; addWrong(); setTimeout(() => card.classList.remove('wrong'), 500); }
+    };
+    container.appendChild(card);
+  });
+}
+
+// ===================== МАТЕМАТИКА 1 КЛАСС =====================
+let sostavScore = 0, sostavQIdx = 0, sostavTargetNum = 5;
+const SOSTAV_PAIRS = {
+  5: [[1,4],[2,3],[3,2],[4,1],[5,0],[0,5]],
+  6: [[1,5],[2,4],[3,3],[4,2],[5,1],[6,0],[0,6]],
+  7: [[1,6],[2,5],[3,4],[4,3],[5,2],[6,1],[7,0],[0,7]],
+  8: [[1,7],[2,6],[3,5],[4,4],[5,3],[6,2],[7,1],[8,0],[0,8]],
+  9: [[1,8],[2,7],[3,6],[4,5],[5,4],[6,3],[7,2],[8,1],[9,0],[0,9]]
+};
+
+function showSostavAll() {
+  document.getElementById('math1Menu').style.display = 'none';
+  document.getElementById('sostavAllScreen').style.display = 'block';
+  const grid = document.getElementById('sostavAllGrid');
+  grid.innerHTML = '';
+  [5,6,7,8,9].forEach(n => {
+    const col = document.createElement('div');
+    col.className = 'sostav-all-col';
+    let html = '<div class="sostav-all-col-title">Число ' + n + '</div>';
+    SOSTAV_PAIRS[n].forEach(([a,b]) => {
+      html += '<div class="sostav-all-row">' + a + ' + ' + b + ' = <b>' + (a+b) + '</b></div>';
+    });
+    col.innerHTML = html;
+    col.onclick = () => startSostavTarget(n);
+    grid.appendChild(col);
+  });
+}
+
+function startSostavTarget(num) {
+  sostavTargetNum = num;
+  document.getElementById('sostavAllScreen').style.display = 'none';
+  document.getElementById('sostavScreen').style.display = 'block';
+  sostavScore = 0; sostavQIdx = 0;
+  document.getElementById('sostavScoreText').textContent = '0';
+  document.getElementById('sostavTarget').textContent = num;
+  nextSostavTask();
+}
+
+function nextSostavTask() {
+  sostavQIdx++; document.getElementById('sostavProgress').textContent = sostavQIdx;
+  document.getElementById('sostavMsg').textContent = ''; document.getElementById('sostavPraise').classList.remove('show');
+  document.getElementById('sostavTarget').textContent = sostavTargetNum;
+
+  const pairs = SOSTAV_PAIRS[sostavTargetNum];
+  const selectedCorrect = pairs.sort(() => Math.random() - 0.5).slice(0, 4);
+  const wrongPairs = [];
+  while (wrongPairs.length < 3) {
+    const a = Math.floor(Math.random() * 8) + 1;
+    const b = Math.floor(Math.random() * 8) + 1;
+    if (a + b !== sostavTargetNum) wrongPairs.push([a, b]);
+  }
+  const allOptions = [...selectedCorrect, ...wrongPairs].sort(() => Math.random() - 0.5);
+  const container = document.getElementById('sostavOptions'); container.innerHTML = '';
+  allOptions.forEach(([a, b]) => {
+    const label = document.createElement('label'); label.className = 'sostav-item';
+    label.innerHTML = `<input type="checkbox" value="${a}+${b}"> ${a} + ${b}`;
+    const cb = label.querySelector('input'); cb.onchange = () => { label.classList.toggle('selected', cb.checked); };
+    container.appendChild(label);
+  });
+  document.getElementById('sostavCheckBtn').onclick = () => {
+    const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+    let allCorrect = true;
+    checkboxes.forEach(cb => { const [a, b] = cb.value.split('+').map(Number); if (cb.checked !== (a + b === sostavTargetNum)) allCorrect = false; });
+    const msg = document.getElementById('sostavMsg');
+    if (allCorrect) {
+      msg.className = 'msg good'; msg.textContent = '🎉 Правильно!'; ding(); sostavScore++;
+      document.getElementById('sostavScoreText').textContent = sostavScore;
+      if ([5, 7, 10].includes(sostavScore)) {
+        const praise = document.getElementById('sostavPraise');
+        praise.textContent = sostavScore === 10 ? '🏆 Просто молодчина!' : (sostavScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
+        praise.classList.add('show'); if (sostavScore === 10) confetti();
+      }
+      setTimeout(nextSostavTask, 1500);
+    } else { msg.className = 'msg bad'; msg.textContent = 'Есть ошибки! Проверь ещё раз.'; }
+  };
+}
+
+let sravniAnswer = '', sravniIdx = 0, sravniScore = 0;
+
+function startSravni() {
+  document.getElementById('math1Menu').style.display = 'none';
+  document.getElementById('sravniScreen').style.display = 'block';
+  sravniIdx = 0; sravniScore = 0;
+  document.getElementById('sravniScore').textContent = '0';
+  document.getElementById('sravniMsg').textContent = '';
+  generateSravni();
+}
+
+function generateSravni() {
+  sravniIdx++;
+  document.getElementById('sravniProgress').textContent = sravniIdx;
+  document.getElementById('sravniMsg').textContent = '';
+  document.getElementById('sravniPraise').classList.remove('show');
+  const type = Math.random() > 0.5; let left, right;
+  if (type) {
+    left = Math.floor(Math.random() * 10) + 1; right = Math.floor(Math.random() * 10) + 1;
+    document.getElementById('sravniTask').textContent = `${left} ? ${right}`;
+    sravniAnswer = left < right ? '<' : (left > right ? '>' : '=');
+  } else {
+    const a = Math.floor(Math.random() * 5) + 1, b = Math.floor(Math.random() * 5) + 1, sum = a + b;
+    left = Math.floor(Math.random() * 10) + 1;
+    if (Math.random() > 0.5) { document.getElementById('sravniTask').textContent = `${left} ? ${a} + ${b}`; sravniAnswer = left < sum ? '<' : (left > sum ? '>' : '='); }
+    else { document.getElementById('sravniTask').textContent = `${a} + ${b} ? ${left}`; sravniAnswer = sum < left ? '<' : (sum > left ? '>' : '='); }
+  }
+}
+
+function checkSravni(sign) {
+  const msg = document.getElementById('sravniMsg');
+  if (sign === sravniAnswer) {
+    msg.className = 'msg good'; msg.textContent = '🎉 Правильно!';
+    ding(); confetti();
+    sravniScore++;
+    document.getElementById('sravniScore').textContent = sravniScore;
+    if ([5, 7, 10].includes(sravniScore)) {
+      const p = document.getElementById('sravniPraise');
+      p.textContent = sravniScore === 10 ? '🏆 Просто молодчина!' : (sravniScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
+      p.classList.add('show');
+      if (sravniScore === 10) confetti();
+    }
+    setTimeout(() => generateSravni(), 1500);
+  } else {
+    msg.className = 'msg bad'; msg.textContent = 'Ой, не правильно.';
+    setTimeout(() => { msg.textContent = ''; }, 1500);
+  }
+}
+
+// ===================== ТРЕНИРОВКА НА 3 =====================
+const DRILL3 = [
+  { a: 1, op: '+', b: 3, ans: 4 }, { a: 10, op: '-', b: 3, ans: 7 },
+  { a: 2, op: '+', b: 3, ans: 5 }, { a: 9, op: '-', b: 3, ans: 6 },
+  { a: 3, op: '+', b: 3, ans: 6 }, { a: 8, op: '-', b: 3, ans: 5 },
+  { a: 4, op: '+', b: 3, ans: 7 }, { a: 7, op: '-', b: 3, ans: 4 },
+  { a: 5, op: '+', b: 3, ans: 8 }, { a: 6, op: '-', b: 3, ans: 3 },
+  { a: 7, op: '+', b: 3, ans: 10 }, { a: 6, op: '+', b: 3, ans: 9 },
+  { a: 5, op: '-', b: 3, ans: 2 }, { a: 8, op: '+', b: 3, ans: 11 },
+  { a: 4, op: '-', b: 3, ans: 1 }, { a: 3, op: '-', b: 3, ans: 0 },
+  { a: 7, op: '-', b: 3, ans: 4 }
+];
+let d3Idx = 0, d3Score = 0, d3Locked = false;
+
+function startDrill3() {
+  document.getElementById('math1Menu').style.display = 'none';
+  document.getElementById('drill3Screen').style.display = 'block';
+  d3Idx = 0; d3Score = 0;
+  document.getElementById('d3Total').textContent = DRILL3.length;
+  document.getElementById('d3Score').textContent = '0';
+  loadDrill3();
+}
+
+function loadDrill3() {
+  if (d3Idx >= DRILL3.length) {
+    document.getElementById('drill3Screen').innerHTML = `
+      <div class="big-emoji">🏆</div>
+      <div class="math-result-title">Отлично! Тренировка на 3 пройдена!</div>
+      <div class="math-result-score">Правильно: ${d3Score} из ${DRILL3.length}</div>
+      <button class="math-start-btn" onclick="startDrill3()">Ещё раз</button>
+      <button class="math-back-btn" onclick="backToMath1Menu()">← В меню</button>`;
+    return;
+  }
+  d3Locked = false;
+  document.getElementById('d3Praise').classList.remove('show');
+  document.getElementById('d3Progress').textContent = d3Idx + 1;
+  const q = DRILL3[d3Idx];
+  document.getElementById('d3Task').textContent = `${q.a} ${q.op} ${q.b} = ?`;
+
+  const opts = [q.ans];
+  while (opts.length < 4) {
+    let f = Math.max(0, q.ans + Math.floor(Math.random() * 7) - 3);
+    if (!opts.includes(f)) opts.push(f);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  const box = document.getElementById('d3Options'); box.innerHTML = '';
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o;
+    b.onclick = () => checkDrill3(o, q.ans, b);
+    box.appendChild(b);
+  });
+}
+
+function checkDrill3(u, correct, btn) {
+  if (d3Locked) return;
+  d3Locked = true;
+  if (u === correct) {
+    btn.classList.add('correct');
+    d3Score++;
+    document.getElementById('d3Score').textContent = d3Score;
+    ding();
+    if ([5, 7, 10].includes(d3Score)) {
+      const el = document.getElementById('d3Praise');
+      el.textContent = d3Score === 10 ? '🏆 Просто молодчина!' : (d3Score === 7 ? '🌟 Умница!' : '👍 Молодец!');
+      el.classList.add('show');
+      if (d3Score === 10) confetti();
+    }
+    setTimeout(() => { d3Idx++; loadDrill3(); }, 1000);
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('#d3Options .math-option-btn').forEach(x => {
+      if (parseInt(x.textContent) === correct) x.classList.add('correct');
+    });
+    setTimeout(() => { d3Idx++; loadDrill3(); }, 1500);
+  }
+}
+
+// ===================== МАТЕМАТИКА 4 КЛАСС =====================
+let mathOp = 'mul', mathLvl = 2, mathMode = 'train';
+let mathAns = 0, mathScore = 0, mathQIdx = 0, mathIsAns = false;
+const M_SIZE = 10;
+(function initMathLevels() {
+  const grid = document.getElementById('mathLevelGrid');
+  for (let i = 2; i <= 9; i++) { const b = document.createElement('button'); b.className = 'math-level-btn' + (i === 2 ? ' selected' : ''); b.textContent = i; b.onclick = () => { mathLvl = i; document.querySelectorAll('.math-level-btn').forEach(x => x.classList.remove('selected')); b.classList.add('selected'); }; grid.appendChild(b); }
+})();
+function showMathScreen(n) {
+  document.getElementById('mathAllTableScreen').style.display = n === 'alltable' ? 'block' : 'none';
+  document.getElementById('mathStartScreen').style.display = n === 'levels' ? 'block' : 'none';
+  document.getElementById('mathGameScreen').style.display = n === 'game' ? 'block' : 'none';
+  document.getElementById('mathResultScreen').style.display = n === 'result' ? 'block' : 'none';
+  document.getElementById('mathMatchScreen').style.display = n === 'match' ? 'block' : 'none';
+}
+function buildAllTable() {
+  const box = document.getElementById('mathAllTableGrid'); box.innerHTML = '';
+  for (let l = 2; l <= 9; l++) {
+    let html = '<div class="math-all-col"><div class="math-all-col-title">на ' + l + '</div>';
+    for (let i = 1; i <= 10; i++) {
+      if (mathOp === 'mul') html += '<div class="math-all-row">' + l + ' × ' + i + ' = <b>' + (l * i) + '</b></div>';
+      else html += '<div class="math-all-row">' + (l * i) + ' : ' + l + ' = <b>' + i + '</b></div>';
+    }
+    box.innerHTML += html + '</div>';
+  }
+}
+function startMathGame() { mathScore = 0; mathQIdx = 0; document.getElementById('mathScoreText').textContent = '0'; showMathScreen('game'); genMathTask(); }
+function genMathTask() {
+  mathIsAns = false; document.getElementById('mathPraise').classList.remove('show');
+  document.getElementById('mathProgressText').textContent = mathQIdx + 1;
+  const m = Math.floor(Math.random() * 10) + 1; const isMiss = Math.random() < 0.3; let q = '';
+  if (mathOp === 'mul') {
+    if (!isMiss) { mathAns = mathLvl * m; q = mathLvl + ' × ' + m + ' = ?'; }
+    else if (Math.random() < 0.5) { mathAns = mathLvl; q = '? × ' + m + ' = ' + (mathLvl * m); }
+    else { mathAns = m; q = mathLvl + ' × ? = ' + (mathLvl * m); }
+  } else {
+    if (!isMiss) { mathAns = m; q = (mathLvl * m) + ' : ' + mathLvl + ' = ?'; }
+    else { mathAns = mathLvl; q = (mathLvl * m) + ' : ? = ' + m; }
+  }
+  document.getElementById('mathTaskDisplay').textContent = q;
+  let opts = [mathAns]; while (opts.length < 4) { let f = Math.floor(Math.random() * 10) + 1; if (!opts.includes(f)) opts.push(f); }
+  opts.sort(() => Math.random() - 0.5);
+  const c = document.getElementById('mathOptionsContainer'); c.innerHTML = '';
+  opts.forEach(o => { const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o; b.onclick = () => checkMathAns(o, b); c.appendChild(b); });
+}
+function checkMathAns(u, b) {
+  if (mathIsAns) return; mathIsAns = true;
+  if (u === mathAns) {
+    b.classList.add('correct'); mathScore++; document.getElementById('mathScoreText').textContent = mathScore; ding();
+    if ([5, 7, 10].includes(mathScore)) { const el = document.getElementById('mathPraise'); el.textContent = mathScore === 10 ? '🏆 Просто молодчина!' : (mathScore === 7 ? '🌟 Умница!' : '👍 Молодец!'); el.classList.add('show'); if(mathScore === 10) confetti(); }
+    setTimeout(nextMath, 1000);
+  } else { b.classList.add('wrong'); document.querySelectorAll('.math-option-btn').forEach(x => { if (parseInt(x.textContent) === mathAns) x.classList.add('correct'); }); setTimeout(nextMath, 1600); }
+}
+function nextMath() { mathQIdx++; if (mathQIdx >= M_SIZE) showMathResult(); else genMathTask(); }
+function showMathResult() {
+  const c = mathScore; let e, t;
+  if (c === 10) { e = '🏆'; t = 'Просто молодчина!'; } else if (c >= 7) { e = '🌟'; t = 'Умница!'; } else if (c >= 5) { e = '👍'; t = 'Молодец!'; } else { e = '💪'; t = 'Хорошая попытка!'; }
+  document.getElementById('mathResultEmoji').textContent = e; document.getElementById('mathResultTitle').textContent = t;
+  document.getElementById('mathResultScore').textContent = 'Правильно ' + c + ' из 10.'; showMathScreen('result'); if (c >= 7) confetti();
+}
+function startMathMatch() {
+  const mg = document.getElementById('mathMatchGrid'); const msg = document.getElementById('mathMatchMsg');
+  mg.innerHTML = ''; msg.textContent = '';
+  let selLeft = null, selRight = null, done = 0;
+  const pairs = [], usedAnswers = new Set();
+  while (pairs.length < 5) {
+    const lvl = Math.floor(Math.random() * 8) + 2, mult = Math.floor(Math.random() * 10) + 1;
+    let expr, ans;
+    if (mathOp === 'mul') { expr = lvl + ' × ' + mult; ans = lvl * mult; }
+    else { expr = (lvl * mult) + ' : ' + lvl; ans = mult; }
+    if (!usedAnswers.has(ans)) { usedAnswers.add(ans); pairs.push({ expr, ans, id: pairs.length }); }
+  }
+  const leftCol = pairs.map(p => ({ txt: p.expr, id: p.id, lang: 'en' })).sort(() => Math.random() - 0.5);
+  const rightCol = pairs.map(p => ({ txt: p.ans.toString(), id: p.id, lang: 'ru' })).sort(() => Math.random() - 0.5);
+  function makeCard(data) {
+    const c = document.createElement('button'); c.className = 'mcard'; c.textContent = data.txt;
+    c.dataset.id = data.id; c.dataset.lang = data.lang;
+    c.onclick = () => {
+      if (c.classList.contains('done')) return;
+      if (data.lang === 'en') { mg.querySelectorAll('[data-lang="en"]').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); selLeft = c; }
+      else { mg.querySelectorAll('[data-lang="ru"]').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); selRight = c; }
+      if (selLeft && selRight) {
+        if (selLeft.dataset.id === selRight.dataset.id) {
+          selLeft.classList.add('done'); selRight.classList.add('done'); selLeft.classList.remove('sel'); selRight.classList.remove('sel'); selLeft = selRight = null;
+          done++; ding();
+          if (done === 5) { msg.className = 'msg good'; msg.textContent = '🏆 Все пары найдены! Ты супер!'; confetti(); }
+        } else {
+          msg.className = 'msg bad'; msg.textContent = 'Не эта пара, попробуй ещё!';
+          setTimeout(() => { if (selLeft) selLeft.classList.remove('sel'); if (selRight) selRight.classList.remove('sel'); selLeft = selRight = null; }, 500);
+        }
+      }
+    };
+    return c;
+  }
+  for (let i = 0; i < 5; i++) { mg.appendChild(makeCard(leftCol[i])); mg.appendChild(makeCard(rightCol[i])); }
+}
+
+// ===================== ЗАДАЧИ =====================
+const WORD_PROBLEMS = [
+  { lvl: 1, text: "В одной коробке 6 карандашей. Сколько карандашей в 4 таких коробках?", a: 6, anim: '✏️', animCount: 4, ans: 24 },
+  { lvl: 1, text: "За один день мама печёт 5 пирожков. Сколько пирожков она испечёт за 3 дня?", a: 5, anim: '🥧', animCount: 3, ans: 15 },
+  { lvl: 1, text: "В классе 4 ряда парт, по 6 парт в каждом ряду. Сколько всего парт в классе?", a: 6, anim: '📚', animCount: 4, ans: 24 },
+  { lvl: 2, text: "Купили 3 ручки по 5 рублей и 2 тетради по 10 рублей. Сколько всего денег потратили?", a: 5, anim: '✏️', animCount: 3, ans: 35, options: [35, 25, 40, 30] },
+  { lvl: 2, text: "В саду росло 4 яблони. С каждой собрали по 8 кг яблок. Из 10 кг сварили варенье. Сколько кг яблок осталось?", a: 8, anim: '🍎', animCount: 4, ans: 22, options: [22, 32, 18, 12] },
+  { lvl: 2, text: "На 3 полках по 8 книг. 5 книг взяли почитать. Сколько книг осталось?", a: 8, anim: '📖', animCount: 3, ans: 19, options: [19, 24, 29, 14] },
+  { lvl: 2, text: "В магазине купили 4 альбома по 7 рублей и 1 ручку за 15 рублей. Сколько всего денег заплатили?", a: 7, anim: '🎨', animCount: 4, ans: 43, options: [43, 28, 38, 48] }
+];
+const WP_LEVEL1_COUNT = 3;
+let currentWpIndex = 0, WP_TEMPLATE = '', wpScore = 0;
+
+function showWordProblems() {
+  const scr = document.getElementById('wordProblemsScreen');
+  if (!WP_TEMPLATE) WP_TEMPLATE = scr.innerHTML;
+  scr.innerHTML = WP_TEMPLATE;
+  scr.style.display = 'block';
+  document.getElementById('math4Menu').style.display = 'none';
+  currentWpIndex = 0; wpScore = 0;
+  loadWordProblem();
+}
+
+function loadWordProblem() {
+  const container = document.getElementById('wpOptions'); container.innerHTML = '';
+  document.getElementById('wpMsg').textContent = '';
+  const nextBtn = document.getElementById('wpNextBtn'); if (nextBtn) nextBtn.style.display = 'none';
+  const prob = WORD_PROBLEMS[currentWpIndex];
+  const animBox = document.getElementById('wpAnimation'); animBox.innerHTML = '';
+
+  const lvlTotal = prob.lvl === 1 ? WP_LEVEL1_COUNT : (WORD_PROBLEMS.length - WP_LEVEL1_COUNT);
+  const lvlNum = prob.lvl === 1 ? currentWpIndex + 1 : (currentWpIndex - WP_LEVEL1_COUNT + 1);
+  document.getElementById('wpLevelTitle').textContent = `Уровень ${prob.lvl} · Задача ${lvlNum} из ${lvlTotal} · Правильно: ${wpScore}`;
+
+  for (let i = 0; i < prob.animCount; i++) {
+    const row = document.createElement('div');
+    row.style.display = 'flex'; row.style.gap = '2px'; row.style.marginRight = '10px'; row.style.marginBottom = '10px';
+    for (let j = 0; j < prob.a; j++) {
+      const item = document.createElement('div'); item.className = 'anim-item'; item.textContent = prob.anim;
+      item.style.animationDelay = (i * 0.3 + j * 0.05) + 's'; row.appendChild(item);
+    }
+    animBox.appendChild(row);
+  }
+
+  document.getElementById('wpText').textContent = prob.text;
+
+  let opts = prob.lvl === 1 ? [prob.ans] : [...prob.options];
+  if (prob.lvl === 1) {
+    while (opts.length < 4) { let f = Math.floor(Math.random() * 20) + 10; if (!opts.includes(f)) opts.push(f); }
+  }
+  opts.sort(() => Math.random() - 0.5);
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o;
+    b.onclick = () => checkWpAns(o, prob.ans, b); container.appendChild(b);
+  });
+}
+
+function checkWpAns(u, correct, btn) {
+  if (btn.disabled) return;
+  const msg = document.getElementById('wpMsg');
+  if (u === correct) {
+    btn.classList.add('correct'); msg.className = 'msg good'; msg.textContent = '🎉 Правильно!'; ding(); confetti();
+    wpScore++;
+    const nextBtn = document.getElementById('wpNextBtn');
+    nextBtn.style.display = 'block';
+    nextBtn.onclick = () => {
+      currentWpIndex++;
+      if (currentWpIndex === WP_LEVEL1_COUNT) {
+        document.getElementById('wordProblemsScreen').innerHTML = `
+          <div class="big-emoji">🌟</div>
+          <div class="math-result-title">Уровень 1 пройден!</div>
+          <button class="math-start-btn" onclick="document.getElementById('wordProblemsScreen').innerHTML = WP_TEMPLATE; currentWpIndex = ${WP_LEVEL1_COUNT}; loadWordProblem()">Перейти к Уровню 2</button>
+          <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
+      } else if (currentWpIndex >= WORD_PROBLEMS.length) {
+        document.getElementById('wordProblemsScreen').innerHTML = `
+          <div class="big-emoji">🏆</div><div class="math-result-title">Все задачи решены!</div>
+          <button class="math-start-btn" onclick="showWordProblems()">Ещё раз</button>
+          <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
+      } else {
+        loadWordProblem();
+      }
+    };
+  } else {
+    btn.classList.add('wrong'); btn.disabled = true; msg.className = 'msg bad'; msg.textContent = 'Ой, не правильно. Попробуй ещё.';
+  }
+}
+
+// ===================== МЕРЫ ДЛИНЫ =====================
+const LENGTH_QS = [
+  { lvl: 1, q: "1 м = ? см", ans: 100, opts: [10, 100, 1000, 50] },
+  { lvl: 1, q: "1 дм = ? см", ans: 10, opts: [10, 100, 5, 20] },
+  { lvl: 1, q: "1 м = ? дм", ans: 10, opts: [10, 100, 50, 5] },
+  { lvl: 1, q: "1 см = ? мм", ans: 10, opts: [10, 100, 5, 20] },
+  { lvl: 1, q: "1 км = ? м", ans: 1000, opts: [10, 100, 1000, 500] },
+  { lvl: 2, q: "3 м = ? см", ans: 300, opts: [30, 300, 3000, 100] },
+  { lvl: 2, q: "50 дм = ? м", ans: 5, opts: [5, 50, 500, 10] },
+  { lvl: 2, q: "2 м 40 см = ? см", ans: 240, opts: [24, 204, 240, 2400] },
+  { lvl: 2, q: "1 км 200 м = ? м", ans: 1200, opts: [120, 1200, 1020, 2000] },
+  { lvl: 2, q: "6 дм 5 см = ? см", ans: 65, opts: [56, 65, 605, 15] },
+  { lvl: 3, q: "1 дм² = ? см²", ans: 100, opts: [10, 100, 1000, 20] },
+  { lvl: 3, q: "1 м² = ? дм²", ans: 100, opts: [10, 100, 1000, 10000] },
+  { lvl: 3, q: "1 см² = ? мм²", ans: 100, opts: [10, 100, 1000, 50] },
+  { lvl: 3, q: "1 м² = ? см²", ans: 10000, opts: [100, 1000, 10000, 100000] },
+  { lvl: 3, q: "2 дм² = ? см²", ans: 200, opts: [20, 200, 2000, 100] }
+];
+let lenIdx = 0;
+
+function startLength() {
+  document.getElementById('math4Menu').style.display = 'none';
+  document.getElementById('lengthScreen').style.display = 'block';
+  document.getElementById('lengthRefScreen').style.display = 'block';
+  document.getElementById('lengthQuizScreen').style.display = 'none';
+}
+
+let lenScore = 0;
+
+function startLengthQuiz() {
+  document.getElementById('lengthRefScreen').style.display = 'none';
+  document.getElementById('lengthQuizScreen').style.display = 'block';
+  lenIdx = 0; lenScore = 0;
+  renderLengthQuizUI();
+  loadLengthQ();
+}
+
+function renderLengthQuizUI() {
+  document.getElementById('lengthQuizScreen').innerHTML = `
+    <div class="math-header-info">
+      <span>Уровень <span id="lenLvlTitle">1</span> · Задание <span id="lenProgress">1</span> из <span id="lenTotal">${LENGTH_QS.length}</span></span>
+      <span class="math-score-badge">Правильно: <span id="lenScore">0</span></span>
+    </div>
+    <div class="math-task" id="lengthTask">1 м = ? см</div>
+    <div class="math-options" id="lengthOptions"></div>
+    <div class="math-praise" id="lenPraise"></div>
+    <div class="msg" id="lengthMsg"></div>
+    <div id="lengthControls">
+      <button class="math-back-btn" onclick="showMath4()">← Назад</button>
+    </div>`;
+  document.getElementById('lenScore').textContent = lenScore;
+}
+
+function loadLengthQ() {
+  if (lenIdx >= LENGTH_QS.length) {
+    document.getElementById('lengthQuizScreen').innerHTML = `
+      <div class="big-emoji">🏆</div>
+      <div class="math-result-title">Отлично! Все меры длины и площади пройдены!</div>
+      <div class="math-result-score">Правильно: ${lenScore} из ${LENGTH_QS.length}</div>
+      <button class="math-start-btn" onclick="startLengthQuiz()">Ещё раз</button>
+      <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
+    return;
+  }
+  const q = LENGTH_QS[lenIdx];
+  document.getElementById('lenLvlTitle').textContent = q.lvl;
+  document.getElementById('lenProgress').textContent = lenIdx + 1;
+  document.getElementById('lenTotal').textContent = LENGTH_QS.length;
+  document.getElementById('lenScore').textContent = lenScore;
+  document.getElementById('lengthTask').textContent = q.q;
+  document.getElementById('lengthMsg').textContent = '';
+  document.getElementById('lenPraise').classList.remove('show');
+  const container = document.getElementById('lengthOptions'); container.innerHTML = '';
+  const opts = [...q.opts].sort(() => Math.random() - 0.5);
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o;
+    b.onclick = () => {
+      if (o === q.ans) {
+        b.classList.add('correct'); ding(); confetti();
+        lenScore++;
+        document.getElementById('lenScore').textContent = lenScore;
+        document.getElementById('lengthMsg').className = 'msg good'; document.getElementById('lengthMsg').textContent = '🎉 Правильно!';
+        if ([5, 7, 10].includes(lenScore)) {
+          const p = document.getElementById('lenPraise');
+          p.textContent = lenScore === 10 ? '🏆 Просто молодчина!' : (lenScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
+          p.classList.add('show'); if (lenScore === 10) confetti();
+        }
+        setTimeout(() => {
+          const nextQ = LENGTH_QS[lenIdx + 1];
+          if (nextQ && nextQ.lvl !== q.lvl) {
+            lenIdx++;
+            document.getElementById('lengthQuizScreen').innerHTML = `
+              <div class="big-emoji">🌟</div>
+              <div class="math-result-title">Уровень ${q.lvl} пройден!</div>
+              <button class="math-start-btn" onclick="renderLengthQuizUI(); loadLengthQ()">Перейти к Уровню ${nextQ.lvl}</button>
+              <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
+          } else {
+            lenIdx++;
+            loadLengthQ();
+          }
+        }, 1500);
+      } else {
+        b.classList.add('wrong'); document.getElementById('lengthMsg').className = 'msg bad'; document.getElementById('lengthMsg').textContent = 'Попробуй ещё.';
+      }
+    };
+    container.appendChild(b);
+  });
+}
+
+// ===================== ЧАСЫ (РУССКИЙ) =====================
+const RU_CLOCK_QUESTIONS = [
+  { time: "5:15", correct: "пятнадцать минут шестого / четверть шестого", options: ["пятнадцать минут шестого / четверть шестого", "пятнадцать минут пятого", "без пятнадцати пять"] },
+  { time: "6:50", correct: "без десяти семь", options: ["без десяти семь", "десять минут седьмого", "без десяти шесть"] },
+  { time: "3:30", correct: "половина четвёртого", options: ["половина третьего", "половина четвёртого", "три тридцать"] },
+  { time: "8:00", correct: "восемь часов", options: ["восемь часов", "ровно восемь", "половина восьмого"] },
+  { time: "9:45", correct: "без пятнадцати десять", options: ["без пятнадцати десять", "четверть десятого", "без пятнадцати девять"] },
+  { time: "1:15", correct: "пятнадцать минут второго / четверть второго", options: ["пятнадцать минут второго / четверть второго", "пятнадцать минут первого", "без пятнадцати два"] },
+  { time: "2:30", correct: "половина третьего", options: ["половина третьего", "половина второго", "два тридцать"] },
+  { time: "4:40", correct: "без двадцати пять", options: ["без двадцати пять", "двадцать минут пятого", "без двадцати четыре"] },
+  { time: "7:05", correct: "пять минут восьмого", options: ["пять минут восьмого", "пять минут седьмого", "без пяти восемь"] },
+  { time: "11:55", correct: "без пяти двенадцать", options: ["без пяти двенадцать", "пять минут двенадцатого", "без пяти одиннадцать"] },
+  { time: "12:00", correct: "двенадцать часов", options: ["двенадцать часов", "ровно полдень", "половина двенадцатого"] },
+  { time: "6:20", correct: "двадцать минут седьмого", options: ["двадцать минут седьмого", "двадцать минут шестого", "без двадцати семь"] },
+  { time: "9:10", correct: "десять минут десятого", options: ["десять минут десятого", "десять минут девятого", "без десяти десять"] },
+  { time: "3:45", correct: "без пятнадцати четыре", options: ["без пятнадцати четыре", "четверть четвёртого", "без пятнадцати три"] }
+];
+let ruClockIdx = 0;
+
+function showClockRussian() {
+  document.getElementById('math4Menu').style.display = 'none';
+  document.getElementById('clockRussianScreen').style.display = 'block';
+  ruClockIdx = 0;
+  loadRuClockQ();
+}
+
+function loadRuClockQ() {
+  if (ruClockIdx >= RU_CLOCK_QUESTIONS.length) {
+    document.getElementById('clockRussianScreen').innerHTML = `<div class="big-emoji">🏆</div><div class="math-result-title">Отлично! Ты знаешь часы!</div><button class="math-start-btn" onclick="ruClockIdx=0; loadRuClockQ()">Ещё раз</button><button class="math-back-btn" onclick="showMath4()">В меню</button>`;
+    return;
+  }
+  const q = RU_CLOCK_QUESTIONS[ruClockIdx];
+  document.getElementById('ruClockDigital').textContent = q.time;
+  document.getElementById('ruClockMsg').textContent = '';
+
+  const clockFace = document.querySelector('#clockRussianScreen .clock-face');
+  clockFace.querySelectorAll('.clock-numbers, .clock-minutes').forEach(el => el.remove());
+  const numContainer = document.createElement('div'); numContainer.className = 'clock-numbers';
+  const minContainer = document.createElement('div'); minContainer.className = 'clock-minutes';
+
+  for (let i = 1; i <= 12; i++) {
+    const n = document.createElement('div'); n.className = 'clock-number'; n.textContent = i;
+    const angle = i * 30;
+    n.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-82px) rotate(-${angle}deg)`;
+    numContainer.appendChild(n);
+  }
+  for (let i = 0; i < 12; i++) {
+    const m = document.createElement('div'); m.className = 'clock-minute'; m.textContent = i * 5;
+    const angle = i * 30;
+    m.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-110px) rotate(-${angle}deg)`;
+    minContainer.appendChild(m);
+  }
+  clockFace.appendChild(numContainer);
+  clockFace.appendChild(minContainer);
+
+  const [h, m] = q.time.split(':').map(Number);
+  const hourAngle = (h % 12) * 30 + (m / 60) * 30;
+  const minuteAngle = m * 6;
+  document.getElementById('ruHourHand').style.transform = `rotate(${hourAngle}deg)`;
+  document.getElementById('ruMinuteHand').style.transform = `rotate(${minuteAngle}deg)`;
+
+  const container = document.getElementById('ruClockOptions'); container.innerHTML = '';
+  const opts = [...q.options].sort(() => Math.random() - 0.5);
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o;
+    b.style.fontSize = '16px';
+    b.onclick = () => {
+      if (o === q.correct) {
+        b.classList.add('correct'); ding(); confetti();
+        document.getElementById('ruClockMsg').className = 'msg good'; document.getElementById('ruClockMsg').textContent = '🎉 Правильно!';
+        setTimeout(() => { ruClockIdx++; loadRuClockQ(); }, 1500);
+      } else {
+        b.classList.add('wrong'); document.getElementById('ruClockMsg').className = 'msg bad'; document.getElementById('ruClockMsg').textContent = 'Попробуй ещё.';
+      }
+    };
+    container.appendChild(b);
+  });
+}
+
+// ===================== ЗАПУСК =====================
+document.getElementById('testVoice').onclick = () => { localStorage.setItem('tts_voice_name', document.getElementById('voiceSelect').value); speak('cat, dog'); };
+document.getElementById('voiceSelect').onchange = () => { localStorage.setItem('tts_voice_name', document.getElementById('voiceSelect').value); speak('bird'); };
+document.querySelectorAll('.math-toggle-btn[data-op]').forEach(btn => { btn.onclick = () => { mathOp = btn.dataset.op; document.querySelectorAll('.math-toggle-btn[data-op]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); buildAllTable(); }; });
+document.querySelectorAll('.math-toggle-btn[data-mode]').forEach(btn => { btn.onclick = () => { mathMode = btn.dataset.mode; document.querySelectorAll('.math-toggle-btn[data-mode]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); document.getElementById('mathStartBtn').textContent = mathMode === 'train' ? 'Начать тренировку' : 'Начать игру'; }; });
+document.getElementById('mathAllStartBtn').onclick = () => showMathScreen('levels');
+document.getElementById('mathLevelsBackToTable').onclick = () => showMathScreen('alltable');
+document.getElementById('mathStartBtn').onclick = () => { if (mathMode === 'train') startMathGame(); else { startMathMatch(); showMathScreen('match'); } };
+document.getElementById('mathGameAbort').onclick = () => showMathScreen('levels');
+document.getElementById('mathRestartBtn').onclick = startMathGame;
+document.getElementById('mathResultBackBtn').onclick = () => showMathScreen('levels');
+document.getElementById('mathMatchBackBtn').onclick = () => showMathScreen('levels');
+
+initVoices();
+showScreen('gradeScreen');
