@@ -277,12 +277,23 @@ function showPropisiScreen() {
 }
 // ===================== ВРЕМЯ (TIME) =====================
 const TIME_QUESTIONS = [
+ const TIME_QUESTIONS = [
   { time: "5:15", h: 5, m: 15, correct: "It is quarter past five", options: ["It is quarter past five", "It is quarter to five", "It is half past five"] },
   { time: "6:50", h: 6, m: 50, correct: "It is ten to seven", options: ["It is ten past six", "It is ten to seven", "It is half past six"] },
   { time: "3:30", h: 3, m: 30, correct: "It is half past three", options: ["It is half past three", "It is half to three", "It is quarter past three"] },
   { time: "8:00", h: 8, m: 0, correct: "It is eight o'clock", options: ["It is eight o'clock", "It is eight hours", "It is half past eight"] },
   { time: "9:45", h: 9, m: 45, correct: "It is quarter to ten", options: ["It is quarter to ten", "It is quarter past nine", "It is fifteen to nine"] },
-  { time: "2:20", h: 2, m: 20, correct: "It is twenty past two", options: ["It is twenty past two", "It is twenty to two", "It is half past two"] }
+  { time: "2:20", h: 2, m: 20, correct: "It is twenty past two", options: ["It is twenty past two", "It is twenty to two", "It is half past two"] },
+  { time: "1:00", h: 1, m: 0, correct: "It is one o'clock", options: ["It is one o'clock", "It is one hour", "It is half past one"] },
+  { time: "4:15", h: 4, m: 15, correct: "It is quarter past four", options: ["It is quarter past four", "It is quarter to four", "It is fifteen to four"] },
+  { time: "7:30", h: 7, m: 30, correct: "It is half past seven", options: ["It is half past seven", "It is half to seven", "It is thirty past seven"] },
+  { time: "10:40", h: 10, m: 40, correct: "It is twenty to eleven", options: ["It is twenty to eleven", "It is twenty past ten", "It is forty past ten"] },
+  { time: "11:55", h: 11, m: 55, correct: "It is five to twelve", options: ["It is five to twelve", "It is five past eleven", "It is eleven fifty-five to twelve"] },
+  { time: "2:45", h: 2, m: 45, correct: "It is quarter to three", options: ["It is quarter to three", "It is quarter past two", "It is fifteen to two"] },
+  { time: "6:10", h: 6, m: 10, correct: "It is ten past six", options: ["It is ten past six", "It is ten to six", "It is ten past seven"] },
+  { time: "12:00", h: 12, m: 0, correct: "It is twelve o'clock", options: ["It is twelve o'clock", "It is twelve hours", "It is zero o'clock"] },
+  { time: "3:05", h: 3, m: 5, correct: "It is five past three", options: ["It is five past three", "It is five to three", "It is three past five"] },
+  { time: "8:35", h: 8, m: 35, correct: "It is twenty-five to nine", options: ["It is twenty-five to nine", "It is twenty-five past eight", "It is thirty-five past eight"] }
 ];
 let timeIdx = 0;
 
