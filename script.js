@@ -545,23 +545,57 @@ function renderAudio() {
 }
 
 // ===================== МАТЕМАТИКА 1 КЛАСС =====================
+// ===================== МАТЕМАТИКА 1 КЛАСС =====================
 let sostavScore = 0, sostavQIdx = 0, sostavTargetNum = 5;
-function startSostav() {
+const SOSTAV_PAIRS = {
+  5: [[1,4],[2,3],[3,2],[4,1],[5,0],[0,5]],
+  6: [[1,5],[2,4],[3,3],[4,2],[5,1],[6,0],[0,6]],
+  7: [[1,6],[2,5],[3,4],[4,3],[5,2],[6,1],[7,0],[0,7]],
+  8: [[1,7],[2,6],[3,5],[4,4],[5,3],[6,2],[7,1],[8,0],[0,8]],
+  9: [[1,8],[2,7],[3,6],[4,5],[5,4],[6,3],[7,2],[8,1],[9,0],[0,9]]
+};
+
+function showSostavAll() {
   document.getElementById('math1Menu').style.display = 'none';
+  document.getElementById('sostavAllScreen').style.display = 'block';
+  const grid = document.getElementById('sostavAllGrid');
+  grid.innerHTML = '';
+  [5,6,7,8,9].forEach(n => {
+    const col = document.createElement('div');
+    col.className = 'sostav-all-col';
+    let html = '<div class="sostav-all-col-title">Число ' + n + '</div>';
+    SOSTAV_PAIRS[n].forEach(([a,b]) => {
+      html += '<div class="sostav-all-row">' + a + ' + ' + b + ' = <b>' + (a+b) + '</b></div>';
+    });
+    col.innerHTML = html;
+    col.onclick = () => startSostavTarget(n);
+    grid.appendChild(col);
+  });
+}
+
+function startSostavTarget(num) {
+  sostavTargetNum = num;
+  document.getElementById('sostavAllScreen').style.display = 'none';
   document.getElementById('sostavScreen').style.display = 'block';
-  sostavScore = 0; sostavQIdx = 0; document.getElementById('sostavScoreText').textContent = '0';
+  sostavScore = 0; sostavQIdx = 0;
+  document.getElementById('sostavScoreText').textContent = '0';
+  document.getElementById('sostavTarget').textContent = num;
   nextSostavTask();
 }
+
 function nextSostavTask() {
   sostavQIdx++; document.getElementById('sostavProgress').textContent = sostavQIdx;
   document.getElementById('sostavMsg').textContent = ''; document.getElementById('sostavPraise').classList.remove('show');
-  const nums = [5, 6, 7, 8, 9]; sostavTargetNum = nums[Math.floor(Math.random() * nums.length)];
   document.getElementById('sostavTarget').textContent = sostavTargetNum;
-  const correctPairs = [];
-  for (let i = 0; i <= sostavTargetNum; i++) { if (i <= 9 && (sostavTargetNum - i) <= 9) correctPairs.push([i, sostavTargetNum - i]); }
-  const selectedCorrect = correctPairs.sort(() => Math.random() - 0.5).slice(0, 4);
+
+  const pairs = SOSTAV_PAIRS[sostavTargetNum];
+  const selectedCorrect = pairs.sort(() => Math.random() - 0.5).slice(0, 4);
   const wrongPairs = [];
-  while (wrongPairs.length < 3) { const a = Math.floor(Math.random() * 8) + 1; const b = Math.floor(Math.random() * 8) + 1; if (a + b !== sostavTargetNum) wrongPairs.push([a, b]); }
+  while (wrongPairs.length < 3) {
+    const a = Math.floor(Math.random() * 8) + 1;
+    const b = Math.floor(Math.random() * 8) + 1;
+    if (a + b !== sostavTargetNum) wrongPairs.push([a, b]);
+  }
   const allOptions = [...selectedCorrect, ...wrongPairs].sort(() => Math.random() - 0.5);
   const container = document.getElementById('sostavOptions'); container.innerHTML = '';
   allOptions.forEach(([a, b]) => {
@@ -579,14 +613,14 @@ function nextSostavTask() {
       msg.className = 'msg good'; msg.textContent = '🎉 Правильно!'; ding(); sostavScore++;
       document.getElementById('sostavScoreText').textContent = sostavScore;
       if ([5, 7, 10].includes(sostavScore)) {
-        const praise = document.getElementById('sostavPraise'); praise.textContent = sostavScore === 10 ? '🏆 Просто молодчина!' : (sostavScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
+        const praise = document.getElementById('sostavPraise');
+        praise.textContent = sostavScore === 10 ? '🏆 Просто молодчина!' : (sostavScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
         praise.classList.add('show'); if (sostavScore === 10) confetti();
       }
       setTimeout(nextSostavTask, 1500);
     } else { msg.className = 'msg bad'; msg.textContent = 'Есть ошибки! Проверь ещё раз.'; }
   };
 }
-let sravniAnswer = '', sravniIdx = 0, sravniScore = 0;
 
 function startSravni() {
   document.getElementById('math1Menu').style.display = 'none';
