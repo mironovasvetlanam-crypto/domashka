@@ -276,7 +276,7 @@ function showPropisiScreen() {
   });
 }
 // ===================== ВРЕМЯ (TIME) =====================
-const TIME_QUESTIONS = [ 
+const TIME_QUESTIONS = [
   { time: "5:15", h: 5, m: 15, correct: "It is quarter past five", options: ["It is quarter past five", "It is quarter to five", "It is half past five"] },
   { time: "6:50", h: 6, m: 50, correct: "It is ten to seven", options: ["It is ten past six", "It is ten to seven", "It is half past six"] },
   { time: "3:30", h: 3, m: 30, correct: "It is half past three", options: ["It is half past three", "It is half to three", "It is quarter past three"] },
@@ -294,7 +294,6 @@ const TIME_QUESTIONS = [
   { time: "3:05", h: 3, m: 5, correct: "It is five past three", options: ["It is five past three", "It is five to three", "It is three past five"] },
   { time: "8:35", h: 8, m: 35, correct: "It is twenty-five to nine", options: ["It is twenty-five to nine", "It is twenty-five past eight", "It is thirty-five past eight"] }
 ];
-let timeIdx = 0;
 
 function showThemes() {
   showScreen('englishThemesScreen');
@@ -1033,11 +1032,21 @@ initVoices();
 showScreen('gradeScreen');
 // ===================== ЧАСЫ (РУССКИЙ) =====================
 const RU_CLOCK_QUESTIONS = [
+  const RU_CLOCK_QUESTIONS = [
   { time: "5:15", correct: "пятнадцать минут шестого / четверть шестого", options: ["пятнадцать минут шестого / четверть шестого", "пятнадцать минут пятого", "без пятнадцати пять"] },
   { time: "6:50", correct: "без десяти семь", options: ["без десяти семь", "десять минут седьмого", "без десяти шесть"] },
   { time: "3:30", correct: "половина четвёртого", options: ["половина третьего", "половина четвёртого", "три тридцать"] },
   { time: "8:00", correct: "восемь часов", options: ["восемь часов", "ровно восемь", "половина восьмого"] },
-  { time: "9:45", correct: "без пятнадцати десять", options: ["без пятнадцати десять", "четверть десятого", "без пятнадцати девять"] }
+  { time: "9:45", correct: "без пятнадцати десять", options: ["без пятнадцати десять", "четверть десятого", "без пятнадцати девять"] },
+  { time: "1:15", correct: "пятнадцать минут второго / четверть второго", options: ["пятнадцать минут второго / четверть второго", "пятнадцать минут первого", "без пятнадцати два"] },
+  { time: "2:30", correct: "половина третьего", options: ["половина третьего", "половина второго", "два тридцать"] },
+  { time: "4:40", correct: "без двадцати пять", options: ["без двадцати пять", "двадцать минут пятого", "без двадцати четыре"] },
+  { time: "7:05", correct: "пять минут восьмого", options: ["пять минут восьмого", "пять минут седьмого", "без пяти восемь"] },
+  { time: "11:55", correct: "без пяти двенадцать", options: ["без пяти двенадцать", "пять минут двенадцатого", "без пяти одиннадцать"] },
+  { time: "12:00", correct: "двенадцать часов", options: ["двенадцать часов", "ровно полдень", "половина двенадцатого"] },
+  { time: "6:20", correct: "двадцать минут седьмого", options: ["двадцать минут седьмого", "двадцать минут шестого", "без двадцати семь"] },
+  { time: "9:10", correct: "десять минут десятого", options: ["десять минут десятого", "десять минут девятого", "без десяти десять"] },
+  { time: "3:45", correct: "без пятнадцати четыре", options: ["без пятнадцати четыре", "четверть четвёртого", "без пятнадцати три"] }
 ];
 let ruClockIdx = 0;
 
