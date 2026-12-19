@@ -268,6 +268,10 @@ function showSubjectScreen(grade) {
       <button class="menu-btn" onclick="showRussianReading()">Чтение</button>
       <button class="menu-btn" onclick="showPropisiScreen()" style="grid-column: span 2;">Прописи</button>
     `;
+  } else if (grade === 2 || grade === 3) {
+    container.innerHTML = `
+      <button class="menu-btn" onclick="showEnglishGroups()" style="grid-column: span 2;">Английский</button>
+    `;
   } else {
     container.innerHTML = `
       <button class="menu-btn" onclick="showEnglishGroups()">Английский</button>
@@ -275,7 +279,6 @@ function showSubjectScreen(grade) {
     `;
   }
 }
-
 function showEnglishGroups() { showScreen('englishGroupsScreen'); }
 function showGrammar() { showScreen('grammarScreen'); }
 
