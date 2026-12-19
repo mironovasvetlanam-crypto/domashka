@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Моя Домашка</title>
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=49">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Caveat:wght@700&family=Marck+Script&family=Bad+Script&display=swap" rel="stylesheet">
- 
 </head>
 <body>
 <div class="wrap">
@@ -91,7 +90,6 @@
         <button class="math-back-btn" onclick="backToMath1Menu()">← Прервать</button>
       </div>
 
-      <!-- Заглушка для математики 2-3 классов -->
       <div id="mathSoonScreen" style="display:none;">
         <div class="big-emoji">🚧</div>
         <div class="math-subtitle">Математика для этого класса скоро появится</div>
@@ -193,7 +191,6 @@
         </div>
       </div>
 
-      <!-- ЭКРАН: МЕРЫ ВЕСА -->
       <div id="weightScreen" style="display:none;">
         <div id="weightRefScreen">
           <div class="math-subtitle">Справка: меры веса</div>
@@ -277,7 +274,7 @@
     </div>
   </div>
 
-  <!-- АНГЛИЙСКИЙ: ВЫБОР ГРУППЫ -->
+  <!-- АНГЛИЙСКИЙ -->
   <div id="englishGroupsScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showSubjectScreen(currentGrade)">← Назад</button>
@@ -292,7 +289,6 @@
     </div>
   </div>
 
-  <!-- ГРАММАТИКА (заглушка) -->
   <div id="grammarScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showEnglishGroups()">← Назад</button>
@@ -321,7 +317,7 @@
     </div>
   </div>
 
-    <!-- УЧИМСЯ ЧИТАТЬ: ВЫБОР ПРАВИЛА -->
+  <!-- УЧИМСЯ ЧИТАТЬ: ВЫБОР ПРАВИЛА -->
   <div id="readingRulesMenuScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showEnglishGroups()">← Назад</button>
@@ -334,7 +330,7 @@
     </div>
   </div>
 
-  <!-- УЧИМСЯ ЧИТАТЬ: СЛОВА КОНКРЕТНОГО ПРАВИЛА -->
+  <!-- УЧИМСЯ ЧИТАТЬ: СЛОВА -->
   <div id="readingRulesScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showReadingRulesMenu()">← Назад</button>
@@ -354,7 +350,6 @@
     <div id="themesContainer" class="menu-grid"></div>
   </div>
 
-  <!-- ТРЕНАЖЕРЫ -->
   <div id="englishModesScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showThemes()">← Назад</button>
@@ -364,7 +359,6 @@
     <div id="modesContainer" class="menu-grid"></div>
   </div>
 
-  <!-- ИГРА -->
   <div id="appScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showModes()">← Назад</button>
@@ -405,6 +399,6 @@
   </div>
 
 </div>
-<script src="script.js?v=48"></script>
+<script src="script.js?v=49"></script>
 </body>
 </html>
