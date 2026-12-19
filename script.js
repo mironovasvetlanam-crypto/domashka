@@ -421,7 +421,21 @@ function showMath1() {
   document.getElementById('math1Menu').style.display = 'block';
 }
 function backToMath1Menu() { showMath1(); }
+function showMath1() {
+  ...
+}
 
+function showMathSoon() {
+  showScreen('mathScreen');
+  ['math1Menu','math4Menu','math4Block','sostavScreen','sostavAllScreen','sravniScreen','drill3Screen','wordProblemsScreen','lengthScreen','weightScreen','weightQuizScreen','clockRussianScreen'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
+  });
+  document.getElementById('mathSoonScreen').style.display = 'block';
+}
+
+function showMath4() {
+  ...
+}
 function showMath4() {
   showScreen('mathScreen');
   ['math1Menu','math4Menu','math4Block','sostavScreen','sostavAllScreen','sravniScreen','drill3Screen','wordProblemsScreen','lengthScreen','weightScreen','weightQuizScreen','clockRussianScreen','mathSoonScreen'].forEach(id => {
