@@ -194,12 +194,17 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 
 /* АЛФАВИТ */
 .alphabet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px; margin: 20px 0; }
-.alpha-btn { font-size: 28px; font-weight: 900; padding: 15px 0; border-radius: 14px; border: 3px solid #cbd5e0; background: #fff; color: #2d3748; cursor: pointer; transition: .15s; font-family: inherit; }
+.alpha-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 28px; font-weight: 900; padding: 15px 0; border-radius: 14px;
+  border: 3px solid #cbd5e0; background: #fff; color: #2d3748; cursor: pointer;
+  transition: .15s; font-family: inherit;
+}
 .alpha-btn:active { transform: scale(0.95); }
 .alpha-btn.correct { background: #c6f6d5; border-color: #48bb78; color: #22543d; }
 .alpha-btn.wrong { background: #fed7d7; border-color: #f56565; color: #742a2a; }
-.alpha-ask-big { font-size: 80px; font-weight: 900; color: #2b6cb0; margin: 20px 0 10px; }
-
+.alpha-big { font-size: 26px; font-weight: 900; }
+.alpha-small { font-size: 20px; font-weight: 700; color: #718096; }
 /* УЧИМСЯ ЧИТАТЬ */
 .rr-row { margin: 20px 0; padding: 14px; border-radius: 14px; background: #f7fafc; border: 1px solid #e2e8f0; }
 .rr-title { font-size: 22px; font-weight: 900; color: #2b6cb0; margin-bottom: 10px; text-align: center; }
