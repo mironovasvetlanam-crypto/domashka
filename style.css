@@ -196,7 +196,7 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .alphabet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px; margin: 20px 0; }
 .alpha-btn {
   display: flex; align-items: center; justify-content: center; gap: 4px;
-  font-size: 28px; font-weight: 900; padding: 15px 0; border-radius: 14px;
+  font-size: 26px; font-weight: 900; padding: 15px 0; border-radius: 14px;
   border: 3px solid #cbd5e0; background: #fff; color: #2d3748; cursor: pointer;
   transition: .15s; font-family: inherit;
 }
@@ -205,6 +205,15 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .alpha-btn.wrong { background: #fed7d7; border-color: #f56565; color: #742a2a; }
 .alpha-big { font-size: 26px; font-weight: 900; }
 .alpha-small { font-size: 20px; font-weight: 700; color: #718096; }
+
+/* Вкладки в алфавите */
+.tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.tab {
+  border: none; border-radius: 20px; padding: 9px 16px; cursor: pointer;
+  background: #ffffffb0; font-family: inherit; font-size: 15px; font-weight: bold;
+  color: #4a6a3a; box-shadow: 0 2px 6px rgba(0,0,0,.12); transition: .2s;
+}
+.tab.active { background: #ff9800; color: #fff; transform: scale(1.06); }
 /* УЧИМСЯ ЧИТАТЬ */
 .rr-row { margin: 20px 0; padding: 14px; border-radius: 14px; background: #f7fafc; border: 1px solid #e2e8f0; }
 .rr-title { font-size: 22px; font-weight: 900; color: #2b6cb0; margin-bottom: 10px; text-align: center; }
