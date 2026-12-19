@@ -62,9 +62,7 @@ function renderAlphabet(mode) {
   { title: 'AY, EY, OY', open: '[eɪ], [eɪ], [ɔɪ]', openWords: ['day', 'play', 'grey', 'they', 'boy', 'toy'], closed: '', closedWords: [] },
   { title: 'ERE, EAR, ARE', open: '[ɪə], [ɪə], [eə]', openWords: ['here', 'near', 'dear', 'care', 'share', 'where'], closed: '', closedWords: [] }
 ];
-
-let rrSetIndex = 0;
-
+ 
 let rrSetIndex = 0;
 
 function renderReadingRule(index) {
