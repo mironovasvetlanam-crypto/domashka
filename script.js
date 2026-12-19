@@ -50,9 +50,10 @@ function renderAlphabet(mode) {
 
 // ===================== УЧИМСЯ ЧИТАТЬ =====================
 const READING_RULES = [
-  { title: 'A', open: '[eɪ]', openWords: ['name', 'game', 'cake', 'plane', 'table'], closed: '[æ]', closedWords: ['cat', 'hat', 'map', 'bag', 'dad'] },
-  { title: 'I', open: '[aɪ]', openWords: ['five', 'bike', 'nine', 'time', 'kite'], closed: '[ɪ]', closedWords: ['big', 'pig', 'sit', 'six', 'milk'] },
-  { title: 'E', open: '[iː]', openWords: ['he', 'me', 'we', 'be', 'she'], closed: '[e]', closedWords: ['pen', 'ten', 'red', 'bed', 'leg'] },
+ const READING_RULES = [
+  { title: 'A', open: '[eɪ]', openWords: ['cake', 'snake', 'lake', 'plane', 'Jane', 'name', 'plate', 'Dave'], closed: '[æ]', closedWords: ['cat', 'fat', 'hat', 'bat', 'cap', 'black', 'can', 'hand', 'man', 'Dan', 'and', 'have', 'ant', 'has', 'Pam'] },
+  { title: 'I', open: '[aɪ]', openWords: ['bike', 'like', 'Mike', 'kite', 'write', 'white', 'fine', 'nine', 'ride', 'drive', 'five', 'ice', 'I', 'hi'], closed: '[ɪ]', closedWords: ['milk', 'pink', 'Kim', 'sit', 'big', 'swim', 'rich', 'is', 'sister', 'kitten', 'little', 'listen'] },
+  { title: 'E', open: '[iː]', openWords: ['we', 'me', 'be', 'he', 'she', 'Pete'], closed: '[e]', closedWords: ['zebra', 'seven', 'desk', 'men', 'ten', 'pen', 'hen', 'red', 'bed', 'wet', 'egg', 'leg', 'dress', 'elf', 'Ken'] },
   { title: 'Y', open: '[aɪ]', openWords: ['my', 'fly', 'sky', 'why', 'try'], closed: '[ɪ]', closedWords: ['happy', 'funny', 'puppy', 'silly', 'candy'] },
   { title: 'O', open: '[əʊ]', openWords: ['no', 'go', 'home', 'nose', 'rose'], closed: '[ɒ]', closedWords: ['dog', 'box', 'hot', 'fox', 'top'] },
   { title: 'U', open: '[juː]', openWords: ['use', 'cute', 'music', 'pupil', 'tulip'], closed: '[ʌ]', closedWords: ['cup', 'bus', 'sun', 'run', 'nut'] },
