@@ -428,10 +428,7 @@ function showMathSoon() {
   });
   document.getElementById('mathSoonScreen').style.display = 'block';
 }
-
-function showMath4() {
-  ...
-}
+ 
 function showMath4() {
   showScreen('mathScreen');
   ['math1Menu','math4Menu','math4Block','sostavScreen','sostavAllScreen','sravniScreen','drill3Screen','wordProblemsScreen','lengthScreen','weightScreen','weightQuizScreen','clockRussianScreen','mathSoonScreen'].forEach(id => {
