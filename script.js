@@ -279,7 +279,30 @@ function showSubjectScreen(grade) {
     `;
   }
 }
-function showEnglishGroups() { showScreen('englishGroupsScreen'); }
+function showEnglishGroups() {
+  showScreen('englishGroupsScreen');
+  const box = document.getElementById('englishGroupsScreen');
+  // Если это 2 или 3 класс — показываем только Алфавит и Учимся читать
+  // (мы просто скрываем кнопки «Слова» и «Грамматика» через JS)
+  const btns = box.querySelectorAll('.menu-grid .menu-btn');
+  // Порядок кнопок в index.html: Слова, Грамматика, Алфавит, Учимся читать
+  if (currentGrade === 2 || currentGrade === 3) {
+    btns[0].style.display = 'none'; // Слова
+    btns[1].style.display = 'none'; // Грамматика
+    btns[2].style.display = 'block';
+    btns[3].style.display = 'block';
+    // растянем кнопки на всю ширину
+    btns[2].style.gridColumn = 'span 2';
+    btns[3].style.gridColumn = 'span 2';
+  } else {
+    btns[0].style.display = 'block';
+    btns[1].style.display = 'block';
+    btns[2].style.display = 'block';
+    btns[3].style.display = 'block';
+    btns[2].style.gridColumn = '';
+    btns[3].style.gridColumn = '';
+  }
+}
 function showGrammar() { showScreen('grammarScreen'); }
 
 function showMath1() {
