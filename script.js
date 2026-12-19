@@ -72,35 +72,37 @@ function renderReadingRule(index) {
 
   const row = document.createElement('div'); row.className = 'rr-row';
 
+  const showWords = (words, container) => {
+    // Если слов мало — показываем все; если много — листаем по 5
+    let set;
+    if (words.length <= 5) {
+      set = words;
+    } else {
+      set = words.slice((rrSetIndex % Math.ceil(words.length / 5)) * 5, (rrSetIndex % Math.ceil(words.length / 5)) * 5 + 5);
+    }
+    set.forEach(w => {
+      const b = document.createElement('button'); b.className = 'rr-word'; b.textContent = w;
+      b.onclick = () => speak(w); container.appendChild(b);
+    });
+  };
+
   if (rule.closed) {
     const cols = document.createElement('div'); cols.className = 'rr-cols';
 
     const c1 = document.createElement('div'); c1.className = 'rr-col';
     c1.innerHTML = '<div class="rr-col-title">Открытый слог<small>' + rule.open + '</small></div>';
-    const set1 = rule.openWords.slice((rrSetIndex % 2) * 5, (rrSetIndex % 2) * 5 + 5);
-    set1.forEach(w => {
-      const b = document.createElement('button'); b.className = 'rr-word'; b.textContent = w;
-      b.onclick = () => speak(w); c1.appendChild(b);
-    });
+    showWords(rule.openWords, c1);
 
     const c2 = document.createElement('div'); c2.className = 'rr-col';
     c2.innerHTML = '<div class="rr-col-title">Закрытый слог<small>' + rule.closed + '</small></div>';
-    const set2 = rule.closedWords.slice((rrSetIndex % 2) * 5, (rrSetIndex % 2) * 5 + 5);
-    set2.forEach(w => {
-      const b = document.createElement('button'); b.className = 'rr-word'; b.textContent = w;
-      b.onclick = () => speak(w); c2.appendChild(b);
-    });
+    showWords(rule.closedWords, c2);
 
     cols.appendChild(c1); cols.appendChild(c2);
     row.appendChild(cols);
   } else {
     const c1 = document.createElement('div'); c1.className = 'rr-col';
     c1.innerHTML = '<div class="rr-col-title">' + rule.open + '</div>';
-    const set1 = rule.openWords.slice((rrSetIndex % 2) * 5, (rrSetIndex % 2) * 5 + 5);
-    set1.forEach(w => {
-      const b = document.createElement('button'); b.className = 'rr-word'; b.textContent = w;
-      b.onclick = () => speak(w); c1.appendChild(b);
-    });
+    showWords(rule.openWords, c1);
     row.appendChild(c1);
   }
 
