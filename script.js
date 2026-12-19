@@ -398,6 +398,15 @@ function showEnglishGroups() {
     btns[2].style.gridColumn = '';
     btns[3].style.gridColumn = '';
   }
+  function showAlphabet() {
+  showScreen('alphabetScreen');
+  renderAlphabet('listen');
+}
+
+function showReadingRules() {
+  showScreen('readingRulesScreen');
+  renderReadingRules();
+}
 }function showGrammar() { showScreen('grammarScreen'); }
 
 function showMath1() {
