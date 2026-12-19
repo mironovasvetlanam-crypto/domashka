@@ -11,27 +11,32 @@ function renderAlphabet(mode) {
     box.innerHTML = '<div class="hint-line">Нажми на букву — услышишь её название</div>';
     const grid = document.createElement('div'); grid.className = 'alphabet-grid';
     ALPHABET.forEach(ch => {
-      const b = document.createElement('button'); b.className = 'alpha-btn'; b.textContent = ch;
+      const b = document.createElement('button'); b.className = 'alpha-btn';
+      b.innerHTML = `<span class="alpha-big">${ch}</span><span class="alpha-small">${ch.toLowerCase()}</span>`;
       b.onclick = () => speak(ch);
       grid.appendChild(b);
     });
     box.appendChild(grid);
   } else {
     const target = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
-    const ask = document.createElement('div'); ask.className = 'alpha-ask-big'; ask.textContent = '?';
-    box.appendChild(ask);
-    const btnPlay = document.createElement('button'); btnPlay.className = 'big-speaker-btn'; btnPlay.textContent = '🔊';
+    const btnPlay = document.createElement('button');
+    btnPlay.className = 'big-speaker-btn'; btnPlay.textContent = '🔊';
     btnPlay.onclick = () => speak(target);
     box.appendChild(btnPlay);
-    const hint = document.createElement('div'); hint.className = 'hint-line'; hint.textContent = 'Нажми ту букву, которую услышал';
+    const hint = document.createElement('div'); hint.className = 'hint-line';
+    hint.textContent = 'Нажми ту букву, которую услышал';
     box.appendChild(hint);
 
     let opts = [target];
-    while (opts.length < 4) { const f = ALPHABET[Math.floor(Math.random() * ALPHABET.length)]; if (!opts.includes(f)) opts.push(f); }
+    while (opts.length < 4) {
+      const f = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+      if (!opts.includes(f)) opts.push(f);
+    }
     opts.sort(() => Math.random() - 0.5);
     const grid = document.createElement('div'); grid.className = 'alphabet-grid';
     opts.forEach(ch => {
-      const b = document.createElement('button'); b.className = 'alpha-btn'; b.textContent = ch;
+      const b = document.createElement('button'); b.className = 'alpha-btn';
+      b.innerHTML = `<span class="alpha-big">${ch}</span><span class="alpha-small">${ch.toLowerCase()}</span>`;
       b.onclick = () => {
         if (ch === target) { b.classList.add('correct'); ding(); confetti(); setTimeout(() => renderAlphabet('find'), 1200); }
         else { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 500); }
