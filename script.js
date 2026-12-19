@@ -1241,7 +1241,109 @@ function loadLengthQ() {
     container.appendChild(b);
   });
 }
+// ===================== МЕРЫ ВЕСА =====================
+const WEIGHT_QS = [
+  { lvl: 1, q: "1 кг = ? г", ans: 1000, opts: [10, 100, 1000, 500] },
+  { lvl: 1, q: "1 ц = ? кг", ans: 100, opts: [10, 100, 1000, 50] },
+  { lvl: 1, q: "1 т = ? кг", ans: 1000, opts: [10, 100, 1000, 10000] },
+  { lvl: 1, q: "1 т = ? ц", ans: 10, opts: [10, 100, 1000, 5] },
+  { lvl: 2, q: "2 кг = ? г", ans: 2000, opts: [20, 200, 2000, 20000] },
+  { lvl: 2, q: "3 т = ? кг", ans: 3000, opts: [30, 300, 3000, 30000] },
+  { lvl: 2, q: "5 ц = ? кг", ans: 500, opts: [5, 50, 500, 5000] },
+  { lvl: 2, q: "1 кг 250 г = ? г", ans: 1250, opts: [125, 1250, 1025, 250] },
+  { lvl: 3, q: "В одной коробке 2 кг конфет. Сколько кг в 5 коробках?", ans: 10, opts: [7, 10, 15, 20] },
+  { lvl: 3, q: "Купили 3 кг картофеля и 2 кг моркови. Сколько всего кг?", ans: 5, opts: [1, 5, 6, 25] },
+  { lvl: 3, q: "В мешке 50 кг сахара. Продали 20 кг. Сколько осталось?", ans: 30, opts: [20, 30, 70, 40] }
+];
+let weightIdx = 0, weightScore = 0;
 
+function startWeight() {
+  document.getElementById('math4Menu').style.display = 'none';
+  document.getElementById('weightScreen').style.display = 'block';
+  document.getElementById('weightRefScreen').style.display = 'block';
+  document.getElementById('weightQuizScreen').style.display = 'none';
+}
+
+function startWeightQuiz() {
+  document.getElementById('weightRefScreen').style.display = 'none';
+  document.getElementById('weightQuizScreen').style.display = 'block';
+  weightIdx = 0; weightScore = 0;
+  renderWeightQuizUI();
+  loadWeightQ();
+}
+
+function renderWeightQuizUI() {
+  document.getElementById('weightQuizScreen').innerHTML = `
+    <div class="math-header-info">
+      <span>Уровень <span id="wtLvlTitle">1</span> · Задание <span id="wtProgress">1</span> из <span id="wtTotal">${WEIGHT_QS.length}</span></span>
+      <span class="math-score-badge">Правильно: <span id="wtScore">0</span></span>
+    </div>
+    <div class="math-task" id="weightTask">1 кг = ? г</div>
+    <div class="math-options" id="weightOptions"></div>
+    <div class="math-praise" id="wtPraise"></div>
+    <div class="msg" id="weightMsg"></div>
+    <div><button class="math-back-btn" onclick="showMath4()">← Назад</button></div>`;
+  document.getElementById('wtScore').textContent = weightScore;
+}
+
+function loadWeightQ() {
+  if (weightIdx >= WEIGHT_QS.length) {
+    document.getElementById('weightQuizScreen').innerHTML = `
+      <div class="big-emoji">🏆</div>
+      <div class="math-result-title">Отлично! Меры веса пройдены!</div>
+      <div class="math-result-score">Правильно: ${weightScore} из ${WEIGHT_QS.length}</div>
+      <button class="math-start-btn" onclick="startWeightQuiz()">Ещё раз</button>
+      <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
+    return;
+  }
+  const q = WEIGHT_QS[weightIdx];
+  document.getElementById('wtLvlTitle').textContent = q.lvl;
+  document.getElementById('wtProgress').textContent = weightIdx + 1;
+  document.getElementById('wtTotal').textContent = WEIGHT_QS.length;
+  document.getElementById('wtScore').textContent = weightScore;
+  document.getElementById('weightTask').textContent = q.q;
+  document.getElementById('weightMsg').textContent = '';
+  document.getElementById('wtPraise').classList.remove('show');
+  const container = document.getElementById('weightOptions'); container.innerHTML = '';
+  const opts = [...q.opts].sort(() => Math.random() - 0.5);
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o;
+    b.onclick = () => {
+      if (o === q.ans) {
+        b.classList.add('correct'); ding(); confetti();
+        weightScore++;
+        document.getElementById('wtScore').textContent = weightScore;
+        document.getElementById('weightMsg').className = 'msg good';
+        document.getElementById('weightMsg').textContent = '🎉 Правильно!';
+        if ([5, 7, 10].includes(weightScore)) {
+          const p = document.getElementById('wtPraise');
+          p.textContent = weightScore === 10 ? '🏆 Просто молодчина!' : (weightScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
+          p.classList.add('show');
+          if (weightScore === 10) confetti();
+        }
+        setTimeout(() => {
+          const nextQ = WEIGHT_QS[weightIdx + 1];
+          if (nextQ && nextQ.lvl !== q.lvl) {
+            weightIdx++;
+            document.getElementById('weightQuizScreen').innerHTML = `
+              <div class="big-emoji">🌟</div>
+              <div class="math-result-title">Уровень ${q.lvl} пройден!</div>
+              <button class="math-start-btn" onclick="renderWeightQuizUI(); loadWeightQ()">Перейти к Уровню ${nextQ.lvl}</button>
+              <button class="math-back-btn" onclick="showMath4()">← В меню</button>`;
+          } else {
+            weightIdx++;
+            loadWeightQ();
+          }
+        }, 1500);
+      } else {
+        b.classList.add('wrong');
+        document.getElementById('weightMsg').className = 'msg bad';
+        document.getElementById('weightMsg').textContent = 'Попробуй ещё.';
+      }
+    };
+    container.appendChild(b);
+  });
+}
 // ===================== ЧАСЫ (РУССКИЙ) =====================
 const RU_CLOCK_QUESTIONS = [
   { time: "5:15", correct: "пятнадцать минут шестого / четверть шестого", options: ["пятнадцать минут шестого / четверть шестого", "пятнадцать минут пятого", "без пятнадцати пять"] },
