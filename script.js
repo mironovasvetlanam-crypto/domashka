@@ -411,8 +411,7 @@ function showReadingRules() {
 }
 
 function showGrammar() { showScreen('grammarScreen'); }
-}function showGrammar() { showScreen('grammarScreen'); }
-
+  
 function showMath1() {
   showScreen('mathScreen');
   ['math1Menu','math4Menu','math4Block','sostavScreen','sostavAllScreen','sravniScreen','drill3Screen','wordProblemsScreen','lengthScreen','clockRussianScreen'].forEach(id => {
