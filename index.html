@@ -321,10 +321,10 @@
     </div>
   </div>
 
-   <!-- УЧИМСЯ ЧИТАТЬ: ВЫБОР ПРАВИЛА -->
+    <!-- УЧИМСЯ ЧИТАТЬ: ВЫБОР ПРАВИЛА -->
   <div id="readingRulesMenuScreen" class="screen" style="display:none;">
     <div class="topbar">
-      <button class="btn-home" onclick="showEnglishGroups()">onclick="showReadingRulesMenu()"</button>
+      <button class="btn-home" onclick="showEnglishGroups()">← Назад</button>
       <h1>Учимся читать</h1>
       <span class="topbar-spacer"></span>
     </div>
@@ -332,6 +332,16 @@
       <div class="hint-line">Выбери букву или сочетание</div>
       <div class="menu-grid" id="readingRulesMenu"></div>
     </div>
+  </div>
+
+  <!-- УЧИМСЯ ЧИТАТЬ: СЛОВА КОНКРЕТНОГО ПРАВИЛА -->
+  <div id="readingRulesScreen" class="screen" style="display:none;">
+    <div class="topbar">
+      <button class="btn-home" onclick="showReadingRulesMenu()">← Назад</button>
+      <h1 id="readingRulesTitle">A</h1>
+      <span class="topbar-spacer"></span>
+    </div>
+    <div class="panel" id="readingRulesPanel"></div>
   </div>
 
   <!-- ТЕМЫ -->
