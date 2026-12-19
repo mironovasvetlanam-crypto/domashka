@@ -48,8 +48,7 @@ function renderAlphabet(mode) {
   }
 }
 
-// ===================== УЧИМСЯ ЧИТАТЬ =====================
-const READING_RULES = [
+// ===================== УЧИМСЯ ЧИТАТЬ ===================== 
  const READING_RULES = [
   { title: 'A', open: '[eɪ]', openWords: ['cake', 'snake', 'lake', 'plane', 'Jane', 'name', 'plate', 'Dave'], closed: '[æ]', closedWords: ['cat', 'fat', 'hat', 'bat', 'cap', 'black', 'can', 'hand', 'man', 'Dan', 'and', 'have', 'ant', 'has', 'Pam'] },
   { title: 'I', open: '[aɪ]', openWords: ['bike', 'like', 'Mike', 'kite', 'write', 'white', 'fine', 'nine', 'ride', 'drive', 'five', 'ice', 'I', 'hi'], closed: '[ɪ]', closedWords: ['milk', 'pink', 'Kim', 'sit', 'big', 'swim', 'rich', 'is', 'sister', 'kitten', 'little', 'listen'] },
