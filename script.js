@@ -412,8 +412,26 @@ function showAlphabet() {
 }
 
 function showReadingRules() {
+  showScreen('readingRulesMenuScreen');
+  const box = document.getElementById('readingRulesMenu');
+  box.innerHTML = '';
+  READING_RULES.forEach((rule, i) => {
+    const b = document.createElement('button');
+    b.className = 'menu-btn';
+    b.textContent = rule.title;
+    b.onclick = () => openReadingRule(i);
+    box.appendChild(b);
+  });
+}
+
+function showReadingRulesMenu() {
+  showReadingRules();
+}
+
+function openReadingRule(i) {
   showScreen('readingRulesScreen');
-  renderReadingRules();
+  document.getElementById('readingRulesTitle').textContent = READING_RULES[i].title;
+  renderReadingRule(i);
 }
 
 function showGrammar() { showScreen('grammarScreen'); }
