@@ -321,14 +321,17 @@
     </div>
   </div>
 
-  <!-- УЧИМСЯ ЧИТАТЬ -->
-  <div id="readingRulesScreen" class="screen" style="display:none;">
+   <!-- УЧИМСЯ ЧИТАТЬ: ВЫБОР ПРАВИЛА -->
+  <div id="readingRulesMenuScreen" class="screen" style="display:none;">
     <div class="topbar">
       <button class="btn-home" onclick="showEnglishGroups()">← Назад</button>
       <h1>Учимся читать</h1>
       <span class="topbar-spacer"></span>
     </div>
-    <div class="panel" id="readingRulesPanel"></div>
+    <div class="panel">
+      <div class="hint-line">Выбери букву или сочетание</div>
+      <div class="menu-grid" id="readingRulesMenu"></div>
+    </div>
   </div>
 
   <!-- ТЕМЫ -->
