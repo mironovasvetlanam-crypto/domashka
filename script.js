@@ -1,3 +1,100 @@
+// ===================== АЛФАВИТ =====================
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+function renderAlphabet(mode) {
+  document.getElementById('alphTab1').classList.toggle('active', mode === 'listen');
+  document.getElementById('alphTab2').classList.toggle('active', mode === 'find');
+  const box = document.getElementById('alphabetContent');
+  box.innerHTML = '';
+
+  if (mode === 'listen') {
+    box.innerHTML = '<div class="hint-line">Нажми на букву — услышишь её название</div>';
+    const grid = document.createElement('div'); grid.className = 'alphabet-grid';
+    ALPHABET.forEach(ch => {
+      const b = document.createElement('button'); b.className = 'alpha-btn'; b.textContent = ch;
+      b.onclick = () => speak(ch);
+      grid.appendChild(b);
+    });
+    box.appendChild(grid);
+  } else {
+    const target = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+    const ask = document.createElement('div'); ask.className = 'alpha-ask-big'; ask.textContent = '?';
+    box.appendChild(ask);
+    const btnPlay = document.createElement('button'); btnPlay.className = 'big-speaker-btn'; btnPlay.textContent = '🔊';
+    btnPlay.onclick = () => speak(target);
+    box.appendChild(btnPlay);
+    const hint = document.createElement('div'); hint.className = 'hint-line'; hint.textContent = 'Нажми ту букву, которую услышал';
+    box.appendChild(hint);
+
+    let opts = [target];
+    while (opts.length < 4) { const f = ALPHABET[Math.floor(Math.random() * ALPHABET.length)]; if (!opts.includes(f)) opts.push(f); }
+    opts.sort(() => Math.random() - 0.5);
+    const grid = document.createElement('div'); grid.className = 'alphabet-grid';
+    opts.forEach(ch => {
+      const b = document.createElement('button'); b.className = 'alpha-btn'; b.textContent = ch;
+      b.onclick = () => {
+        if (ch === target) { b.classList.add('correct'); ding(); confetti(); setTimeout(() => renderAlphabet('find'), 1200); }
+        else { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 500); }
+      };
+      grid.appendChild(b);
+    });
+    box.appendChild(grid);
+    setTimeout(() => speak(target), 400);
+  }
+}
+
+// ===================== УЧИМСЯ ЧИТАТЬ =====================
+const READING_RULES = [
+  { title: 'A', open: '[eɪ]', openWords: ['name', 'game', 'cake', 'plane', 'table'], closed: '[æ]', closedWords: ['cat', 'hat', 'map', 'bag', 'dad'] },
+  { title: 'I', open: '[aɪ]', openWords: ['five', 'bike', 'nine', 'time', 'kite'], closed: '[ɪ]', closedWords: ['big', 'pig', 'sit', 'six', 'milk'] },
+  { title: 'E', open: '[iː]', openWords: ['he', 'me', 'we', 'be', 'she'], closed: '[e]', closedWords: ['pen', 'ten', 'red', 'bed', 'leg'] },
+  { title: 'Y', open: '[aɪ]', openWords: ['my', 'fly', 'sky', 'why', 'try'], closed: '[ɪ]', closedWords: ['happy', 'funny', 'puppy', 'silly', 'candy'] },
+  { title: 'O', open: '[əʊ]', openWords: ['no', 'go', 'home', 'nose', 'rose'], closed: '[ɒ]', closedWords: ['dog', 'box', 'hot', 'fox', 'top'] },
+  { title: 'U', open: '[juː]', openWords: ['use', 'cute', 'music', 'pupil', 'tulip'], closed: '[ʌ]', closedWords: ['cup', 'bus', 'sun', 'run', 'nut'] },
+  { title: 'EE, EA', open: '[iː]', openWords: ['see', 'tree', 'green', 'tea', 'meat'], closed: '', closedWords: [] },
+  { title: 'TH, WH, SH, PH, CH', open: '[θ], [ð], [w], [ʃ], [f], [tʃ]', openWords: ['three', 'this', 'what', 'she', 'phone', 'chair'], closed: '', closedWords: [] },
+  { title: 'NG, CK', open: '[ŋ], [k]', openWords: ['sing', 'ring', 'long', 'black', 'clock', 'duck'], closed: '', closedWords: [] },
+  { title: 'AY, EY, OY', open: '[eɪ], [eɪ], [ɔɪ]', openWords: ['day', 'play', 'grey', 'they', 'boy', 'toy'], closed: '', closedWords: [] },
+  { title: 'ERE, EAR, ARE', open: '[ɪə], [ɪə], [eə]', openWords: ['here', 'near', 'dear', 'care', 'share', 'where'], closed: '', closedWords: [] }
+];
+
+let rrSetIndex = 0;
+
+function renderReadingRules() {
+  const box = document.getElementById('readingRulesPanel'); box.innerHTML = '';
+  READING_RULES.forEach((rule) => {
+    const row = document.createElement('div'); row.className = 'rr-row';
+    const title = document.createElement('div'); title.className = 'rr-title'; title.textContent = rule.title;
+    row.appendChild(title);
+
+    if (rule.closed) {
+      const cols = document.createElement('div'); cols.className = 'rr-cols';
+      const c1 = document.createElement('div'); c1.className = 'rr-col';
+      c1.innerHTML = '<div class="rr-col-title">Открытый слог<small>' + rule.open + '</small></div>';
+      const set1 = rule.openWords.slice((rrSetIndex % 2) * 5, (rrSetIndex % 2) * 5 + 5);
+      set1.forEach(w => { const b = document.createElement('button'); b.className = 'rr-word'; b.textContent = w; b.onclick = () => speak(w); c1.appendChild(b); });
+
+      const c2 = document.createElement('div'); c2.className = 'rr-col';
+      c2.innerHTML = '<div class="rr-col-title">Закрытый слог<small>' + rule.closed + '</small></div>';
+      const set2 = rule.closedWords.slice((rrSetIndex % 2) * 5, (rrSetIndex % 2) * 5 + 5);
+      set2.forEach(w => { const b = document.createElement('button'); b.className = 'rr-word'; b.textContent = w; b.onclick = () => speak(w); c2.appendChild(b); });
+
+      cols.appendChild(c1); cols.appendChild(c2);
+      row.appendChild(cols);
+    } else {
+      const c1 = document.createElement('div'); c1.className = 'rr-col';
+      c1.innerHTML = '<div class="rr-col-title">' + rule.open + '</div>';
+      const set1 = rule.openWords.slice((rrSetIndex % 2) * 5, (rrSetIndex % 2) * 5 + 5);
+      set1.forEach(w => { const b = document.createElement('button'); b.className = 'rr-word'; b.textContent = w; b.onclick = () => speak(w); c1.appendChild(b); });
+      row.appendChild(c1);
+    }
+
+    const nextBtn = document.createElement('button'); nextBtn.className = 'rr-next-btn'; nextBtn.textContent = 'Дальше →';
+    nextBtn.onclick = () => { rrSetIndex++; renderReadingRules(); };
+    row.appendChild(nextBtn);
+    box.appendChild(row);
+  });
+}
 // ===================== ДАННЫЕ =====================
 const THEMES = {
   animals: { title: 'Животные', words: [
