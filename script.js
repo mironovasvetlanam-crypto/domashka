@@ -442,6 +442,7 @@ function showReadingRulesMenu() {
 }
 
 function openReadingRule(i) {
+  rrSetIndex = 0; // сброс листания при входе в правило
   showScreen('readingRulesScreen');
   document.getElementById('readingRulesTitle').textContent = READING_RULES[i].title;
   renderReadingRule(i);
