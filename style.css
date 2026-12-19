@@ -227,3 +227,10 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
   justify-content: center;
   gap: 4px;
 }
+.tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.tab {
+  border: none; border-radius: 20px; padding: 9px 16px; cursor: pointer;
+  background: #ffffffb0; font-family: inherit; font-size: 15px; font-weight: bold;
+  color: #4a6a3a; box-shadow: 0 2px 6px rgba(0,0,0,.12); transition: .2s;
+}
+.tab.active { background: #ff9800; color: #fff; transform: scale(1.06); }
