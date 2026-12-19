@@ -12,7 +12,7 @@ function renderAlphabet(mode) {
     const grid = document.createElement('div'); grid.className = 'alphabet-grid';
     ALPHABET.forEach(ch => {
       const b = document.createElement('button'); b.className = 'alpha-btn';
-      b.innerHTML = `<span class="alpha-big">${ch}</span><span class="alpha-small">${ch.toLowerCase()}</span>`;
+      b.innerHTML = '<span class="alpha-big">' + ch + '</span><span class="alpha-small">' + ch.toLowerCase() + '</span>';
       b.onclick = () => speak(ch);
       grid.appendChild(b);
     });
@@ -36,7 +36,7 @@ function renderAlphabet(mode) {
     const grid = document.createElement('div'); grid.className = 'alphabet-grid';
     opts.forEach(ch => {
       const b = document.createElement('button'); b.className = 'alpha-btn';
-      b.innerHTML = `<span class="alpha-big">${ch}</span><span class="alpha-small">${ch.toLowerCase()}</span>`;
+      b.innerHTML = '<span class="alpha-big">' + ch + '</span><span class="alpha-small">' + ch.toLowerCase() + '</span>';
       b.onclick = () => {
         if (ch === target) { b.classList.add('correct'); ding(); confetti(); setTimeout(() => renderAlphabet('find'), 1200); }
         else { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 500); }
