@@ -139,14 +139,21 @@ function renderReadingRule(index) {
     return b;
   };
 
-  // Перетасовка + срез по 5
   const showWords = (words, container) => {
     if (!words || words.length === 0) return;
     const shuffled = [...words].sort(() => Math.random() - 0.5);
     const pageSize = 5;
     const pages = Math.max(1, Math.ceil(shuffled.length / pageSize));
     const page = rrSetIndex % pages;
-    shuffled.slice(page * pageSize, page * pageSize + pageSize).forEach(item => {
+
+    let slice = shuffled.slice(page * pageSize, page * pageSize + pageSize);
+
+    // Если на последней странице меньше 5 слов — добираем с начала
+    if (slice.length < pageSize && shuffled.length >= pageSize) {
+      slice = slice.concat(shuffled.slice(0, pageSize - slice.length));
+    }
+
+    slice.forEach(item => {
       container.appendChild(makeWordBtn(item));
     });
   };
