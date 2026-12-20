@@ -115,17 +115,20 @@ function renderReadingRule(index) {
 
   const row = document.createElement('div'); row.className = 'rr-row';
 
+  const makeWordBtn = ([word, tr]) => {
+    const b = document.createElement('button');
+    b.className = 'rr-word';
+    b.innerHTML = `<span class="rr-word-text">${word}</span><span class="rr-word-tr">${tr}</span>`;
+    b.onclick = () => speak(word);
+    return b;
+  };
+
   const showWords = (words, container) => {
-    // Если слов мало — показываем все; если много — листаем по 5
-    let set;
-    if (words.length <= 5) {
-      set = words;
-    } else {
-      set = words.slice((rrSetIndex % Math.ceil(words.length / 5)) * 5, (rrSetIndex % Math.ceil(words.length / 5)) * 5 + 5);
-    }
-    set.forEach(w => {
-      const b = document.createElement('button'); b.className = 'rr-word'; b.textContent = w;
-      b.onclick = () => speak(w); container.appendChild(b);
+    const pageSize = 5;
+    const pages = Math.max(1, Math.ceil(words.length / pageSize));
+    const page = rrSetIndex % pages;
+    words.slice(page * pageSize, page * pageSize + pageSize).forEach(item => {
+      container.appendChild(makeWordBtn(item));
     });
   };
 
