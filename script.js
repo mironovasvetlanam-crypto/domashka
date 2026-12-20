@@ -115,8 +115,13 @@ const READING_RULES = [
 ];
  
 let rrSetIndex = 0;
+let rrCurrentRule = -1;
 
 function renderReadingRule(index) {
+  if (rrCurrentRule !== index) {
+    rrSetIndex = 0;
+    rrCurrentRule = index;
+  }
   const rule = READING_RULES[index];
   const box = document.getElementById('readingRulesPanel');
   box.innerHTML = '';
@@ -131,11 +136,14 @@ function renderReadingRule(index) {
     return b;
   };
 
+  // Перетасовка + срез по 5
   const showWords = (words, container) => {
+    if (!words || words.length === 0) return;
+    const shuffled = [...words].sort(() => Math.random() - 0.5);
     const pageSize = 5;
-    const pages = Math.max(1, Math.ceil(words.length / pageSize));
+    const pages = Math.max(1, Math.ceil(shuffled.length / pageSize));
     const page = rrSetIndex % pages;
-    words.slice(page * pageSize, page * pageSize + pageSize).forEach(item => {
+    shuffled.slice(page * pageSize, page * pageSize + pageSize).forEach(item => {
       container.appendChild(makeWordBtn(item));
     });
   };
