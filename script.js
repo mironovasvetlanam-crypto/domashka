@@ -91,19 +91,26 @@ const READING_RULES = [
       ['cup', 'чашка'], ['bus', 'автобус'], ['sun', 'солнце'], ['run', 'бежать'], ['nut', 'орех']
     ] },
   { title: 'EE, EA', open: '[iː]', openWords: [
-      ['see', 'видеть'], ['tree', 'дерево'], ['green', 'зелёный'], ['tea', 'чай'], ['meat', 'мясо']
+      ['bee', 'пчела'], ['tree', 'дерево'], ['feet', 'ступни'], ['deep', 'глубокий'], ['feel', 'чувствовать'],
+      ['sweets', 'конфеты'], ['green', 'зелёный'], ['queen', 'королева'], ['eat', 'есть'], ['meat', 'мясо'],
+      ['team', 'команда'], ['read', 'читать'], ['jeans', 'джинсы'], ['peas', 'горох'], ['please', 'пожалуйста']
     ], closed: '', closedWords: [] },
   { title: 'TH, WH, SH, PH, CH', open: '[θ], [ð], [w], [ʃ], [f], [tʃ]', openWords: [
-      ['three', 'три'], ['this', 'это'], ['what', 'что'], ['she', 'она'], ['phone', 'телефон'], ['chair', 'стул']
+      ['three', 'три'], ['this', 'это'], ['what', 'что'], ['she', 'она'], ['phone', 'телефон'], ['chair', 'стул'],
+      ['mother', 'мама'], ['brother', 'брат'], ['whale', 'кит'], ['who', 'кто'], ['ship', 'корабль'], ['fish', 'рыба'],
+      ['dolphin', 'дельфин'], ['elephant', 'слон'], ['cheese', 'сыр'], ['chips', 'чипсы'], ['teacher', 'учитель']
     ], closed: '', closedWords: [] },
   { title: 'NG, CK', open: '[ŋ], [k]', openWords: [
-      ['sing', 'петь'], ['ring', 'звонить'], ['long', 'длинный'], ['black', 'чёрный'], ['clock', 'часы'], ['duck', 'утка']
+      ['sing', 'петь'], ['ring', 'звонить'], ['long', 'длинный'], ['black', 'чёрный'], ['clock', 'часы'], ['duck', 'утка'],
+      ['king', 'король'], ['song', 'песня'], ['strong', 'сильный'], ['jungle', 'джунгли'], ['socks', 'носки'], ['chicken', 'цыплёнок']
     ], closed: '', closedWords: [] },
   { title: 'AY, EY, OY', open: '[eɪ], [eɪ], [ɔɪ]', openWords: [
-      ['day', 'день'], ['play', 'играть'], ['grey', 'серый'], ['they', 'они'], ['boy', 'мальчик'], ['toy', 'игрушка']
+      ['day', 'день'], ['play', 'играть'], ['grey', 'серый'], ['they', 'они'], ['boy', 'мальчик'], ['toy', 'игрушка'],
+      ['way', 'путь'], ['say', 'говорить'], ['today', 'сегодня'], ['Friday', 'пятница']
     ], closed: '', closedWords: [] },
   { title: 'ERE, EAR, ARE', open: '[ɪə], [ɪə], [eə]', openWords: [
-      ['here', 'здесь'], ['near', 'рядом'], ['dear', 'дорогой'], ['care', 'забота'], ['share', 'делиться'], ['where', 'где']
+      ['here', 'здесь'], ['near', 'рядом'], ['dear', 'дорогой'], ['care', 'забота'], ['share', 'делиться'], ['where', 'где'],
+      ['there', 'там'], ['pear', 'груша'], ['square', 'квадрат'], ['wear', 'носить'], ['bear', 'медведь'], ['hare', 'заяц']
     ], closed: '', closedWords: [] }
 ];
  
