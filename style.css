@@ -245,4 +245,9 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .tab.active { background: #ff9800; color: #fff; transform: scale(1.06); }
 .rr-word { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .rr-word-text { font-size: 20px; font-weight: 700; }
-.rr-word-tr { font-size: 13px; color: #7a8a6a; font-weight: 600; }
+.rr-word-tr {
+  font-size: 16px;       /* было, например, 13-14px */
+  color: #4a4a4a;        /* было светлее, например #888 или #999 */
+  font-weight: 500;      /* чуть плотнее, чтобы лучше читалось */
+  margin-top: 2px;
+}
