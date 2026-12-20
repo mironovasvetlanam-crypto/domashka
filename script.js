@@ -49,18 +49,61 @@ function renderAlphabet(mode) {
 }
 
 // ===================== УЧИМСЯ ЧИТАТЬ ===================== 
- const READING_RULES = [
-  { title: 'A', open: '[eɪ]', openWords: ['cake', 'snake', 'lake', 'plane', 'Jane', 'name', 'plate', 'Dave'], closed: '[æ]', closedWords: ['cat', 'fat', 'hat', 'bat', 'cap', 'black', 'can', 'hand', 'man', 'Dan', 'and', 'have', 'ant', 'has', 'Pam'] },
-  { title: 'I', open: '[aɪ]', openWords: ['bike', 'like', 'Mike', 'kite', 'write', 'white', 'fine', 'nine', 'ride', 'drive', 'five', 'ice', 'I', 'hi'], closed: '[ɪ]', closedWords: ['milk', 'pink', 'Kim', 'sit', 'big', 'swim', 'rich', 'is', 'sister', 'kitten', 'little', 'listen'] },
-  { title: 'E', open: '[iː]', openWords: ['we', 'me', 'be', 'he', 'she', 'Pete'], closed: '[e]', closedWords: ['zebra', 'seven', 'desk', 'men', 'ten', 'pen', 'hen', 'red', 'bed', 'wet', 'egg', 'leg', 'dress', 'elf', 'Ken'] },
-  { title: 'Y', open: '[aɪ]', openWords: ['my', 'fly', 'sky', 'why', 'try'], closed: '[ɪ]', closedWords: ['happy', 'funny', 'puppy', 'silly', 'candy'] },
-  { title: 'O', open: '[əʊ]', openWords: ['no', 'go', 'home', 'nose', 'rose'], closed: '[ɒ]', closedWords: ['dog', 'box', 'hot', 'fox', 'top'] },
-  { title: 'U', open: '[juː]', openWords: ['use', 'cute', 'music', 'pupil', 'tulip'], closed: '[ʌ]', closedWords: ['cup', 'bus', 'sun', 'run', 'nut'] },
-  { title: 'EE, EA', open: '[iː]', openWords: ['see', 'tree', 'green', 'tea', 'meat'], closed: '', closedWords: [] },
-  { title: 'TH, WH, SH, PH, CH', open: '[θ], [ð], [w], [ʃ], [f], [tʃ]', openWords: ['three', 'this', 'what', 'she', 'phone', 'chair'], closed: '', closedWords: [] },
-  { title: 'NG, CK', open: '[ŋ], [k]', openWords: ['sing', 'ring', 'long', 'black', 'clock', 'duck'], closed: '', closedWords: [] },
-  { title: 'AY, EY, OY', open: '[eɪ], [eɪ], [ɔɪ]', openWords: ['day', 'play', 'grey', 'they', 'boy', 'toy'], closed: '', closedWords: [] },
-  { title: 'ERE, EAR, ARE', open: '[ɪə], [ɪə], [eə]', openWords: ['here', 'near', 'dear', 'care', 'share', 'where'], closed: '', closedWords: [] }
+const READING_RULES = [
+  { title: 'A', open: '[eɪ]', openWords: [
+      ['cake', 'торт'], ['snake', 'змея'], ['lake', 'озеро'], ['plane', 'самолёт'], ['Jane', 'Джейн'],
+      ['name', 'имя'], ['plate', 'тарелка'], ['Dave', 'Дейв']
+    ], closed: '[æ]', closedWords: [
+      ['cat', 'кошка'], ['fat', 'толстый'], ['hat', 'шляпа'], ['bat', 'летучая мышь'], ['cap', 'кепка'],
+      ['black', 'чёрный'], ['can', 'уметь'], ['hand', 'рука'], ['man', 'мужчина'], ['Dan', 'Дэн'],
+      ['and', 'и'], ['have', 'иметь'], ['ant', 'муравей'], ['has', 'имеет'], ['Pam', 'Пэм']
+    ] },
+  { title: 'I', open: '[aɪ]', openWords: [
+      ['bike', 'велосипед'], ['like', 'нравиться'], ['Mike', 'Майк'], ['kite', 'воздушный змей'], ['write', 'писать'],
+      ['white', 'белый'], ['fine', 'хороший'], ['nine', 'девять'], ['ride', 'кататься'], ['drive', 'водить'],
+      ['five', 'пять'], ['ice', 'лёд'], ['I', 'я'], ['hi', 'привет']
+    ], closed: '[ɪ]', closedWords: [
+      ['milk', 'молоко'], ['pink', 'розовый'], ['Kim', 'Ким'], ['sit', 'сидеть'], ['big', 'большой'],
+      ['swim', 'плавать'], ['rich', 'богатый'], ['is', 'есть'], ['sister', 'сестра'], ['kitten', 'котёнок'],
+      ['little', 'маленький'], ['listen', 'слушать']
+    ] },
+  { title: 'E', open: '[iː]', openWords: [
+      ['we', 'мы'], ['me', 'мне'], ['be', 'быть'], ['he', 'он'], ['she', 'она'], ['Pete', 'Пит']
+    ], closed: '[e]', closedWords: [
+      ['zebra', 'зебра'], ['seven', 'семь'], ['desk', 'парта'], ['men', 'мужчины'], ['ten', 'десять'],
+      ['pen', 'ручка'], ['hen', 'курица'], ['red', 'красный'], ['bed', 'кровать'], ['wet', 'мокрый'],
+      ['egg', 'яйцо'], ['leg', 'нога'], ['dress', 'платье'], ['elf', 'эльф'], ['Ken', 'Кен']
+    ] },
+  { title: 'Y', open: '[aɪ]', openWords: [
+      ['my', 'мой'], ['fly', 'летать'], ['sky', 'небо'], ['why', 'почему'], ['try', 'пробовать']
+    ], closed: '[ɪ]', closedWords: [
+      ['happy', 'счастливый'], ['funny', 'смешной'], ['puppy', 'щенок'], ['silly', 'глупый'], ['candy', 'конфета']
+    ] },
+  { title: 'O', open: '[əʊ]', openWords: [
+      ['no', 'нет'], ['go', 'идти'], ['home', 'дом'], ['nose', 'нос'], ['rose', 'роза']
+    ], closed: '[ɒ]', closedWords: [
+      ['dog', 'собака'], ['box', 'коробка'], ['hot', 'горячий'], ['fox', 'лиса'], ['top', 'верх']
+    ] },
+  { title: 'U', open: '[juː]', openWords: [
+      ['use', 'использовать'], ['cute', 'милый'], ['music', 'музыка'], ['pupil', 'ученик'], ['tulip', 'тюльпан']
+    ], closed: '[ʌ]', closedWords: [
+      ['cup', 'чашка'], ['bus', 'автобус'], ['sun', 'солнце'], ['run', 'бежать'], ['nut', 'орех']
+    ] },
+  { title: 'EE, EA', open: '[iː]', openWords: [
+      ['see', 'видеть'], ['tree', 'дерево'], ['green', 'зелёный'], ['tea', 'чай'], ['meat', 'мясо']
+    ], closed: '', closedWords: [] },
+  { title: 'TH, WH, SH, PH, CH', open: '[θ], [ð], [w], [ʃ], [f], [tʃ]', openWords: [
+      ['three', 'три'], ['this', 'это'], ['what', 'что'], ['she', 'она'], ['phone', 'телефон'], ['chair', 'стул']
+    ], closed: '', closedWords: [] },
+  { title: 'NG, CK', open: '[ŋ], [k]', openWords: [
+      ['sing', 'петь'], ['ring', 'звонить'], ['long', 'длинный'], ['black', 'чёрный'], ['clock', 'часы'], ['duck', 'утка']
+    ], closed: '', closedWords: [] },
+  { title: 'AY, EY, OY', open: '[eɪ], [eɪ], [ɔɪ]', openWords: [
+      ['day', 'день'], ['play', 'играть'], ['grey', 'серый'], ['they', 'они'], ['boy', 'мальчик'], ['toy', 'игрушка']
+    ], closed: '', closedWords: [] },
+  { title: 'ERE, EAR, ARE', open: '[ɪə], [ɪə], [eə]', openWords: [
+      ['here', 'здесь'], ['near', 'рядом'], ['dear', 'дорогой'], ['care', 'забота'], ['share', 'делиться'], ['where', 'где']
+    ], closed: '', closedWords: [] }
 ];
  
 let rrSetIndex = 0;
