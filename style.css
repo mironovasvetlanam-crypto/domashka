@@ -246,8 +246,15 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .rr-word { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .rr-word-text { font-size: 20px; font-weight: 700; }
 .rr-word-tr {
-  font-size: 16px;       /* было, например, 13-14px */
-  color: #4a4a4a;        /* было светлее, например #888 или #999 */
-  font-weight: 500;      /* чуть плотнее, чтобы лучше читалось */
+  font-size: 16px;
+  color: #4a4a4a;
+  font-weight: 500;
   margin-top: 2px;
+}
+.rr-cols { display: grid; gap: 12px; }
+.rr-cols.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.rr-cols.cols-3 { grid-template-columns: repeat(3, 1fr); }
+ 
+@media (max-width: 600px) {
+  .rr-cols.cols-3 { grid-template-columns: repeat(2, 1fr); }
 }
