@@ -133,7 +133,7 @@ const READING_RULES = [
         ['day','день'],['play','играть'],['way','путь'],['say','говорить'],['today','сегодня'],['Friday','пятница']
       ]},
       { title: 'ey', sound: '[eɪ]', words: [
-        ['grey','серый'],['they','они'],['hey','эй'],['obey','слушаться'],['prey','добыча']
+        ['grey','серый'],['they','они'],['hey','эй'],['obey','слушаться'],['valley','долина']
       ]},
       { title: 'oy', sound: '[ɔɪ]', words: [
         ['boy','мальчик'],['toy','игрушка'],['joy','радость'],['enjoy','наслаждаться'],['royal','королевский']
@@ -194,44 +194,35 @@ function renderReadingRule(index) {
     return b;
   };
 
-  const showWords = (words, container) => {
-    if (!words || words.length === 0) return;
-    const shuffled = [...words].sort(() => Math.random() - 0.5);
+  const showColumnWords = (column, container) => {
+    const wordsArr = column.words || [];
+    if (!wordsArr.length) return;
+
+    const shuffled = [...wordsArr].sort(() => Math.random() - 0.5);
     const pageSize = 5;
     const pages = Math.max(1, Math.ceil(shuffled.length / pageSize));
     const page = rrSetIndex % pages;
 
     let slice = shuffled.slice(page * pageSize, page * pageSize + pageSize);
-
-    // Если на последней странице меньше 5 слов — добираем с начала
     if (slice.length < pageSize && shuffled.length >= pageSize) {
       slice = slice.concat(shuffled.slice(0, pageSize - slice.length));
     }
 
-    slice.forEach(item => {
-      container.appendChild(makeWordBtn(item));
-    });
+    slice.forEach(item => container.appendChild(makeWordBtn(item)));
   };
 
-  if (rule.closed) {
-    const cols = document.createElement('div'); cols.className = 'rr-cols';
+  const cols = document.createElement('div');
+  cols.className = 'rr-cols cols-' + rule.columns.length;
 
-    const c1 = document.createElement('div'); c1.className = 'rr-col';
-    c1.innerHTML = '<div class="rr-col-title">Открытый слог<small>' + rule.open + '</small></div>';
-    showWords(rule.openWords, c1);
+  rule.columns.forEach(column => {
+    const c = document.createElement('div');
+    c.className = 'rr-col';
+    c.innerHTML = `<div class="rr-col-title">${column.title}<small>${column.sound || ''}</small></div>`;
+    showColumnWords(column, c);
+    cols.appendChild(c);
+  });
 
-    const c2 = document.createElement('div'); c2.className = 'rr-col';
-    c2.innerHTML = '<div class="rr-col-title">Закрытый слог<small>' + rule.closed + '</small></div>';
-    showWords(rule.closedWords, c2);
-
-    cols.appendChild(c1); cols.appendChild(c2);
-    row.appendChild(cols);
-  } else {
-    const c1 = document.createElement('div'); c1.className = 'rr-col';
-    c1.innerHTML = '<div class="rr-col-title">' + rule.open + '</div>';
-    showWords(rule.openWords, c1);
-    row.appendChild(c1);
-  }
+  row.appendChild(cols);
 
   const nextBtn = document.createElement('button');
   nextBtn.className = 'rr-next-btn';
