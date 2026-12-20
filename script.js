@@ -795,7 +795,7 @@ function showSostavAll() {
   document.getElementById('sostavAllScreen').style.display = 'block';
   const grid = document.getElementById('sostavAllGrid');
   grid.innerHTML = '';
-  [5,6,7,8,9].forEach(n => {
+  [2,3,4,5,6,7,8,9].forEach(n => {
     const col = document.createElement('div');
     col.className = 'sostav-all-col';
     let html = '<div class="sostav-all-col-title">Число ' + n + '</div>';
