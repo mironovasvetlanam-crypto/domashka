@@ -1609,11 +1609,23 @@ function showDrillChoose() {
   }
 }
 
+function renderDrillNumUI() {
+  document.getElementById('drillNumScreen').innerHTML =
+    '<div class="math-header-info">' +
+      '<span>Пример <span id="dnProgress">1</span> из <span id="dnTotal">10</span></span>' +
+      '<span class="math-score-badge">Правильно: <span id="dnScore">0</span></span>' +
+    '</div>' +
+    '<div class="math-task" id="dnTask">1 + 1 = ?</div>' +
+    '<div class="math-options" id="dnOptions"></div>' +
+    '<div class="math-praise" id="dnPraise"></div>' +
+    '<button class="math-back-btn" onclick="showDrillChoose()">← Прервать</button>';
+}
+
 function startDrillNum(num) {
+  renderDrillNumUI();
   drillNum = num;
   dnIdx = 0; dnScore = 0; dnLocked = false;
-  const base = (typeof MATH_BASE !== 'undefined' ? MATH_BASE : {});
-  dnList = (base[num] || []).slice();
+  dnList = (MATH_BASE[num] || []).slice();
   if (dnList.length === 0) {
     dnList = [];
     for (let i = 1; i <= 9; i++) {
