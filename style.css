@@ -274,9 +274,10 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 
 #nyDecor { display: none; }
 .new-year #nyDecor { display: block; }
-.ny-tree, .ny-snowman { position: fixed; bottom: 20px; font-size: 90px; z-index: 1; pointer-events: none; }
-.ny-tree { left: 24px; }
-.ny-snowman { right: 24px; }
+.ny-tree, .ny-snowman {
+  position: fixed; bottom: 12px; font-size: 110px; z-index: 50;
+  pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18));
+}
+.ny-tree { left: 16px; }
+.ny-snowman { right: 16px; }
 @media (max-width: 900px) { #nyDecor { display: none !important; } }
-.snowflake { position: fixed; top: -30px; pointer-events: none; animation: snow-fall linear forwards; z-index: 9999; }
-@keyframes snow-fall { to { transform: translateY(110vh) rotate(360deg); } }
