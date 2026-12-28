@@ -1728,3 +1728,320 @@ function stopSnow() {
   snowInterval = null;
   document.querySelectorAll('.snowflake').forEach(s => s.remove());
 }
+// ===================== ГРАММАТИКА: PRESENT SIMPLE =====================
+const GRAMMAR = {
+  choose: [
+    { sentence: 'I ___ milk every day.', options: ['drink', 'drinks', 'drinking'], answer: 'drink', audio: 'I drink milk every day.', ru: 'Я пью молоко каждый день.' },
+    { sentence: 'He ___ to school.', options: ['go', 'goes', 'going'], answer: 'goes', audio: 'He goes to school.', ru: 'Он ходит в школу.' },
+    { sentence: 'She ___ apples.', options: ['like', 'likes', 'liking'], answer: 'likes', audio: 'She likes apples.', ru: 'Она любит яблоки.' },
+    { sentence: 'We ___ football.', options: ['play', 'plays', 'playing'], answer: 'play', audio: 'We play football.', ru: 'Мы играем в футбол.' },
+    { sentence: 'They ___ TV in the evening.', options: ['watch', 'watches', 'watching'], answer: 'watch', audio: 'They watch TV in the evening.', ru: 'Они смотрят телевизор вечером.' },
+    { sentence: 'My cat ___ fish.', options: ['eat', 'eats', 'eating'], answer: 'eats', audio: 'My cat eats fish.', ru: 'Мой кот ест рыбу.' },
+    { sentence: 'You ___ English.', options: ['speak', 'speaks', 'speaking'], answer: 'speak', audio: 'You speak English.', ru: 'Ты говоришь по-английски.' },
+    { sentence: 'It ___ in winter.', options: ['snow', 'snows', 'snowing'], answer: 'snows', audio: 'It snows in winter.', ru: 'Зимой идёт снег.' },
+    { sentence: 'I ___ not like coffee.', options: ['do', 'does', 'did'], answer: 'do', audio: 'I do not like coffee.', ru: 'Я не люблю кофе.' },
+    { sentence: 'She ___ not play football.', options: ['do', 'does', 'did'], answer: 'does', audio: 'She does not play football.', ru: 'Она не играет в футбол.' },
+    { sentence: '___ you like ice cream?', options: ['Do', 'Does', 'Is'], answer: 'Do', audio: 'Do you like ice cream?', ru: 'Ты любишь мороженое?' },
+    { sentence: '___ he read books?', options: ['Do', 'Does', 'Is'], answer: 'Does', audio: 'Does he read books?', ru: 'Он читает книги?' },
+    { sentence: 'They ___ not go to school on Sunday.', options: ['do', 'does', 'are'], answer: 'do', audio: 'They do not go to school on Sunday.', ru: 'Они не ходят в школу в воскресенье.' },
+    { sentence: '___ she swim well?', options: ['Do', 'Does', 'Is'], answer: 'Does', audio: 'Does she swim well?', ru: 'Она хорошо плавает?' },
+    { sentence: 'He ___ not watch TV.', options: ['do', 'does', 'is'], answer: 'does', audio: 'He does not watch TV.', ru: 'Он не смотрит телевизор.' }
+  ],
+  build: [
+    { words: ['I', 'drink', 'milk'], answer: 'I drink milk.', audio: 'I drink milk.', ru: 'Я пью молоко.' },
+    { words: ['He', 'goes', 'to', 'school'], answer: 'He goes to school.', audio: 'He goes to school.', ru: 'Он ходит в школу.' },
+    { words: ['She', 'likes', 'apples'], answer: 'She likes apples.', audio: 'She likes apples.', ru: 'Она любит яблоки.' },
+    { words: ['We', 'play', 'football'], answer: 'We play football.', audio: 'We play football.', ru: 'Мы играем в футбол.' },
+    { words: ['They', 'watch', 'TV'], answer: 'They watch TV.', audio: 'They watch TV.', ru: 'Они смотрят телевизор.' },
+    { words: ['My', 'cat', 'eats', 'fish'], answer: 'My cat eats fish.', audio: 'My cat eats fish.', ru: 'Мой кот ест рыбу.' },
+    { words: ['Do', 'you', 'like', 'ice cream?'], answer: 'Do you like ice cream?', audio: 'Do you like ice cream?', ru: 'Ты любишь мороженое?' },
+    { words: ['Does', 'he', 'read', 'books?'], answer: 'Does he read books?', audio: 'Does he read books?', ru: 'Он читает книги?' },
+    { words: ['I', "don't", 'like', 'coffee'], answer: "I don't like coffee.", audio: "I don't like coffee.", ru: 'Я не люблю кофе.' },
+    { words: ['She', "doesn't", 'play', 'football'], answer: "She doesn't play football.", audio: "She doesn't play football.", ru: 'Она не играет в футбол.' }
+  ],
+  error: [
+    { wrong: 'He drink milk.', options: ['He drinks milk.', 'He drink milk.', 'He drinking milk.'], answer: 'He drinks milk.', audio: 'He drinks milk.', ru: 'Он пьёт молоко.' },
+    { wrong: 'She like apples.', options: ['She likes apples.', 'She like apples.', 'She liking apples.'], answer: 'She likes apples.', audio: 'She likes apples.', ru: 'Она любит яблоки.' },
+    { wrong: 'They goes to school.', options: ['They go to school.', 'They goes to school.', 'They going to school.'], answer: 'They go to school.', audio: 'They go to school.', ru: 'Они ходят в школу.' },
+    { wrong: "I doesn't like coffee.", options: ["I don't like coffee.", "I doesn't like coffee.", "I not like coffee."], answer: "I don't like coffee.", audio: "I don't like coffee.", ru: 'Я не люблю кофе.' },
+    { wrong: 'Do he read books?', options: ['Does he read books?', 'Do he read books?', 'Is he read books?'], answer: 'Does he read books?', audio: 'Does he read books?', ru: 'Он читает книги?' },
+    { wrong: 'Does you like ice cream?', options: ['Do you like ice cream?', 'Does you like ice cream?', 'Are you like ice cream?'], answer: 'Do you like ice cream?', audio: 'Do you like ice cream?', ru: 'Ты любишь мороженое?' },
+    { wrong: 'My cat eat fish.', options: ['My cat eats fish.', 'My cat eat fish.', 'My cat eating fish.'], answer: 'My cat eats fish.', audio: 'My cat eats fish.', ru: 'Мой кот ест рыбу.' },
+    { wrong: 'We plays football.', options: ['We play football.', 'We plays football.', 'We playing football.'], answer: 'We play football.', audio: 'We play football.', ru: 'Мы играем в футбол.' }
+  ]
+};
+
+let gcIdx = 0, gcScore = 0, gcLocked = false, currentChoose = null;
+let gbIdx = 0, gbScore = 0, gbCurrent = [], currentBuild = null;
+let geIdx = 0, geScore = 0, geLocked = false, currentError = null;
+
+function showGrammar() {
+  showScreen('grammarScreen');
+  showGrammarMenu();
+}
+
+function showGrammarMenu() {
+  document.getElementById('grammarMenu').style.display = 'block';
+  const c = document.getElementById('grammarContent');
+  c.style.display = 'none';
+  c.innerHTML = '';
+}
+
+function openGrammarRule() {
+  document.getElementById('grammarMenu').style.display = 'none';
+  const c = document.getElementById('grammarContent');
+  c.style.display = 'block';
+  c.innerHTML =
+    '<div class="hint-line">Present Simple — простое настоящее время</div>' +
+    '<table class="g-rule-table">' +
+      '<tr><th>Утверждение</th><th>Отрицание</th><th>Вопрос</th></tr>' +
+      '<tr>' +
+        '<td>I drink<br>You drink<br>He drink<b>s</b><br>She drink<b>s</b><br>It drink<b>s</b><br>We drink<br>You drink<br>They drink</td>' +
+        '<td>I <b>don\'t</b> drink<br>You <b>don\'t</b> drink<br>He <b>doesn\'t</b> drink<br>She <b>doesn\'t</b> drink<br>It <b>doesn\'t</b> drink<br>We <b>don\'t</b> drink<br>You <b>don\'t</b> drink<br>They <b>don\'t</b> drink</td>' +
+        '<td><b>Do</b> I drink?<br><b>Do</b> you drink?<br><b>Does</b> he drink?<br><b>Does</b> she drink?<br><b>Does</b> it drink?<br><b>Do</b> we drink?<br><b>Do</b> you drink?<br><b>Do</b> they drink?</td>' +
+      '</tr>' +
+    '</table>' +
+    '<div class="hint-line">Запомни: he / she / it → +s; отрицание и вопрос → do / does.</div>' +
+    '<button class="math-back-btn" onclick="showGrammarMenu()">← К разделам</button>';
+}
+
+function startGrammarChoose() {
+  document.getElementById('grammarMenu').style.display = 'none';
+  const c = document.getElementById('grammarContent');
+  c.style.display = 'block';
+  gcIdx = 0; gcScore = 0; gcLocked = false;
+  loadGrammarChoose();
+}
+
+function loadGrammarChoose() {
+  const c = document.getElementById('grammarContent');
+  if (gcIdx >= GRAMMAR.choose.length) {
+    c.innerHTML =
+      '<div class="big-emoji">🏆</div>' +
+      '<div class="math-result-title">Отлично! Тренировка пройдена!</div>' +
+      '<div class="math-result-score">Правильно: ' + gcScore + ' из ' + GRAMMAR.choose.length + '</div>' +
+      '<button class="math-start-btn" onclick="startGrammarChoose()">Ещё раз</button>' +
+      '<button class="math-back-btn" onclick="showGrammarMenu()">← К разделам</button>';
+    return;
+  }
+  const q = GRAMMAR.choose[gcIdx];
+  currentChoose = q;
+  gcLocked = false;
+  c.innerHTML =
+    '<div class="math-header-info"><span>Задание ' + (gcIdx + 1) + ' из ' + GRAMMAR.choose.length + '</span><span class="math-score-badge">Правильно: ' + gcScore + '</span></div>' +
+    '<div class="g-sentence">' + q.sentence.replace('___', '<span class="blank">___</span>') + '</div>' +
+    '<div id="gOptions"></div>' +
+    '<div class="msg" id="gMsg"></div>' +
+    '<div class="g-translation" id="gTrans"></div>' +
+    '<button class="math-start-btn" id="gNext" style="display:none" onclick="nextGrammarChoose()">Дальше</button>' +
+    '<button class="math-back-btn" onclick="showGrammarMenu()">← К разделам</button>';
+  const opts = document.getElementById('gOptions');
+  q.options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'g-option-btn';
+    b.textContent = opt;
+    b.onclick = () => checkGrammarChoose(opt, b);
+    opts.appendChild(b);
+  });
+}
+
+function checkGrammarChoose(opt, btn) {
+  if (gcLocked) return;
+  gcLocked = true;
+  const q = currentChoose;
+  const msg = document.getElementById('gMsg');
+  if (opt === q.answer) {
+    btn.classList.add('correct');
+    gcScore++;
+    ding();
+    speak(q.audio, null);
+    msg.className = 'msg good';
+    msg.textContent = '🎉 Правильно!';
+    if ([5, 7, 10].includes(gcScore)) confetti();
+  } else {
+    btn.classList.add('wrong');
+    msg.className = 'msg bad';
+    msg.textContent = 'Правильный ответ: ' + q.answer;
+    document.querySelectorAll('#gOptions .g-option-btn').forEach(x => {
+      if (x.textContent === q.answer) x.classList.add('correct');
+    });
+  }
+  document.getElementById('gTrans').textContent = q.ru;
+  document.getElementById('gNext').style.display = 'block';
+}
+
+function nextGrammarChoose() {
+  gcIdx++;
+  loadGrammarChoose();
+}
+
+function startGrammarBuild() {
+  document.getElementById('grammarMenu').style.display = 'none';
+  const c = document.getElementById('grammarContent');
+  c.style.display = 'block';
+  gbIdx = 0; gbScore = 0; gbCurrent = [];
+  loadGrammarBuild();
+}
+
+function loadGrammarBuild() {
+  const c = document.getElementById('grammarContent');
+  if (gbIdx >= GRAMMAR.build.length) {
+    c.innerHTML =
+      '<div class="big-emoji">🏆</div>' +
+      '<div class="math-result-title">Отлично! Тренировка пройдена!</div>' +
+      '<div class="math-result-score">Правильно: ' + gbScore + ' из ' + GRAMMAR.build.length + '</div>' +
+      '<button class="math-start-btn" onclick="startGrammarBuild()">Ещё раз</button>' +
+      '<button class="math-back-btn" onclick="showGrammarMenu()">← К разделам</button>';
+    return;
+  }
+  const q = GRAMMAR.build[gbIdx];
+  currentBuild = q;
+  gbCurrent = [];
+  const shuffled = q.words.slice().sort(() => Math.random() - 0.5);
+  c.innerHTML =
+    '<div class="math-header-info"><span>Задание ' + (gbIdx + 1) + ' из ' + GRAMMAR.build.length + '</span><span class="math-score-badge">Правильно: ' + gbScore + '</span></div>' +
+    '<div class="g-translation">Собери предложение: «' + q.ru + '»</div>' +
+    '<div class="g-build-slots" id="gbSlots"></div>' +
+    '<div class="g-words" id="gbWords"></div>' +
+    '<div class="msg" id="gbMsg"></div>' +
+    '<button class="math-start-btn" id="gbCheck" onclick="checkGrammarBuild()">Проверить</button>' +
+    '<button class="math-back-btn" onclick="resetGrammarBuild()">Сбросить</button>' +
+    '<button class="math-start-btn" id="gbNext" style="display:none" onclick="nextGrammarBuild()">Дальше</button>' +
+    '<button class="math-back-btn" onclick="showGrammarMenu()">← К разделам</button>';
+  const slots = document.getElementById('gbSlots');
+  q.words.forEach(() => {
+    const s = document.createElement('div');
+    s.className = 'g-build-slot';
+    slots.appendChild(s);
+  });
+  const wordsBox = document.getElementById('gbWords');
+  shuffled.forEach(w => {
+    const b = document.createElement('button');
+    b.className = 'g-word-btn';
+    b.textContent = w;
+    b.onclick = () => addGrammarWord(w, b);
+    wordsBox.appendChild(b);
+  });
+}
+
+function addGrammarWord(w, btn) {
+  if (gbCurrent.length >= currentBuild.words.length) return;
+  gbCurrent.push(w);
+  btn.style.display = 'none';
+  updateGrammarSlots();
+}
+
+function updateGrammarSlots() {
+  const slots = document.querySelectorAll('#gbSlots .g-build-slot');
+  slots.forEach((s, i) => {
+    s.textContent = gbCurrent[i] || '';
+  });
+}
+
+function resetGrammarBuild() {
+  gbCurrent = [];
+  document.querySelectorAll('#gbWords .g-word-btn').forEach(b => b.style.display = 'inline-block');
+  updateGrammarSlots();
+  const msg = document.getElementById('gbMsg');
+  if (msg) msg.textContent = '';
+}
+
+function checkGrammarBuild() {
+  const msg = document.getElementById('gbMsg');
+  if (gbCurrent.length < currentBuild.words.length) {
+    msg.className = 'msg bad';
+    msg.textContent = 'Сначала собери все слова.';
+    return;
+  }
+  const answer = gbCurrent.join(' ');
+  if (answer === currentBuild.answer) {
+    gbScore++;
+    ding();
+    speak(currentBuild.audio, null);
+    msg.className = 'msg good';
+    msg.textContent = '🎉 Правильно!';
+    document.getElementById('gbCheck').style.display = 'none';
+    document.getElementById('gbNext').style.display = 'block';
+    if ([5, 7, 10].includes(gbScore)) confetti();
+  } else {
+    msg.className = 'msg bad';
+    msg.textContent = 'Порядок слов неверный. Попробуй ещё!';
+    setTimeout(resetGrammarBuild, 700);
+  }
+}
+
+function nextGrammarBuild() {
+  gbIdx++;
+  loadGrammarBuild();
+}
+
+function startGrammarError() {
+  document.getElementById('grammarMenu').style.display = 'none';
+  const c = document.getElementById('grammarContent');
+  c.style.display = 'block';
+  geIdx = 0; geScore = 0; geLocked = false;
+  loadGrammarError();
+}
+
+function loadGrammarError() {
+  const c = document.getElementById('grammarContent');
+  if (geIdx >= GRAMMAR.error.length) {
+    c.innerHTML =
+      '<div class="big-emoji">🏆</div>' +
+      '<div class="math-result-title">Отлично! Тренировка пройдена!</div>' +
+      '<div class="math-result-score">Правильно: ' + geScore + ' из ' + GRAMMAR.error.length + '</div>' +
+      '<button class="math-start-btn" onclick="startGrammarError()">Ещё раз</button>' +
+      '<button class="math-back-btn" onclick="showGrammarMenu()">← К разделам</button>';
+    return;
+  }
+  const q = GRAMMAR.error[geIdx];
+  currentError = q;
+  geLocked = false;
+  c.innerHTML =
+    '<div class="math-header-info"><span>Задание ' + (geIdx + 1) + ' из ' + GRAMMAR.error.length + '</span><span class="math-score-badge">Правильно: ' + geScore + '</span></div>' +
+    '<div class="hint-line">Найди ошибку и выбери правильный вариант:</div>' +
+    '<div class="g-error-sentence">' + q.wrong + '</div>' +
+    '<div id="geOptions"></div>' +
+    '<div class="msg" id="geMsg"></div>' +
+    '<div class="g-translation" id="geTrans"></div>' +
+    '<button class="math-start-btn" id="geNext" style="display:none" onclick="nextGrammarError()">Дальше</button>' +
+    '<button class="math-back-btn" onclick="showGrammarMenu()">← К разделам</button>';
+  const opts = document.getElementById('geOptions');
+  q.options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'g-option-btn';
+    b.textContent = opt;
+    b.onclick = () => checkGrammarError(opt, b);
+    opts.appendChild(b);
+  });
+}
+
+function checkGrammarError(opt, btn) {
+  if (geLocked) return;
+  geLocked = true;
+  const q = currentError;
+  const msg = document.getElementById('geMsg');
+  if (opt === q.answer) {
+    btn.classList.add('correct');
+    geScore++;
+    ding();
+    speak(q.audio, null);
+    msg.className = 'msg good';
+    msg.textContent = '🎉 Правильно!';
+    if ([5, 7, 10].includes(geScore)) confetti();
+  } else {
+    btn.classList.add('wrong');
+    msg.className = 'msg bad';
+    msg.textContent = 'Правильный вариант: ' + q.answer;
+    document.querySelectorAll('#geOptions .g-option-btn').forEach(x => {
+      if (x.textContent === q.answer) x.classList.add('correct');
+    });
+  }
+  document.getElementById('geTrans').textContent = q.ru;
+  document.getElementById('geNext').style.display = 'block';
+}
+
+function nextGrammarError() {
+  geIdx++;
+  loadGrammarError();
+}
