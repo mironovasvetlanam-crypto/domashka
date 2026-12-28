@@ -1997,8 +1997,7 @@ function loadGrammarError() {
   geLocked = false;
   c.innerHTML =
     '<div class="math-header-info"><span>Задание ' + (geIdx + 1) + ' из ' + GRAMMAR.error.length + '</span><span class="math-score-badge">Правильно: ' + geScore + '</span></div>' +
-    '<div class="hint-line">Найди ошибку и выбери правильный вариант:</div>' +
-    '<div class="g-error-sentence">' + q.wrong + '</div>' +
+    '<div class="hint-line">Выбери предложение, которое составлено правильно:</div>' +
     '<div id="geOptions"></div>' +
     '<div class="msg" id="geMsg"></div>' +
     '<div class="g-translation" id="geTrans"></div>' +
