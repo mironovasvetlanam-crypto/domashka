@@ -259,5 +259,24 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
   .rr-cols.cols-3 { grid-template-columns: repeat(2, 1fr); }
 }
 .new-year { background: linear-gradient(180deg, #d6ecff 0%, #eaf7ff 50%, #f5fbff 100%) !important; }
+.new-year-btn {
+  display: block; width: 72px; height: 72px; margin: 24px auto 0;
+  border-radius: 50%; border: none; cursor: pointer; font-size: 36px; line-height: 1;
+  background: radial-gradient(circle at 30% 30%, #fff 0%, #ff6b6b 35%, #c0392b 100%);
+  box-shadow: 0 6px 0 #8e1b1b, 0 8px 20px rgba(0,0,0,.25);
+  transition: .15s; font-family: inherit; color: #fff;
+}
+.new-year-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #8e1b1b; }
+.new-year-btn.active {
+  background: radial-gradient(circle at 30% 30%, #fff 0%, #7ec8e3 35%, #1e88e5 100%);
+  box-shadow: 0 6px 0 #0d47a1, 0 8px 20px rgba(0,0,0,.25);
+}
+
+#nyDecor { display: none; }
+.new-year #nyDecor { display: block; }
+.ny-tree, .ny-snowman { position: fixed; bottom: 20px; font-size: 90px; z-index: 1; pointer-events: none; }
+.ny-tree { left: 24px; }
+.ny-snowman { right: 24px; }
+@media (max-width: 900px) { #nyDecor { display: none !important; } }
 .snowflake { position: fixed; top: -30px; pointer-events: none; animation: snow-fall linear forwards; z-index: 9999; }
 @keyframes snow-fall { to { transform: translateY(110vh) rotate(360deg); } }
