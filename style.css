@@ -281,3 +281,37 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 .ny-tree { left: 16px; }
 .ny-snowman { right: 16px; }
 @media (max-width: 900px) { #nyDecor { display: none !important; } }
+/* Грамматика: правило и тренажёры */
+.g-rule-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+.g-rule-table th, .g-rule-table td { border:1px solid #cbd5e0; padding:8px; vertical-align:top; text-align:left; }
+.g-rule-table th { background:#e8f5e9; color:#2e7d32; }
+.g-rule-table b { color:#e65100; }
+.g-sentence { font-size:22px; font-weight:700; color:#2d3748; margin:18px 0; line-height:1.4; }
+.g-sentence .blank { color:#e65100; }
+.g-option-btn {
+  display:block; width:100%; max-width:320px; margin:8px auto; padding:14px;
+  font-size:20px; font-weight:700; font-family:inherit; background:#fff;
+  border:3px solid #cbd5e0; border-radius:15px; color:#2d3748; cursor:pointer; transition:.1s;
+}
+.g-option-btn:active { background:#edf2f7; }
+.g-option-btn.correct { background:#c6f6d5 !important; border-color:#48bb78 !important; color:#22543d !important; }
+.g-option-btn.wrong { background:#fed7d7 !important; border-color:#f56565 !important; color:#742a2a !important; }
+.g-build-slots {
+  min-height:52px; display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
+  margin:10px auto; padding:8px; background:#f3f9ec; border-radius:12px; max-width:520px;
+}
+.g-build-slot {
+  min-width:60px; height:46px; border-bottom:3px dashed #8bc34a;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; font-weight:700; padding:0 6px;
+}
+.g-words { display:flex; flex-wrap:wrap; justify-content:center; margin:10px 0; }
+.g-word-btn {
+  min-width:50px; height:46px; padding:0 12px; border-radius:10px;
+  border:2px solid #8bc34a; background:#fff; font-size:18px; font-weight:700;
+  cursor:pointer; font-family:inherit; transition:.15s; margin:4px;
+}
+.g-word-btn:hover { background:#f0f9e0; }
+.g-word-btn:active { transform:scale(.95); }
+.g-error-sentence { font-size:22px; font-weight:700; color:#c62828; margin:18px 0; }
+.g-translation { font-size:15px; color:#7a8a6a; margin-top:8px; font-style:italic; }
