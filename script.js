@@ -1715,11 +1715,12 @@ function startSnow() {
     s.className = 'snowflake';
     s.textContent = '❄️';
     s.style.left = Math.random() * 100 + 'vw';
-    s.style.animationDuration = (Math.random() * 3 + 2) + 's';
-    s.style.fontSize = (Math.random() * 20 + 14) + 'px';
+    s.style.animationDuration = (Math.random() * 4 + 6) + 's';
+    s.style.fontSize = (Math.random() * 10 + 12) + 'px';
+    s.style.opacity = 0.65;
     document.body.appendChild(s);
-    setTimeout(() => s.remove(), 5000);
-  }, 200);
+    setTimeout(() => s.remove(), 10000);
+  }, 500);
 }
 
 function stopSnow() {
