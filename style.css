@@ -258,6 +258,6 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
 @media (max-width: 600px) {
   .rr-cols.cols-3 { grid-template-columns: repeat(2, 1fr); }
 }
-.new-year { background: linear-gradient(180deg, #1e3a5f 0%, #2c5a7a 50%, #4a7a9a 100%) !important; }
+.new-year { background: linear-gradient(180deg, #d6ecff 0%, #eaf7ff 50%, #f5fbff 100%) !important; }
 .snowflake { position: fixed; top: -30px; pointer-events: none; animation: snow-fall linear forwards; z-index: 9999; }
 @keyframes snow-fall { to { transform: translateY(110vh) rotate(360deg); } }
