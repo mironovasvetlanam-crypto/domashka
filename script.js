@@ -1589,3 +1589,37 @@ document.getElementById('mathMatchBackBtn').onclick = () => showMathScreen('leve
 
 initVoices();
 showScreen('gradeScreen');
+// ===================== НОВОГОДНЕЕ НАСТРОЕНИЕ =====================
+let snowInterval = null;
+
+function toggleNewYear() {
+  document.body.classList.toggle('new-year');
+  const btn = document.getElementById('newYearBtn');
+  if (document.body.classList.contains('new-year')) {
+    btn.textContent = '🎄 Выключить новогоднее настроение';
+    startSnow();
+  } else {
+    btn.textContent = '🎄 Новогоднее настроение';
+    stopSnow();
+  }
+}
+
+function startSnow() {
+  if (snowInterval) return;
+  snowInterval = setInterval(() => {
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.textContent = '❄️';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    s.style.fontSize = (Math.random() * 20 + 14) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 5000);
+  }, 200);
+}
+
+function stopSnow() {
+  clearInterval(snowInterval);
+  snowInterval = null;
+  document.querySelectorAll('.snowflake').forEach(s => s.remove());
+}
