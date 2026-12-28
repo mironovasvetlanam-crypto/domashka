@@ -1589,6 +1589,103 @@ document.getElementById('mathMatchBackBtn').onclick = () => showMathScreen('leve
 
 initVoices();
 showScreen('gradeScreen');
+// ===================== ТРЕНИРОВКА НА ЧИСЛО (1 КЛАСС) =====================
+let drillNum = 3, dnIdx = 0, dnScore = 0, dnLocked = false, dnList = [];
+
+function showDrillChoose() {
+  showScreen('mathScreen');
+  ['math1Menu','math4Menu','math4Block','sostavScreen','sostavAllScreen','sravniScreen','drill3Screen','drillChooseScreen','drillNumScreen','wordProblemsScreen','lengthScreen','weightScreen','weightQuizScreen','clockRussianScreen','mathSoonScreen'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
+  });
+  document.getElementById('drillChooseScreen').style.display = 'block';
+  const grid = document.getElementById('drillChooseGrid');
+  grid.innerHTML = '';
+  for (let i = 1; i <= 9; i++) {
+    const b = document.createElement('button');
+    b.className = 'math-level-btn';
+    b.textContent = i;
+    b.onclick = () => startDrillNum(i);
+    grid.appendChild(b);
+  }
+}
+
+function startDrillNum(num) {
+  drillNum = num;
+  dnIdx = 0; dnScore = 0; dnLocked = false;
+  const base = (typeof MATH_BASE !== 'undefined' ? MATH_BASE : {});
+  dnList = (base[num] || []).slice();
+  if (dnList.length === 0) {
+    dnList = [];
+    for (let i = 1; i <= 9; i++) {
+      dnList.push({ a: i, op: '+', b: num, ans: i + num });
+      if (i + num <= 10) dnList.push({ a: i + num, op: '-', b: num, ans: i });
+    }
+    dnList.sort(() => Math.random() - 0.5);
+    dnList = dnList.slice(0, 15);
+  } else {
+    dnList.sort(() => Math.random() - 0.5);
+  }
+  document.getElementById('dnTotal').textContent = dnList.length;
+  document.getElementById('dnScore').textContent = '0';
+  showScreen('mathScreen');
+  document.getElementById('drillChooseScreen').style.display = 'none';
+  document.getElementById('drillNumScreen').style.display = 'block';
+  loadDrillNum();
+}
+
+function loadDrillNum() {
+  if (dnIdx >= dnList.length) {
+    document.getElementById('drillNumScreen').innerHTML = `
+      <div class="big-emoji">🏆</div>
+      <div class="math-result-title">Отлично! Тренировка на ${drillNum} пройдена!</div>
+      <div class="math-result-score">Правильно: ${dnScore} из ${dnList.length}</div>
+      <button class="math-start-btn" onclick="startDrillNum(${drillNum})">Ещё раз</button>
+      <button class="math-back-btn" onclick="showDrillChoose()">← В меню</button>`;
+    return;
+  }
+  dnLocked = false;
+  document.getElementById('dnPraise').classList.remove('show');
+  document.getElementById('dnProgress').textContent = dnIdx + 1;
+  const q = dnList[dnIdx];
+  document.getElementById('dnTask').textContent = `${q.a} ${q.op} ${q.b} = ?`;
+  const opts = [q.ans];
+  while (opts.length < 4) {
+    let f = Math.max(0, q.ans + Math.floor(Math.random() * 7) - 3);
+    if (!opts.includes(f)) opts.push(f);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  const box = document.getElementById('dnOptions'); box.innerHTML = '';
+  opts.forEach(o => {
+    const b = document.createElement('button'); b.className = 'math-option-btn'; b.textContent = o;
+    b.onclick = () => checkDrillNum(o, q.ans, b);
+    box.appendChild(b);
+  });
+}
+
+function checkDrillNum(u, correct, btn) {
+  if (dnLocked) return;
+  dnLocked = true;
+  if (u === correct) {
+    btn.classList.add('correct');
+    dnScore++;
+    document.getElementById('dnScore').textContent = dnScore;
+    ding();
+    if ([5, 7, 10].includes(dnScore)) {
+      const el = document.getElementById('dnPraise');
+      el.textContent = dnScore === 10 ? '🏆 Просто молодчина!' : (dnScore === 7 ? '🌟 Умница!' : '👍 Молодец!');
+      el.classList.add('show');
+      if (dnScore === 10) confetti();
+    }
+    setTimeout(() => { dnIdx++; loadDrillNum(); }, 1000);
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('#dnOptions .math-option-btn').forEach(x => {
+      if (parseInt(x.textContent) === correct) x.classList.add('correct');
+    });
+    setTimeout(() => { dnIdx++; loadDrillNum(); }, 1500);
+  }
+}
+
 // ===================== НОВОГОДНЕЕ НАСТРОЕНИЕ =====================
 let snowInterval = null;
 
