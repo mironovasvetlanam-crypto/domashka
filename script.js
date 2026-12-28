@@ -1690,15 +1690,10 @@ function checkDrillNum(u, correct, btn) {
 let snowInterval = null;
 
 function toggleNewYear() {
-  document.body.classList.toggle('new-year');
+  const on = document.body.classList.toggle('new-year');
   const btn = document.getElementById('newYearBtn');
-  if (document.body.classList.contains('new-year')) {
-    btn.textContent = '🎄 Выключить новогоднее настроение';
-    startSnow();
-  } else {
-    btn.textContent = '🎄 Новогоднее настроение';
-    stopSnow();
-  }
+  if (btn) btn.classList.toggle('active', on);
+  if (on) startSnow(); else stopSnow();
 }
 
 function startSnow() {
