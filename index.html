@@ -90,7 +90,22 @@
         <div class="math-praise" id="d3Praise"></div>
         <button class="math-back-btn" onclick="backToMath1Menu()">← Прервать</button>
       </div>
+<div id="drillChooseScreen" style="display:none;">
+  <div class="math-subtitle">Выбери число для тренировки</div>
+  <div class="math-level-grid" id="drillChooseGrid"></div>
+  <button class="math-back-btn" onclick="backToMath1Menu()">← Назад</button>
+</div>
 
+<div id="drillNumScreen" style="display:none;">
+  <div class="math-header-info">
+    <span>Пример <span id="dnProgress">1</span> из <span id="dnTotal">10</span></span>
+    <span class="math-score-badge">Правильно: <span id="dnScore">0</span></span>
+  </div>
+  <div class="math-task" id="dnTask">1 + 1 = ?</div>
+  <div class="math-options" id="dnOptions"></div>
+  <div class="math-praise" id="dnPraise"></div>
+  <button class="math-back-btn" onclick="showDrillChoose()">← Прервать</button>
+</div>
       <div id="mathSoonScreen" style="display:none;">
         <div class="big-emoji">🚧</div>
         <div class="math-subtitle">Математика для этого класса скоро появится</div>
