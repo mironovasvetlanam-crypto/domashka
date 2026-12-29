@@ -1699,6 +1699,8 @@ function checkDrillNum(u, correct, btn) {
 // ===================== НОВОГОДНЕЕ НАСТРОЕНИЕ =====================
 let snowInterval = null;
 
+let snowTimer = null;
+
 function toggleNewYear() {
   const on = document.body.classList.toggle('new-year');
   const btn = document.getElementById('newYearBtn');
@@ -1706,25 +1708,28 @@ function toggleNewYear() {
   if (on) startSnow(); else stopSnow();
 }
 
+function createSnowflake() {
+  const decor = document.getElementById('nyDecor');
+  if (!decor) return;
+  const s = document.createElement('div');
+  s.className = 'snowflake';
+  s.textContent = Math.random() > 0.5 ? '❄️' : '❄';
+  s.style.left = (Math.random() * 96) + 'vw';
+  s.style.fontSize = (14 + Math.random() * 18) + 'px';
+  s.style.animationDuration = (4 + Math.random() * 4) + 's';
+  decor.appendChild(s);
+  setTimeout(() => s.remove(), 8500);
+}
+
 function startSnow() {
-  if (snowInterval) return;
-  snowInterval = setInterval(() => {
-    const s = document.createElement('div');
-    s.className = 'snowflake';
-    s.textContent = '❄️';
-    s.style.left = Math.random() * 100 + 'vw';
-    s.style.animationDuration = (Math.random() * 4 + 6) + 's';
-    s.style.fontSize = (Math.random() * 10 + 12) + 'px';
-    s.style.opacity = 0.65;
-    document.body.appendChild(s);
-    setTimeout(() => s.remove(), 10000);
-  }, 500);
+  stopSnow();
+  for (let i = 0; i < 15; i++) setTimeout(createSnowflake, i * 150);
+  snowTimer = setInterval(createSnowflake, 250);
 }
 
 function stopSnow() {
-  clearInterval(snowInterval);
-  snowInterval = null;
-  document.querySelectorAll('.snowflake').forEach(s => s.remove());
+  if (snowTimer) { clearInterval(snowTimer); snowTimer = null; }
+  document.querySelectorAll('.snowflake').forEach(el => el.remove());
 }
 // ===================== ГРАММАТИКА: PRESENT SIMPLE =====================
 const GRAMMAR = {
