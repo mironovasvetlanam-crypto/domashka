@@ -272,15 +272,33 @@ h1 { text-align: center; font-size: 22px; color: #2e7d32; margin-bottom: 14px; }
   box-shadow: 0 6px 0 #5e35b1, 0 8px 20px rgba(0,0,0,.18);
 }
 
-#nyDecor { display: none; }
+#nyDecor {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+}
 .new-year #nyDecor { display: block; }
+
 .ny-tree, .ny-snowman {
   position: fixed; bottom: 12px; font-size: 110px; z-index: 50;
   pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18));
 }
 .ny-tree { left: 16px; }
 .ny-snowman { right: 16px; }
-@media (max-width: 900px) { #nyDecor { display: none !important; } }
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  user-select: none;
+  pointer-events: none;
+  animation: snowFall linear forwards;
+}
+@keyframes snowFall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0.3; }
+}
 /* Грамматика: правило и тренажёры */
 .g-rule-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
 .g-rule-table th, .g-rule-table td { border:1px solid #cbd5e0; padding:8px; vertical-align:top; text-align:left; }
